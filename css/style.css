@@ -82,6 +82,10 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .scroll-cue span { display: block; width: 1px; height: 22px; background: white; animation: scroll-down 1.6s ease-in-out infinite; }
 @keyframes scroll-down { 0% { transform: translateY(0); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
 
+.home-video { padding-top: 72px; padding-bottom: 20px; }
+.home-video .section-heading { margin-bottom: 25px; }
+.home-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); object-fit: cover; }
+
 .intro { display: grid; grid-template-columns: 1fr .68fr; align-items: end; gap: 70px; padding-top: 112px; padding-bottom: 45px; }
 .section-heading .eyebrow { margin-bottom: 17px; }
 .section-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(43px, 5vw, 65px); font-weight: 500; letter-spacing: -1.6px; line-height: 1.06; }
@@ -246,6 +250,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .hero h1 { font-size: clamp(49px, 12vw, 73px); letter-spacing: -2px; }
   .hero-copy { max-width: 320px; font-size: 15px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .home-video { padding-top: 52px; padding-bottom: 10px; }
   body[data-page="home"] .navigation.is-open, body[data-destination] .navigation.is-open { color: #fff; }
   body[data-page="home"] .navigation.is-open .language-switch button, body[data-destination] .navigation.is-open .language-switch button { color: rgb(255 255 255 / 65%); }
   body[data-page="home"] .navigation.is-open .language-switch button[aria-pressed="true"], body[data-destination] .navigation.is-open .language-switch button[aria-pressed="true"] { color: #fff; }
