@@ -104,6 +104,21 @@ h1 em, h2 em { color: #e3b18a; font-weight: 500; }
 .experience-price strong { color: var(--ink); font-size: 14px; }
 .experience-price span { margin-left: 2px; }
 .price-note { margin: 30px 0 0; color: var(--muted); font-size: 10px; }
+.experiences-page .site-header { background: var(--ink); }
+.experience-directory { min-height: calc(100vh - 230px); padding-top: 145px; }
+.experience-page-heading { max-width: 720px; margin-bottom: 39px; }
+.experience-page-heading h1 { margin: 15px 0; font-family: var(--serif); font-size: clamp(42px, 6vw, 70px); font-weight: 500; line-height: 1.08; letter-spacing: -1.5px; }
+.experience-page-heading h1 em { color: var(--terracotta); font-weight: 500; }
+.experience-page-heading > p:last-child { max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.experience-directory .experience-card { scroll-margin-top: 35px; }
+.directory-experience-image { height: 255px; }
+.directory-experience-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.directory-experience-card h3 { margin-bottom: 10px; }
+.directory-experience-description { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.directory-photo-credit { margin: 0 0 14px; color: var(--muted); font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.directory-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.directory-photo-credit a:hover { color: var(--terracotta); }
+.directory-guide-link { display: inline-block; margin-top: auto; color: var(--terracotta); font-size: 10px; font-weight: 700; }
 
 .destinations-section { padding-top: 112px; padding-bottom: 120px; }
 .destinations-intro { max-width: 330px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.85; }
@@ -190,10 +205,13 @@ h1 em, h2 em { color: #e3b18a; font-weight: 500; }
   .category-card-bottom small { font-size: 9px; }
   .round-arrow { width: 29px; height: 29px; }
   .popular-section { padding: 76px 0 70px; }
+  .experience-directory { padding-top: 112px; }
+  .directory-experience-image { height: 300px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 22px; margin-bottom: 28px; }
   .dark-link { margin: 0; }
   .experience-grid { gap: 26px 13px; }
   .experience-image { height: clamp(175px, 48vw, 275px); }
+  .directory-experience-image { height: clamp(175px, 48vw, 275px); }
   .experience-card h3 { font-size: 17px; }
   .experience-meta { font-size: 9px; }
   .experience-price .per-person { display: block; margin: 3px 0 0; }

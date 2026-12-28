@@ -11,7 +11,7 @@ Sitio estático sobre experiencias y viajes por Andalucía. La web está en espa
 - `destinos/granada.html`: itinerarios por Granada y recomendaciones para la Alhambra.
 - `destinos/jerez.html`: bodegas, caballos, flamenco y ruta del Marco de Jerez.
 
-Las páginas de destinos comparten su diseño y contenido bilingüe desde `css/destination.css` y `js/destination.js`. Cada guía incluye una portada con cuatro fotos de la ciudad que cambian automáticamente cada cinco segundos y un control para pausar/reanudar, experiencias con fotos adecuadas a la ciudad, texto alternativo y créditos/licencias cuando corresponde, además de una sección de joyas locales y consejos prácticos en español e inglés. Los itinerarios son propuestas orientativas: comprueba horarios, entradas, transporte y condiciones locales antes de viajar.
+Las páginas de destinos comparten su diseño y contenido bilingüe desde `css/destination.css` y `js/destination.js`. Las portadas usan fotos locales de `foto/` y otras imágenes identificativas de cada ciudad; cambian automáticamente cada tres segundos y tienen un control para pausar/reanudar. Las guías también incluyen experiencias con fotos, texto alternativo y créditos/licencias cuando corresponde, además de joyas locales y consejos prácticos en español e inglés. Los itinerarios son propuestas orientativas: comprueba horarios, entradas, transporte y condiciones locales antes de viajar.
 
 ## Desarrollo
 

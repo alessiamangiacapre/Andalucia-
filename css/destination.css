@@ -10,8 +10,11 @@
   background-size: cover;
 }
 .city-hero-slideshow { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
-.city-hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 1s ease; }
+.city-hero-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1s ease; }
+.city-hero-slide::before { position: absolute; inset: 0; content: ""; background: var(--hero-photo) center / cover no-repeat; filter: blur(18px) brightness(.58); transform: scale(1.05); }
+.city-hero-slide-image { position: absolute; z-index: 1; top: 50%; right: 6%; width: min(54%, 680px); height: calc(100% - 64px); transform: translateY(-50%); object-fit: contain; object-position: center; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); }
 .city-hero-slide.is-active { opacity: 1; }
+.city-hero .hero-shade { background: linear-gradient(90deg, rgb(13 35 38 / 76%) 0%, rgb(13 35 38 / 58%) 35%, rgb(13 35 38 / 12%) 55%, transparent 75%), linear-gradient(0deg, rgb(13 35 38 / 22%), transparent 26%); }
 .city-sevilla { background-image: url("https://live.staticflickr.com/5571/14722337183_85a3cf2d5b_b.jpg"); }
 .city-cadiz { background-image: url("https://live.staticflickr.com/8864/18765710612_2f4554c020_b.jpg"); }
 .city-malaga { background-image: url("https://live.staticflickr.com/7361/16316364420_b243a05f3d_b.jpg"); }
@@ -89,6 +92,7 @@
   .city-back { margin-bottom: 38px; }
   .city-hero h1 { font-size: clamp(48px, 12vw, 72px); letter-spacing: -1.7px; }
   .city-hero-copy { max-width: 390px; font-size: 13px; }
+  .hero-photo-credit { max-width: calc(100vw - 40px); overflow-wrap: anywhere; }
   .city-intro { grid-template-columns: 1fr; gap: 20px; padding-top: 76px; padding-bottom: 53px; }
   .city-facts { padding-top: 10px; padding-bottom: 78px; }
   .fact-grid { grid-template-columns: 1fr; gap: 9px; margin-bottom: 38px; }
@@ -109,4 +113,7 @@
   .city-tips { gap: 25px; padding-top: 76px; padding-bottom: 80px; }
   .tip-list { grid-template-columns: 1fr; gap: 9px; }
   .city-next { padding: 68px 20px 73px; }
+}
+@media (max-width: 900px) {
+  .city-hero-slide-image { inset: 0; width: 100%; height: 100%; transform: none; object-fit: cover; box-shadow: none; }
 }

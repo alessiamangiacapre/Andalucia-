@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
   </head>
-  <body>
+  <body data-page="home">
     <header class="site-header" id="top">
       <a class="brand" href="#top"       aria-label="Inicio de Andalucía Experience">
         <span class="brand-mark" aria-hidden="true">A</span>
@@ -35,11 +35,11 @@
       </button>
       <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
         <a href="#top" data-i18n="navHome">Inicio</a>
-        <a href="#experiences" data-i18n="navExperiences">Experiencias</a>
+        <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
         <a href="#destinations" data-i18n="navDestinations">Destinos</a>
         <a href="#trip-planner" data-i18n="navTrip">Diseña tu viaje</a>
         <a href="#footer" data-i18n="navContact">Contacto</a>
-        <a class="nav-cta" href="#experiences"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="experiencias.html"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
         <div class="language-switch" role="group" aria-label="Seleccionar idioma">
           <button type="button" data-language="es" aria-pressed="true">ES</button>
           <span aria-hidden="true">/</span>
@@ -56,7 +56,7 @@
           <h1 id="hero-title" data-i18n-html="heroTitle">Descubre la<br />magia de <em>Andalucía.</em></h1>
           <p class="hero-copy" data-i18n="heroCopy">Mucho más que un destino. Un mundo de experiencias inolvidables.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#experiences"><span data-i18n="heroExplore">Descubre experiencias</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="experiencias.html"><span data-i18n="heroExplore">Descubre experiencias</span> <span aria-hidden="true">↗</span></a>
             <a class="text-link light-link" href="#destinations"><span data-i18n="heroDestinations">Descubre destinos</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -75,19 +75,19 @@
       </section>
 
       <section class="category-grid section-wrap" aria-label="Categorías de experiencias" data-i18n-aria="categoryLabel">
-        <a class="category-card category-culture" href="destinos/sevilla.html#experiences">
+        <a class="category-card category-culture" href="experiencias.html#flamenco">
           <span class="category-number" data-i18n="categoryCultureNum">01 / CULTURA</span>
           <span class="category-card-bottom"><span><strong data-i18n="categoryCulture">Cultura e historia</strong><small data-i18n="categoryCultureCopy">Un viaje a través del tiempo</small></span><span class="round-arrow" aria-hidden="true">↗</span></span>
         </a>
-        <a class="category-card category-nature" href="destinos/malaga.html#experiences">
+        <a class="category-card category-nature" href="experiencias.html#caminito">
           <span class="category-number" data-i18n="categoryNatureNum">02 / AVENTURA</span>
           <span class="category-card-bottom"><span><strong data-i18n="categoryNature">Aventura y naturaleza</strong><small data-i18n="categoryNatureCopy">Sigue el camino más bonito</small></span><span class="round-arrow" aria-hidden="true">↗</span></span>
         </a>
-        <a class="category-card category-food" href="destinos/jerez.html#experiences">
+        <a class="category-card category-food" href="experiencias.html#vino">
           <span class="category-number" data-i18n="categoryFoodNum">03 / GASTRONOMÍA</span>
           <span class="category-card-bottom"><span><strong data-i18n="categoryFood">Gastronomía y vino</strong><small data-i18n="categoryFoodCopy">Saborea cada momento</small></span><span class="round-arrow" aria-hidden="true">↗</span></span>
         </a>
-        <a class="category-card category-local" href="destinos/cadiz.html#experiences">
+        <a class="category-card category-local" href="experiencias.html#barco">
           <span class="category-number" data-i18n="categoryLocalNum">04 / VIDA LOCAL</span>
           <span class="category-card-bottom"><span><strong data-i18n="categoryLocal">Experiencias locales</strong><small data-i18n="categoryLocalCopy">Conoce la Andalucía auténtica</small></span><span class="round-arrow" aria-hidden="true">↗</span></span>
         </a>
@@ -100,7 +100,7 @@
               <p class="eyebrow"><span></span><span data-i18n="popularEyebrow">Los favoritos de quienes viven aquí</span></p>
               <h2 data-i18n-html="popularTitle">Momentos que merecen<br /><em>el viaje.</em></h2>
             </div>
-            <a class="text-link dark-link" href="#destinations"><span data-i18n="allExperiences">Ver experiencias</span> <span aria-hidden="true">↗</span></a>
+            <a class="text-link dark-link" href="experiencias.html"><span data-i18n="allExperiences">Ver experiencias</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="experience-grid">
             <article class="experience-card">
@@ -179,15 +179,13 @@
         </div>
         <div class="footer-links">
           <span class="footer-label" data-i18n="footerExplore">Descubre</span>
-          <a href="#experiences" data-i18n="navExperiences">Experiencias</a>
+          <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
           <a href="#destinations" data-i18n="navDestinations">Destinos</a>
           <a href="#trip-planner" data-i18n="buildTrip">Diseña tu viaje</a>
         </div>
         <div class="footer-links">
           <span class="footer-label" data-i18n="footerSayHola">Hablemos</span>
           <a href="mailto:hola@andaluciaexperience.com">hola@andaluciaexperience.com</a>
-          <a href="#footer">Instagram ↗</a>
-          <a href="#footer">TikTok ↗</a>
         </div>
         <a class="back-top" href="#top" aria-label="Volver arriba" data-i18n-aria="backTop">↑</a>
       </div>

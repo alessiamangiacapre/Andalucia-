@@ -39,6 +39,10 @@ const translations = {
     popularEyebrow: "Los favoritos de quienes viven aquí",
     popularTitle: "Momentos que merecen<br /><em>el viaje.</em>",
     allExperiences: "Ver experiencias",
+    experiencesPageTitle: "Experiencias — Andalucía Experience",
+    experiencesPageDescription: "Explora experiencias de cultura, mar, gastronomía y aventura en Andalucía.",
+    experiencesPageHeading: "Experiencias que hacen<br /><em>el viaje inolvidable.</em>",
+    experiencesPageCopy: "Elige un plan y descubre todos sus detalles en la guía de su ciudad.",
     flamencoLabel: "Descubre una noche de flamenco en Sevilla",
     tagCulture: "Cultura",
     twoHours: "2 horas",
@@ -114,6 +118,10 @@ const translations = {
     popularEyebrow: "A few local favourites",
     popularTitle: "Moments worth<br /><em>travelling for.</em>",
     allExperiences: "All experiences",
+    experiencesPageTitle: "Experiences — Andalucía Experience",
+    experiencesPageDescription: "Explore culture, coastal, food and adventure experiences across Andalucía.",
+    experiencesPageHeading: "Experiences that make<br /><em>the journey unforgettable.</em>",
+    experiencesPageCopy: "Choose an experience and find all the details in its city guide.",
     flamencoLabel: "Discover Flamenco Night in Sevilla",
     tagCulture: "Culture",
     twoHours: "2 hours",
@@ -165,8 +173,14 @@ function setLanguage(language, remember = false) {
 
   currentLanguage = language;
   document.documentElement.lang = language;
-  document.title = copy.title;
-  document.querySelector('meta[name="description"]').content = copy.description;
+  const description = document.querySelector('meta[name="description"]');
+  if (document.body.dataset.page === "home") {
+    document.title = copy.title;
+    description.content = copy.description;
+  } else if (document.body.dataset.page === "experiences") {
+    document.title = copy.experiencesPageTitle;
+    description.content = copy.experiencesPageDescription;
+  }
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;

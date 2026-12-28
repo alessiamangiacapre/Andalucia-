@@ -22,6 +22,7 @@ const destinationCopy = {
     footerGems: "Joyas locales",
     footerMadeFor: 'Hecho con amor por Andalucía <span aria-hidden="true">♥</span>',
     backTop: "Volver arriba",
+    directoryGuide: "Ver guía de",
     route: "Ruta",
     experience: "Experiencia",
     gem: "JOYITA LOCAL",
@@ -52,6 +53,7 @@ const destinationCopy = {
     footerGems: "Local gems",
     footerMadeFor: 'Made for the love of Andalucía <span aria-hidden="true">♥</span>',
     backTop: "Back to top",
+    directoryGuide: "View guide to",
     route: "Route",
     experience: "Experience",
     gem: "LOCAL GEM",
@@ -84,7 +86,7 @@ const experiencePhotos = {
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/3/35/Cadiz_aerea.jpg",
       alt: { es: "Vista aérea de la ciudad de Cádiz", en: "Aerial view of Cádiz" },
-      credit: { title: "Cadiz aerea", creator: "fuente: COVT", source: "https://commons.wikimedia.org/wiki/File:Cadiz_aerea.jpg", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/" },
+      credit: { title: "Cadiz aerea", creator: "COVT", source: "https://commons.wikimedia.org/wiki/File:Cadiz_aerea.jpg", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/" },
     },
     {
       url: "https://live.staticflickr.com/8864/18765710612_2f4554c020_b.jpg",
@@ -101,6 +103,7 @@ const experiencePhotos = {
       alt: { es: "Zahara de la Sierra, uno de los Pueblos Blancos", en: "Zahara de la Sierra, one of the White Villages" },
       credit: { title: "Zahara de la Sierra, mirador de Currin", creator: "Agustin13apc", source: "https://commons.wikimedia.org/wiki/File:Zahara_de_la_Sierra,_mirador_de_Currin.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     },
+    { id: "photo-1500375592092-40eb2168fd21", alt: { es: "Olas en la bahía de Cádiz", en: "Waves in the Bay of Cádiz" } },
   ],
   malaga: [
     {
@@ -154,30 +157,30 @@ const experiencePhotos = {
   ],
 };
 
+function localHeroPhoto(filename) {
+  return { url: `../foto/${encodeURIComponent(filename)}` };
+}
+
 const heroSlideshowPhotos = {
   sevilla: [
-    experiencePhotos.sevilla[0],
-    experiencePhotos.sevilla[1],
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sevilla-3-12_%2848040411218%29.jpg/960px-Sevilla-3-12_%2848040411218%29.jpg",
-      alt: { es: "Vista del barrio de Triana, Sevilla", en: "View of Seville's Triana quarter" },
-      credit: { title: "Sevilla-3-12 (48040411218)", creator: "Ajay Suresh", source: "https://commons.wikimedia.org/wiki/File:Sevilla-3-12_(48040411218).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-    },
-    experiencePhotos.sevilla[3],
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (1).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM.jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.24 PM.jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.26 PM.jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM (1).jpeg"),
   ],
   cadiz: [
-    experiencePhotos.cadiz[0],
-    experiencePhotos.cadiz[1],
-    experiencePhotos.cadiz[2],
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Alcazaba_and_Town_%281%29.jpg/960px-Alcazaba_and_Town_%281%29.jpg",
-      alt: { es: "El castillo y el pueblo blanco de Zahara de la Sierra", en: "The castle and white village of Zahara de la Sierra" },
-      credit: { title: "Alcazaba and Town (1)", creator: "Lesamourai", source: "https://commons.wikimedia.org/wiki/File:Alcazaba_and_Town_(1).jpg", license: "Dominio público", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" },
-    },
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (4).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (3).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (5).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.25 PM.jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.24 PM (1).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.23 PM (1).jpeg"),
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.23 PM.jpeg"),
   ],
   malaga: [
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (6).jpeg"),
     experiencePhotos.malaga[0],
-    experiencePhotos.malaga[1],
     {
       url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg/1280px-Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg",
       alt: { es: "Pasarela y desfiladero del Caminito del Rey, Málaga", en: "Walkway and gorge at Caminito del Rey, Málaga" },
@@ -201,16 +204,12 @@ const heroSlideshowPhotos = {
   ],
   jerez: [
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg/1280px-%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg",
-      alt: { es: "Interior de la bodega Diez Mérito en Jerez", en: "Interior of the Diez Mérito winery in Jerez" },
-      credit: { title: "Diez Merito Winery in Jerez", creator: "Holger Uwe Schmitt", source: "https://commons.wikimedia.org/wiki/File:%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Catedral_de_Jerez.jpg/1280px-Catedral_de_Jerez.jpg",
+      alt: { es: "Catedral de Jerez de la Frontera", en: "Jerez de la Frontera Cathedral" },
+      credit: { title: "Catedral de Jerez", creator: "Will", source: "https://commons.wikimedia.org/wiki/File:Catedral_de_Jerez.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
     },
+    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (7).jpeg"),
     experiencePhotos.jerez[1],
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg/1280px-%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg",
-      alt: { es: "Panorámica urbana de Jerez de la Frontera", en: "City panorama of Jerez de la Frontera" },
-      credit: { title: "Jerez de la Frontera (cropped)", creator: "Annie and Andrew", source: "https://commons.wikimedia.org/wiki/File:%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-    },
     experiencePhotos.jerez[3],
   ],
 };
@@ -313,6 +312,7 @@ const destinations = {
         ["Mar", "Atardecer en La Caleta", "Camina por la playa y el paseo; consulta las condiciones del mar si planeas bañarte."],
         ["Naturaleza", "Miradores de Grazalema", "Explora senderos señalizados y miradores respetando las normas del parque natural."],
         ["Pueblos", "Ruta de los Pueblos Blancos", "Elige unas pocas paradas entre Arcos, Grazalema, Zahara, Olvera y Setenil."],
+        ["Mar", "Paseo en barco por la bahía", "Consulta las salidas locales y las condiciones del mar antes de reservar."],
       ],
       tips: [
         ["En la sierra", "Un coche ayuda a enlazar pueblos; comprueba cierres, aparcamiento y tiempos de conducción en mapas actualizados."],
@@ -351,6 +351,7 @@ const destinations = {
         ["Sea", "Sunset at La Caleta", "Walk along the beach and waterfront; check sea conditions if you plan to swim."],
         ["Nature", "Grazalema viewpoints", "Explore marked trails and viewpoints while following the natural park's rules."],
         ["Villages", "White Villages route", "Choose a few stops among Arcos, Grazalema, Zahara, Olvera and Setenil."],
+        ["Sea", "Boat trip around the bay", "Check local departures and sea conditions before booking."],
       ],
       tips: [
         ["In the Sierra", "A car helps connect villages; check closures, parking and driving times on current maps."],
@@ -642,15 +643,19 @@ function initializeHeroSlideshow() {
   }
 
   photos.forEach((photo, index) => {
+    const slide = document.createElement("div");
+    slide.className = "city-hero-slide";
     const image = document.createElement("img");
-    image.className = "city-hero-slide";
+    image.className = "city-hero-slide-image";
     image.src = experiencePhotoUrl(photo, 2200);
+    slide.style.setProperty("--hero-photo", `url("${image.src}")`);
     image.alt = "";
     image.setAttribute("aria-hidden", "true");
     image.loading = "eager";
     image.decoding = "async";
     if (index === 0) image.fetchPriority = "high";
-    container.append(image);
+    slide.append(image);
+    container.append(slide);
   });
   container.dataset.initialized = "true";
 
@@ -666,7 +671,7 @@ function initializeHeroSlideshow() {
       heroSlideshowIndex = (heroSlideshowIndex + 1) % slides.length;
       slides[heroSlideshowIndex].classList.add("is-active");
       updateHeroSlideshowCredit(photos[heroSlideshowIndex]);
-    }, 5000);
+    }, 3000);
   };
   const stop = () => {
     if (heroSlideshowTimer === null) return;
@@ -764,6 +769,84 @@ function renderCards(container, items, className, language) {
   });
 }
 
+function renderExperienceDirectory(language) {
+  const container = document.querySelector("#experience-directory-grid");
+  if (!container) return;
+
+  const directoryAnchors = {
+    "sevilla:1": "flamenco",
+    "cadiz:4": "barco",
+    "malaga:2": "caminito",
+    "jerez:0": "vino",
+  };
+  const common = destinationCopy[language];
+  container.replaceChildren();
+
+  Object.entries(destinations).forEach(([slug, destination]) => {
+    const content = destination[language];
+    const photos = experiencePhotos[slug];
+    content.experiences.forEach((experience, index) => {
+      const photo = photos[index];
+      if (!photo) {
+        console.error(`Missing experience photo ${index + 1} for "${slug}".`);
+        return;
+      }
+
+      const cityUrl = `destinos/${slug}.html#experiences`;
+      const card = createTextElement("article", "experience-card directory-experience-card", "");
+      const anchorId = directoryAnchors[`${slug}:${index}`];
+      if (anchorId) card.id = anchorId;
+
+      const imageLink = document.createElement("a");
+      imageLink.className = "experience-image directory-experience-image";
+      imageLink.href = cityUrl;
+      imageLink.setAttribute("aria-label", `${experience[1]} — ${content.name}`);
+      const image = document.createElement("img");
+      image.className = "directory-experience-photo";
+      image.src = experiencePhotoUrl(photo);
+      image.alt = photo.alt[language];
+      image.loading = "lazy";
+      image.decoding = "async";
+      imageLink.append(image);
+
+      const meta = document.createElement("div");
+      meta.className = "experience-meta";
+      meta.append(createTextElement("span", "", content.name), createTextElement("span", "", experience[0]));
+
+      const guideLink = document.createElement("a");
+      guideLink.className = "directory-guide-link";
+      guideLink.href = cityUrl;
+      guideLink.textContent = `${common.directoryGuide} ${content.name} ↗`;
+
+      card.append(
+        imageLink,
+        meta,
+        createTextElement("h3", "", experience[1]),
+        createTextElement("p", "directory-experience-description", experience[2]),
+      );
+
+      if (photo.credit) {
+        const credit = createTextElement("p", "directory-photo-credit", "");
+        const source = document.createElement("a");
+        source.href = photo.credit.source;
+        source.target = "_blank";
+        source.rel = "noreferrer";
+        source.textContent = `${photo.credit.title} — ${photo.credit.creator}`;
+        const license = document.createElement("a");
+        license.href = photo.credit.licenseUrl;
+        license.target = "_blank";
+        license.rel = "noreferrer";
+        license.textContent = photo.credit.license;
+        credit.append(document.createTextNode(`${common.photoCredit} `), source, document.createTextNode(" · "), license);
+        card.append(credit);
+      }
+
+      card.append(guideLink);
+      container.append(card);
+    });
+  });
+}
+
 function renderDestination(language) {
   const slug = document.body.dataset.destination;
   const destination = destinations[slug];
@@ -804,7 +887,12 @@ function renderDestination(language) {
 }
 
 document.addEventListener("site-language-change", (event) => {
-  renderDestination(event.detail.language);
+  if (document.body.dataset.destination) renderDestination(event.detail.language);
+  else renderExperienceDirectory(event.detail.language);
 });
 
-renderDestination(document.documentElement.lang === "en" ? "en" : "es");
+if (document.body.dataset.destination) {
+  renderDestination(document.documentElement.lang === "en" ? "en" : "es");
+} else {
+  renderExperienceDirectory(document.documentElement.lang === "en" ? "en" : "es");
+}
