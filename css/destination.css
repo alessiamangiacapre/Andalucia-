@@ -13,24 +13,27 @@
 .city-hero-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1s ease; }
 .city-hero-slide-image { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .city-hero-slide.is-active { opacity: 1; }
-.city-hero::before { position: absolute; z-index: 1; inset: 0; content: ""; background: radial-gradient(ellipse 92% 120% at 20% 50%, rgb(251 249 247 / 65%) 0%, rgb(251 249 247 / 46%) 38%, rgb(251 249 247 / 18%) 70%, transparent 100%); pointer-events: none; }
-.city-sevilla { background-image: url("https://live.staticflickr.com/5571/14722337183_85a3cf2d5b_b.jpg"); }
-.city-cadiz { background-image: url("https://upload.wikimedia.org/wikipedia/commons/3/35/Cadiz_aerea.jpg"); }
-.city-malaga { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Malaga_2023.jpg/1280px-Malaga_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"); }
-.city-granada { background-image: url("https://live.staticflickr.com/5579/14443071617_5c363ae023_b.jpg"); }
-.city-jerez { background-image: url("https://live.staticflickr.com/4281/35673586766_3a111b81b1_b.jpg"); }
-.city-hero-content { position: relative; z-index: 2; display: flex; width: min(620px, calc(100% - 96px)); flex-direction: column; align-items: flex-start; margin: 0 auto 0 max(48px, calc((100% - 1190px) / 2)); color: #302820; }
-.city-back { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 38px; color: #40372f; font-size: 12px; }
-.city-back:hover { color: #8c504a; }
+.city-hero::before { position: absolute; z-index: 1; inset: 0; content: ""; background: linear-gradient(90deg, rgb(29 34 31 / 78%) 0%, rgb(34 38 34 / 66%) 38%, rgb(43 43 37 / 42%) 64%, rgb(43 43 37 / 12%) 100%), linear-gradient(180deg, rgb(25 29 27 / 18%) 0%, transparent 52%, rgb(25 29 27 / 12%) 100%); pointer-events: none; }
+.city-hero::after { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; height: clamp(120px, 18vh, 180px); content: ""; background: linear-gradient(180deg, rgb(251 249 247 / 0%) 0%, rgb(251 249 247 / 5%) 30%, rgb(251 249 247 / 24%) 62%, rgb(251 249 247 / 60%) 86%, var(--paper) 100%); pointer-events: none; }
+.city-sevilla { background-image: url("https://images.unsplash.com/photo-1688404808661-92f72f2ea258?auto=format&fit=crop&w=2200&q=85"); }
+.city-cadiz { background-image: url("https://images.unsplash.com/photo-1655540801223-f2737a0f68dd?auto=format&fit=crop&w=2200&q=85"); }
+.city-malaga { background-image: url("https://images.unsplash.com/photo-1512753360435-329c4535a9a7?auto=format&fit=crop&w=2200&q=85"); }
+.city-granada { background-image: url("https://images.unsplash.com/photo-1564740603199-5f56138c6679?auto=format&fit=crop&w=2200&q=85"); }
+.city-jerez { background-image: url("https://images.unsplash.com/photo-1793452377954-cb41d218a912?auto=format&fit=crop&w=2200&q=85"); }
+.city-hero-content { position: relative; z-index: 3; display: flex; width: min(620px, calc(100% - 96px)); flex-direction: column; align-items: flex-start; margin: 0 auto 0 max(48px, calc((100% - 1190px) / 2)); color: #fff8ee; text-shadow: 0 2px 18px rgb(22 24 22 / 42%); }
+.city-back { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 38px; color: #fff8ee; font-size: 12px; }
+.city-back:hover { color: var(--hero-accent); }
 .city-hero .eyebrow { margin-bottom: 16px; }
-.city-hero .hero-eyebrow { color: #8c504a; }
-.city-hero h1 { max-width: 900px; margin-bottom: 16px; color: #302820; font-family: var(--serif); font-size: clamp(54px, 8vw, 96px); font-weight: 500; letter-spacing: -2.6px; line-height: 1.03; }
-.city-hero-copy { max-width: 560px; margin-bottom: 26px; color: #40372f; font-size: 17px; line-height: 1.8; }
+.city-hero .hero-eyebrow { color: var(--hero-accent); }
+.city-hero h1 { max-width: 900px; margin-bottom: 16px; color: var(--hero-accent); font-family: var(--serif); font-size: clamp(54px, 8vw, 96px); font-weight: 500; letter-spacing: -2.6px; line-height: 1.03; }
+.city-hero h1 em { color: inherit; }
+.city-hero-copy { max-width: 560px; margin-bottom: 26px; color: rgb(255 248 238 / 94%); font-size: 17px; line-height: 1.8; }
 .city-hero .button { gap: 16px; }
-.city-slideshow-toggle { margin-top: 15px; padding: 8px 0; border: 0; color: #302820; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
-.city-slideshow-toggle:hover { color: #8c504a; text-decoration: underline; text-underline-offset: 4px; }
+.city-slideshow-toggle { margin-top: 15px; padding: 8px 0; border: 0; color: #fff8ee; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+.city-slideshow-toggle:hover { color: var(--hero-accent); text-decoration: underline; text-underline-offset: 4px; }
 .city-slideshow-toggle:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
-.hero-caption { z-index: 2; }
+.city-hero .hero-caption { z-index: 3; color: rgb(255 248 238 / 86%); text-shadow: 0 1px 8px rgb(22 24 22 / 42%); }
+.city-hero .hero-caption span + span { border-left-color: rgb(255 248 238 / 45%); }
 .hero-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .hero-photo-credit a:hover { color: var(--terracotta); }
 .city-photo-credits { display: flex; min-height: 34px; justify-content: flex-end; padding-top: 10px; color: var(--muted); font-size: 10px; }
@@ -92,8 +95,9 @@
   .city-tips { grid-template-columns: 1fr; gap: 27px; }
 }
 @media (max-width: 720px) {
-  .city-hero { min-height: 650px; min-height: 90svh; background-position: center; }
-  .city-hero::before { background: radial-gradient(ellipse 140% 88% at 25% 50%, rgb(251 249 247 / 65%) 0%, rgb(251 249 247 / 46%) 42%, rgb(251 249 247 / 18%) 74%, transparent 100%); }
+  .city-hero { min-height: 720px; min-height: 92svh; background-position: center; }
+  .city-hero::before { background: linear-gradient(90deg, rgb(29 34 31 / 82%) 0%, rgb(34 38 34 / 70%) 48%, rgb(43 43 37 / 38%) 100%), linear-gradient(180deg, rgb(25 29 27 / 16%) 0%, transparent 52%, rgb(25 29 27 / 12%) 100%); }
+  .city-hero::after { height: clamp(120px, 20vh, 170px); }
   .city-hero-content { width: calc(100% - 40px); margin: 0 20px; }
   .city-back { margin-bottom: 38px; }
   .city-hero h1 { font-size: clamp(48px, 12vw, 72px); letter-spacing: -1.7px; }

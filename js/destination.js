@@ -168,96 +168,66 @@ const experiencePhotos = {
   ],
 };
 
-function localHeroPhoto(filename) {
-  return { url: `../foto/${encodeURIComponent(filename)}` };
-}
-
 const heroSlideshowPhotos = {
   sevilla: [
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/1280px-Sevilla_Cathedral_-_Southeast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Fachada sureste de la Catedral de Sevilla y la Giralda", en: "Southeast facade of Seville Cathedral and the Giralda" },
-      credit: { title: "Sevilla Cathedral - Southeast", creator: "Ingo Mehling", source: "https://commons.wikimedia.org/wiki/File:Sevilla_Cathedral_-_Southeast.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      id: "photo-1688404808661-92f72f2ea258",
+      alt: { es: "Plaza de España y su canal en Sevilla", en: "Plaza de España and its canal in Seville" },
+      credit: { title: "Plaza de España, Sevilla", creator: "Taisia Karaseva", source: "https://unsplash.com/photos/a-large-building-with-a-fountain-in-front-of-it-3purECWQ47I", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (1).jpeg"),
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Puente_de_triana_2013An010.jpg/1280px-Puente_de_triana_2013An010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Puente de Triana sobre el Guadalquivir con el barrio de Triana al fondo", en: "Triana Bridge over the Guadalquivir with the Triana district in the background" },
-      credit: { title: "Puente de triana 2013An010", creator: "Anual", source: "https://commons.wikimedia.org/wiki/File:Puente_de_triana_2013An010.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      id: "photo-1595268089103-0f2e5b9e4524",
+      alt: { es: "La Giralda y el perfil de Sevilla al atardecer", en: "The Giralda and Seville's skyline at sunset" },
+      credit: { title: "Atardecer sobre Sevilla", creator: "Agustín Núñez", source: "https://unsplash.com/photos/silhouette-of-city-buildings-during-sunset-jrjhAuDeQ1w", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM.jpeg"),
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Metropol_Parasol%2C_Seville%2C_Spain_%2816502038801%29.jpg/1280px-Metropol_Parasol%2C_Seville%2C_Spain_%2816502038801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Estructura del Metropol Parasol, conocido como Las Setas de Sevilla", en: "Metropol Parasol structure, known as the Seville Mushrooms" },
-      credit: { title: "Metropol Parasol, Seville, Spain", creator: "Kristoffer Trolle", source: "https://commons.wikimedia.org/wiki/File:Metropol_Parasol,_Seville,_Spain_(16502038801).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-    },
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.24 PM.jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.26 PM.jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM (1).jpeg"),
   ],
   cadiz: [
-    experiencePhotos.cadiz[0],
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Vistas_desde_la_Torre_Tavira_%2820026849533%29.jpg/1280px-Vistas_desde_la_Torre_Tavira_%2820026849533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Vista de Cádiz desde la Torre Tavira", en: "View of Cádiz from Torre Tavira" },
-      credit: { title: "Vistas desde la Torre Tavira", creator: "Emilio J. Rodríguez Posada", source: "https://commons.wikimedia.org/wiki/File:Vistas_desde_la_Torre_Tavira_(20026849533).jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+      id: "photo-1655540801223-f2737a0f68dd",
+      alt: { es: "La playa y la Catedral de Cádiz junto al mar", en: "Cádiz beach and cathedral beside the sea" },
+      credit: { title: "Catedral y playa de Cádiz", creator: "Jordi Vich Navarro", source: "https://unsplash.com/photos/a-beach-with-buildings-and-a-body-of-water-in-the-background-JgUtLwlUy5o", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    experiencePhotos.cadiz[1],
-    experiencePhotos.cadiz[4],
     {
-      url: "https://upload.wikimedia.org/wikipedia/commons/5/51/PanCadiz02copia.jpg",
-      alt: { es: "Catedral de Cádiz iluminada por la noche", en: "Cádiz Cathedral illuminated at night" },
-      credit: { title: "PanCadiz02copia", creator: "Yildori", source: "https://commons.wikimedia.org/wiki/File:PanCadiz02copia.jpg", license: "CC BY-SA 3.0 ES", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en" },
+      id: "photo-1757535758270-893357c073a3",
+      alt: { es: "Plaza con palmeras en el centro de Cádiz", en: "Palm-lined plaza in central Cádiz" },
+      credit: { title: "Plaza principal de Cádiz", creator: "Bart Ros", source: "https://unsplash.com/photos/palm-lined-plaza-leading-to-a-grand-building-XjVQX-crxQw", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
   ],
   malaga: [
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Malaga_2023.jpg/1280px-Malaga_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Vista de la ciudad de Málaga", en: "View of Málaga city" },
-      credit: { title: "Málaga 2023", creator: "Viktar Palstsiuk", source: "https://commons.wikimedia.org/wiki/File:Malaga_2023.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      id: "photo-1512753360435-329c4535a9a7",
+      alt: { es: "El puerto de Málaga al atardecer", en: "Málaga harbour at sunset" },
+      credit: { title: "Puerto de Málaga al atardecer", creator: "Willian Justen de Vasconcellos", source: "https://unsplash.com/photos/top-view-photography-of-city-during-daytime-7vKP5BAm8wg", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Alcazaba_de_M%C3%A1laga_overview.jpg/1280px-Alcazaba_de_M%C3%A1laga_overview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Vista panorámica de la Alcazaba de Málaga", en: "Panoramic view of Málaga's Alcazaba" },
-      credit: { title: "Alcazaba de Málaga overview", creator: "Fernando", source: "https://commons.wikimedia.org/wiki/File:Alcazaba_de_M%C3%A1laga_overview.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      id: "photo-1642872593087-eef0fa7a2f5d",
+      alt: { es: "La Alcazaba y la Catedral de Málaga al atardecer", en: "Málaga's Alcazaba and cathedral at sunset" },
+      credit: { title: "Catedral y Alcazaba de Málaga", creator: "Luca Mirea", source: "https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-and-a-clock-tower-__HS2z8mE_M", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_M%C3%A1laga%2C_2016.jpg/1280px-Cathedral_of_M%C3%A1laga%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Catedral de la Encarnación de Málaga", en: "Cathedral of the Incarnation in Málaga" },
-      credit: { title: "Cathedral of Málaga, 2016", creator: "Euku", source: "https://commons.wikimedia.org/wiki/File:Cathedral_of_M%C3%A1laga,_2016.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
-    },
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Puerto_de_M%C3%A1laga_090308.jpg/1280px-Puerto_de_M%C3%A1laga_090308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      alt: { es: "Puerto de Málaga visto desde el Castillo de Gibralfaro", en: "Port of Málaga seen from Gibralfaro Castle" },
-      credit: { title: "Puerto de Málaga 090308", creator: "Grez", source: "https://commons.wikimedia.org/wiki/File:Puerto_de_M%C3%A1laga_090308.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
-    },
-    {
-      url: "https://upload.wikimedia.org/wikipedia/commons/a/ad/M%C3%A1laga_vista_a%C3%A9rea.jpg",
-      alt: { es: "Vista aérea de Málaga y su costa", en: "Aerial view of Málaga and its coast" },
-      credit: { title: "Málaga vista aérea", creator: "PresleyJesus", source: "https://commons.wikimedia.org/wiki/File:M%C3%A1laga_vista_a%C3%A9rea.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-    },
-    experiencePhotos.malaga[0],
-    experiencePhotos.malaga[3],
   ],
   granada: [
-    experiencePhotos.granada[0],
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/1280px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
-      alt: { es: "La Alhambra al atardecer desde el mirador de San Nicolás, Granada", en: "The Alhambra at sunset from Granada's San Nicolás viewpoint" },
-      credit: { title: "Granada - View from Mirador de San Nicolás - 02", creator: "Benjamin Smith and Diego Delso", source: "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      id: "photo-1564740603199-5f56138c6679",
+      alt: { es: "La Alhambra y Sierra Nevada en Granada", en: "The Alhambra and Sierra Nevada in Granada" },
+      credit: { title: "Alhambra y Sierra Nevada", creator: "Dimitry B", source: "https://unsplash.com/photos/aerial-photography-of-brown-castle-uDl5opHop7E", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    experiencePhotos.granada[1],
-    experiencePhotos.granada[2],
+    {
+      id: "photo-1620677368158-32b1293fac36",
+      alt: { es: "La Alhambra bañada por la luz dorada de la tarde", en: "The Alhambra in the golden light of late afternoon" },
+      credit: { title: "Alhambra Palace and Sierra Nevada", creator: "Jorge Fernández Salas", source: "https://unsplash.com/photos/brown-concrete-castle-surrounded-by-green-trees-during-daytime-zXxkdiBgHvA", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
+    },
   ],
   jerez: [
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Catedral_de_Jerez.jpg/1280px-Catedral_de_Jerez.jpg",
-      alt: { es: "Catedral de Jerez de la Frontera", en: "Jerez de la Frontera Cathedral" },
-      credit: { title: "Catedral de Jerez", creator: "Will", source: "https://commons.wikimedia.org/wiki/File:Catedral_de_Jerez.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+      id: "photo-1793452377954-cb41d218a912",
+      alt: { es: "La cúpula de la Catedral de Jerez entre naranjos", en: "The dome of Jerez Cathedral framed by orange trees" },
+      credit: { title: "Cúpula de la Catedral de Jerez", creator: "Jeanine Cadwallader", source: "https://unsplash.com/photos/cathedral-of-jerez-de-la-frontera-dome-DJiCnQACC70", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
     },
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (7).jpeg"),
-    experiencePhotos.jerez[1],
-    experiencePhotos.jerez[3],
+    {
+      id: "photo-1765964971780-66edd5c31343",
+      alt: { es: "El luminoso rótulo de Tío Pepe por la noche en Jerez", en: "The illuminated Tío Pepe sign at night in Jerez" },
+      credit: { title: "Rótulo de Tío Pepe de noche", creator: "Alinson Torres", source: "https://unsplash.com/photos/tio-pepe-neon-sign-at-night-on-building-at-night-stHU6WVWgSQ", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
+    },
   ],
 };
 
