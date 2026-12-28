@@ -11,6 +11,7 @@
   --peach: #d6a39c;
   --peach-light: #e9c9c4;
   --hero-accent: var(--terracotta);
+  --home-hero-accent: #df9257;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
@@ -66,10 +67,11 @@ body[data-page="home"] .language-switch > span, body[data-destination] .language
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 23px; color: var(--terracotta); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .eyebrow > span:first-child { display: inline-block; width: 25px; height: 1px; flex: 0 0 25px; background: currentColor; }
-.hero .hero-eyebrow { color: var(--hero-accent); }
+.hero .hero-eyebrow { color: var(--home-hero-accent); }
 h1, h2, h3, p { margin-top: 0; }
 .hero h1 { max-width: 940px; margin-bottom: 20px; color: #fff8ee; font-family: var(--serif); font-size: clamp(42px, 7.3vw, 102px); font-weight: 500; letter-spacing: -3.2px; line-height: .99; }
-.hero h1 em, .city-hero h1 em { color: var(--hero-accent); }
+.hero h1 em { color: var(--home-hero-accent); }
+.city-hero h1 em { color: var(--hero-accent); }
 h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .hero-copy { max-width: 390px; margin-bottom: 32px; color: rgb(255 248 238 / 92%); font-size: 17px; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; gap: 28px; }
