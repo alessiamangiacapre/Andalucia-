@@ -5,7 +5,7 @@
   align-items: center;
   overflow: hidden;
   color: #fff;
-  background-color: #45554e;
+  background-color: var(--olive);
   background-position: center;
   background-size: cover;
 }
@@ -14,7 +14,7 @@
 .city-hero-slide::before { position: absolute; inset: 0; content: ""; background: var(--hero-photo) center / cover no-repeat; filter: blur(18px) brightness(.58); transform: scale(1.05); }
 .city-hero-slide-image { position: absolute; z-index: 1; top: 50%; right: 6%; width: min(54%, 680px); height: calc(100% - 64px); transform: translateY(-50%); object-fit: contain; object-position: center; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); }
 .city-hero-slide.is-active { opacity: 1; }
-.city-hero .hero-shade { background: linear-gradient(90deg, rgb(13 35 38 / 76%) 0%, rgb(13 35 38 / 58%) 35%, rgb(13 35 38 / 12%) 55%, transparent 75%), linear-gradient(0deg, rgb(13 35 38 / 22%), transparent 26%); }
+.city-hero .hero-shade { background: linear-gradient(90deg, rgb(32 29 25 / 76%) 0%, rgb(32 29 25 / 58%) 35%, rgb(32 29 25 / 12%) 55%, transparent 75%), linear-gradient(0deg, rgb(32 29 25 / 22%), transparent 26%); }
 .city-sevilla { background-image: url("https://live.staticflickr.com/5571/14722337183_85a3cf2d5b_b.jpg"); }
 .city-cadiz { background-image: url("https://live.staticflickr.com/8864/18765710612_2f4554c020_b.jpg"); }
 .city-malaga { background-image: url("https://live.staticflickr.com/7361/16316364420_b243a05f3d_b.jpg"); }
@@ -46,11 +46,11 @@
 .fact-card strong { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 18px; font-weight: 500; }
 .fact-card span { color: var(--muted); font-size: 11px; line-height: 1.6; }
 .itinerary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.itinerary-card { display: flex; min-height: 300px; flex-direction: column; padding: 24px; border: 1px solid rgb(23 59 69 / 17%); background: #fff; }
+.itinerary-card { display: flex; min-height: 300px; flex-direction: column; padding: 24px; border: 1px solid rgb(74 64 55 / 17%); background: #fff; }
 .itinerary-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 23px; color: var(--terracotta); font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 .itinerary-card h3, .city-experience-card h3 { margin-bottom: 12px; font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.2; }
 .itinerary-card p, .city-experience-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
-.itinerary-route { margin-top: auto; padding-top: 17px; border-top: 1px solid rgb(23 59 69 / 13%); color: var(--ink); font-size: 10px; font-weight: 600; line-height: 1.7; }
+.itinerary-route { margin-top: auto; padding-top: 17px; border-top: 1px solid rgb(74 64 55 / 13%); color: var(--ink); font-size: 10px; font-weight: 600; line-height: 1.7; }
 .city-experiences { padding: 100px 0 108px; background: var(--sand); }
 .city-experiences .city-section-heading { margin-bottom: 38px; }
 .city-experience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -77,9 +77,9 @@
 .tip-card strong { display: block; margin-bottom: 9px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
 .tip-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
 .city-next { padding: 78px 20px 82px; background: var(--ink); color: #fff; text-align: center; }
-.city-next .eyebrow { justify-content: center; color: #e3b18a; }
+.city-next .eyebrow { justify-content: center; color: var(--peach); }
 .city-next h2 { margin-bottom: 26px; font-size: clamp(40px, 5.2vw, 62px); }
-.city-next h2 em { color: #e3b18a; }
+.city-next h2 em { color: var(--peach); }
 
 @media (max-width: 1000px) {
   .city-experience-grid { grid-template-columns: repeat(2, 1fr); }

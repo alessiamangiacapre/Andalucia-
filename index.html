@@ -7,7 +7,7 @@
       name="description"
       content="Descubre experiencias auténticas, destinos inolvidables y la vibrante cultura de Andalucía."
     />
-    <meta name="theme-color" content="#173b45" />
+    <meta name="theme-color" content="#4a4037" />
     <title>Andalucía Experience — Descubre más. Vive cada momento.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,8 +36,7 @@
       <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
         <a href="#top" data-i18n="navHome">Inicio</a>
         <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
-        <a href="#destinations" data-i18n="navDestinations">Destinos</a>
-        <a href="#trip-planner" data-i18n="navTrip">Diseña tu viaje</a>
+        <a href="destinos.html" data-i18n="navDestinations">Destinos</a>
         <a href="#footer" data-i18n="navContact">Contacto</a>
         <a class="nav-cta" href="experiencias.html"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
         <div class="language-switch" role="group" aria-label="Seleccionar idioma">
@@ -57,7 +56,7 @@
           <p class="hero-copy" data-i18n="heroCopy">Mucho más que un destino. Un mundo de experiencias inolvidables.</p>
           <div class="hero-actions">
             <a class="button button-light" href="experiencias.html"><span data-i18n="heroExplore">Descubre experiencias</span> <span aria-hidden="true">↗</span></a>
-            <a class="text-link light-link" href="#destinations"><span data-i18n="heroDestinations">Descubre destinos</span> <span aria-hidden="true">↓</span></a>
+            <a class="text-link light-link" href="destinos.html"><span data-i18n="heroDestinations">Descubre destinos</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-caption"><span>37°23' N &nbsp; 5°59' W</span><span data-i18n="heroLocation">Sevilla, Andalucía</span></div>
@@ -155,17 +154,9 @@
           <a class="destination-card destination-granada" href="destinos/granada.html"><span data-i18n="granadaDesc">04 — Historia en cada piedra</span><strong>Granada</strong><b aria-hidden="true">↗</b></a>
           <a class="destination-card destination-jerez" href="destinos/jerez.html"><span data-i18n="jerezDesc">05 — Vino, caballos y flamenco</span><strong>Jerez</strong><b aria-hidden="true">↗</b></a>
         </div>
+        <a class="text-link dark-link destination-overview-link" href="destinos.html"><span data-i18n="viewAllDestinations">Ver todos los destinos</span> <span aria-hidden="true">↗</span></a>
       </section>
 
-      <section class="trip-banner" id="trip-planner">
-        <div class="trip-banner-inner">
-          <p class="eyebrow"><span></span><span data-i18n="tripEyebrow">Tu historia empieza aquí</span></p>
-          <h2 data-i18n-html="tripTitle">Tu próxima aventura<br />está <em>más cerca de lo que crees.</em></h2>
-          <p data-i18n="tripCopy">Déjate sorprender. Andalucía se encarga del resto.</p>
-          <a class="button button-light" href="#destinations"><span data-i18n="buildTrip">Diseña tu viaje</span> <span aria-hidden="true">↗</span></a>
-        </div>
-        <span class="banner-decoration" aria-hidden="true">A</span>
-      </section>
     </main>
 
     <footer class="site-footer" id="footer">
@@ -180,12 +171,43 @@
         <div class="footer-links">
           <span class="footer-label" data-i18n="footerExplore">Descubre</span>
           <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
-          <a href="#destinations" data-i18n="navDestinations">Destinos</a>
-          <a href="#trip-planner" data-i18n="buildTrip">Diseña tu viaje</a>
+          <a href="destinos.html" data-i18n="navDestinations">Destinos</a>
         </div>
         <div class="footer-links">
           <span class="footer-label" data-i18n="footerSayHola">Hablemos</span>
-          <a href="mailto:hola@andaluciaexperience.com">hola@andaluciaexperience.com</a>
+          <a href="mailto:a.mangiacapre@alum.uca.es">a.mangiacapre@alum.uca.es</a><a href="tel:+34646932029" data-i18n-aria="footerPhone" aria-label="Teléfono +34 646 932 029">+34 646 932 029</a>
+          <details class="contact-request" id="trip-request">
+            <summary data-contact-copy="tripSummary">Diseña tu viaje</summary>
+            <p class="contact-request-copy" data-contact-copy="description">Déjanos tus datos y prepara un correo para que podamos responderte.</p>
+            <form class="contact-form" id="contact-form">
+              <label class="contact-field">
+                <span data-contact-copy="name">Nombre</span>
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="email">Correo electrónico</span>
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="phone">Teléfono (opcional)</span>
+                <input name="phone" type="tel" autocomplete="tel" />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="message">¿Qué viaje tienes en mente?</span>
+                <textarea name="message" rows="4" required></textarea>
+              </label>
+              <label class="contact-consent">
+                <input name="consent" type="checkbox" required />
+                <span data-contact-copy="consent">Acepto incluir estos datos en el correo que enviaré para esta solicitud.</span>
+              </label>
+              <p class="contact-request-copy" data-contact-copy="privacy">Este sitio no guarda tus datos. Podrás abrir un borrador de correo; tendrás que enviarlo para que recibamos la solicitud.</p>
+              <div class="contact-form-actions">
+                <button class="button button-light" type="submit" data-contact-copy="submit">Preparar correo</button>
+                <p class="contact-form-status" id="contact-form-status" aria-live="polite" hidden></p>
+                <a class="button button-light contact-email-draft" id="contact-email-draft" hidden></a>
+              </div>
+            </form>
+          </details>
         </div>
         <a class="back-top" href="#top" aria-label="Volver arriba" data-i18n-aria="backTop">↑</a>
       </div>

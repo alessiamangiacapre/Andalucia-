@@ -5,7 +5,6 @@ const translations = {
     navHome: "Inicio",
     navExperiences: "Experiencias",
     navDestinations: "Destinos",
-    navTrip: "Diseña tu viaje",
     navContact: "Contacto",
     navExplore: "Explorar",
     mainNavigation: "Navegación principal",
@@ -43,6 +42,12 @@ const translations = {
     experiencesPageDescription: "Explora experiencias de cultura, mar, gastronomía y aventura en Andalucía.",
     experiencesPageHeading: "Experiencias que hacen<br /><em>el viaje inolvidable.</em>",
     experiencesPageCopy: "Elige un plan y descubre todos sus detalles en la guía de su ciudad.",
+    destinationsPageTitle: "Destinos de Andalucía — Andalucía Experience",
+    destinationsPageDescription: "Descubre los destinos más icónicos de Andalucía y explora la guía de cada lugar.",
+    destinationsPageEyebrow: "ANDALUCÍA, LUGAR A LUGAR",
+    destinationsPageHeading: "Los lugares más<br /><em>icónicos de Andalucía.</em>",
+    destinationsPageCopy: "De ciudades llenas de historia a rincones junto al mar: elige un destino y descubre qué hace especial cada lugar.",
+    viewAllDestinations: "Ver todos los destinos",
     flamencoLabel: "Descubre una noche de flamenco en Sevilla",
     tagCulture: "Cultura",
     twoHours: "2 horas",
@@ -68,13 +73,10 @@ const translations = {
     malagaDesc: "03 — Arte junto al mar",
     granadaDesc: "04 — Historia en cada piedra",
     jerezDesc: "05 — Vino, caballos y flamenco",
-    tripEyebrow: "Tu historia empieza aquí",
-    tripTitle: "Tu próxima aventura<br />está <em>más cerca de lo que crees.</em>",
-    tripCopy: "Déjate sorprender. Andalucía se encarga del resto.",
-    buildTrip: "Diseña tu viaje",
     footerTagline: "Descubre más.<br />Vive cada momento.",
     footerExplore: "Descubre",
     footerSayHola: "Hablemos",
+    footerPhone: "Teléfono +34 646 932 029",
     backTop: "Volver arriba",
     footerMadeFor: 'Hecho con amor por Andalucía <span aria-hidden="true">♥</span>',
   },
@@ -84,7 +86,6 @@ const translations = {
     navHome: "Home",
     navExperiences: "Experiences",
     navDestinations: "Destinations",
-    navTrip: "Build your trip",
     navContact: "Contact",
     navExplore: "Explore now",
     mainNavigation: "Main navigation",
@@ -122,6 +123,12 @@ const translations = {
     experiencesPageDescription: "Explore culture, coastal, food and adventure experiences across Andalucía.",
     experiencesPageHeading: "Experiences that make<br /><em>the journey unforgettable.</em>",
     experiencesPageCopy: "Choose an experience and find all the details in its city guide.",
+    destinationsPageTitle: "Andalucía destinations — Andalucía Experience",
+    destinationsPageDescription: "Discover Andalucía's most iconic destinations and explore a guide to each place.",
+    destinationsPageEyebrow: "ANDALUCÍA, PLACE BY PLACE",
+    destinationsPageHeading: "Andalucía's most iconic<br /><em>places.</em>",
+    destinationsPageCopy: "From historic cities to coastal hideaways: choose a destination and discover what makes it special.",
+    viewAllDestinations: "Explore all destinations",
     flamencoLabel: "Discover Flamenco Night in Sevilla",
     tagCulture: "Culture",
     twoHours: "2 hours",
@@ -147,13 +154,10 @@ const translations = {
     malagaDesc: "03 — Art meets the sea",
     granadaDesc: "04 — A story in every stone",
     jerezDesc: "05 — Sherry, horses & flamenco",
-    tripEyebrow: "Your story starts here",
-    tripTitle: "Your next adventure<br />is <em>closer than you think.</em>",
-    tripCopy: "Make room for the unexpected. Andalucía will take it from there.",
-    buildTrip: "Build your trip",
     footerTagline: "Discover more.<br />Experience everything.",
     footerExplore: "Explore",
     footerSayHola: "Say hola",
+    footerPhone: "Phone +34 646 932 029",
     backTop: "Back to top",
     footerMadeFor: 'Made for the love of Andalucía <span aria-hidden="true">♥</span>',
   },
@@ -161,7 +165,7 @@ const translations = {
 
 const contactFormTranslations = {
   es: {
-    title: "Cuéntanos qué viaje imaginas",
+    tripSummary: "Diseña tu viaje",
     description: "Déjanos tus datos y prepara un correo para que podamos responderte.",
     privacy: "Este sitio no guarda tus datos. Podrás abrir un borrador de correo; tendrás que enviarlo para que recibamos la solicitud.",
     name: "Nombre",
@@ -170,13 +174,12 @@ const contactFormTranslations = {
     message: "¿Qué viaje tienes en mente?",
     consent: "Acepto incluir estos datos en el correo que enviaré para esta solicitud.",
     submit: "Preparar correo",
-    close: "Cerrar ventana de contacto",
     prepared: "Solicitud preparada. Pulsa el enlace para abrir tu correo y después pulsa Enviar.",
     openEmail: "Abrir correo para enviar",
     subject: "Solicitud de contacto — Andalucía Experience",
   },
   en: {
-    title: "Tell us about the trip you have in mind",
+    tripSummary: "Build your trip",
     description: "Leave your details and prepare an email so we can reply.",
     privacy: "This site does not store your details. You can open an email draft; you need to send it for us to receive your request.",
     name: "Name",
@@ -185,7 +188,6 @@ const contactFormTranslations = {
     message: "What kind of trip are you planning?",
     consent: "I agree to include these details in the email I send with this request.",
     submit: "Prepare email",
-    close: "Close contact window",
     prepared: "Your request is ready. Open your email using the link, then press Send.",
     openEmail: "Open email to send",
     subject: "Contact request — Andalucía Experience",
@@ -195,108 +197,54 @@ const contactFormTranslations = {
 let currentLanguage = "es";
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
-const contactDialog = document.createElement("dialog");
+const contactForm = document.querySelector("#contact-form");
+const contactRequest = document.querySelector("#trip-request");
+const contactStatus = document.querySelector("#contact-form-status");
+const contactEmailDraft = document.querySelector("#contact-email-draft");
 
-contactDialog.id = "contact-dialog";
-contactDialog.className = "contact-dialog";
-contactDialog.setAttribute("aria-labelledby", "contact-dialog-title");
-contactDialog.innerHTML = `
-  <div class="contact-dialog-content">
-    <div class="contact-dialog-heading">
-      <div>
-        <p class="eyebrow"><span></span><span>Andalucía Experience</span></p>
-        <h2 id="contact-dialog-title" data-contact-copy="title"></h2>
-        <p class="contact-dialog-description" data-contact-copy="description"></p>
-      </div>
-      <button class="contact-dialog-close" type="button" data-contact-close data-contact-aria="close" aria-label="Cerrar ventana de contacto">×</button>
-    </div>
-    <form class="contact-form" id="contact-form">
-      <label class="contact-field">
-        <span data-contact-copy="name"></span>
-        <input name="name" type="text" autocomplete="name" required />
-      </label>
-      <label class="contact-field">
-        <span data-contact-copy="email"></span>
-        <input name="email" type="email" autocomplete="email" required />
-      </label>
-      <label class="contact-field">
-        <span data-contact-copy="phone"></span>
-        <input name="phone" type="tel" autocomplete="tel" />
-      </label>
-      <label class="contact-field contact-field-wide">
-        <span data-contact-copy="message"></span>
-        <textarea name="message" rows="4" required></textarea>
-      </label>
-      <label class="contact-consent contact-field-wide">
-        <input name="consent" type="checkbox" required />
-        <span data-contact-copy="consent"></span>
-      </label>
-      <p class="contact-privacy contact-field-wide" data-contact-copy="privacy"></p>
-      <div class="contact-form-actions contact-field-wide">
-        <button class="button button-light" type="submit" data-contact-copy="submit"></button>
-        <p class="contact-form-status" id="contact-form-status" aria-live="polite" hidden></p>
-        <a class="button button-light contact-email-draft" id="contact-email-draft" hidden></a>
-      </div>
-    </form>
-  </div>
-`;
-document.body.append(contactDialog);
-
-function renderContactDialog(language) {
+function renderContactForm(language) {
   const copy = contactFormTranslations[language];
-  contactDialog.querySelectorAll("[data-contact-copy]").forEach((element) => {
+  document.querySelectorAll("[data-contact-copy]").forEach((element) => {
     element.textContent = copy[element.dataset.contactCopy];
   });
-  contactDialog.querySelectorAll("[data-contact-aria]").forEach((element) => {
-    element.setAttribute("aria-label", copy[element.dataset.contactAria]);
-  });
+  if (contactStatus && !contactStatus.hidden) {
+    contactStatus.hidden = true;
+    contactEmailDraft.hidden = true;
+  }
 }
 
-document.querySelectorAll(
-  '[data-contact-dialog], [data-i18n="navTrip"], [data-i18n="navContact"], [data-i18n="buildTrip"], a[href^="mailto:hola@andaluciaexperience.com"]',
-).forEach((trigger) => {
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    contactDialog.showModal();
-    contactDialog.querySelector('input[name="name"]').focus();
+if (contactForm) {
+  contactForm.addEventListener("input", () => {
+    contactStatus.hidden = true;
+    contactEmailDraft.hidden = true;
   });
-});
 
-contactDialog.querySelector("#contact-form").addEventListener("input", () => {
-  contactDialog.querySelector("#contact-form-status").hidden = true;
-  contactDialog.querySelector("#contact-email-draft").hidden = true;
-});
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const copy = contactFormTranslations[currentLanguage];
+    const fields = [
+      `${copy.name}: ${formData.get("name")}`,
+      `${copy.email}: ${formData.get("email")}`,
+      formData.get("phone") ? `${copy.phone}: ${formData.get("phone")}` : "",
+      `${copy.message}: ${formData.get("message")}`,
+    ].filter(Boolean);
+    contactEmailDraft.href = `mailto:a.mangiacapre@alum.uca.es?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(fields.join("\n\n"))}`;
+    contactEmailDraft.textContent = copy.openEmail;
+    contactEmailDraft.hidden = false;
+    contactStatus.textContent = copy.prepared;
+    contactStatus.hidden = false;
+    contactEmailDraft.focus();
+  });
 
-contactDialog.querySelector("#contact-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const formData = new FormData(event.currentTarget);
-  const copy = contactFormTranslations[currentLanguage];
-  const fields = [
-    `${copy.name}: ${formData.get("name")}`,
-    `${copy.email}: ${formData.get("email")}`,
-    formData.get("phone") ? `${copy.phone}: ${formData.get("phone")}` : "",
-    `${copy.message}: ${formData.get("message")}`,
-  ].filter(Boolean);
-  const emailDraft = contactDialog.querySelector("#contact-email-draft");
-  emailDraft.href = `mailto:hola@andaluciaexperience.com?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(fields.join("\n\n"))}`;
-  emailDraft.textContent = copy.openEmail;
-  emailDraft.hidden = false;
-  const status = contactDialog.querySelector("#contact-form-status");
-  status.textContent = copy.prepared;
-  status.hidden = false;
-  emailDraft.focus();
-});
-
-contactDialog.querySelector("[data-contact-close]").addEventListener("click", () => contactDialog.close());
-contactDialog.addEventListener("close", () => {
-  contactDialog.querySelector("#contact-form").reset();
-  contactDialog.querySelector("#contact-form-status").hidden = true;
-  contactDialog.querySelector("#contact-email-draft").hidden = true;
-});
-contactDialog.addEventListener("click", (event) => {
-  if (event.target === contactDialog) contactDialog.close();
-});
-document.addEventListener("site-language-change", (event) => renderContactDialog(event.detail.language));
+  contactRequest.addEventListener("toggle", () => {
+    if (contactRequest.open) return;
+    contactForm.reset();
+    contactStatus.hidden = true;
+    contactEmailDraft.hidden = true;
+  });
+}
+document.addEventListener("site-language-change", (event) => renderContactForm(event.detail.language));
 
 function setLanguage(language, remember = false) {
   const copy = translations[language];
@@ -315,6 +263,9 @@ function setLanguage(language, remember = false) {
   } else if (document.body.dataset.page === "experiences") {
     document.title = copy.experiencesPageTitle;
     description.content = copy.experiencesPageDescription;
+  } else if (document.body.dataset.page === "destinations") {
+    document.title = copy.destinationsPageTitle;
+    description.content = copy.destinationsPageDescription;
   }
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Descubre los destinos más icónicos de Andalucía y explora la guía de cada lugar."
+    />
+    <meta name="theme-color" content="#4a4037" />
+    <title>Destinos de Andalucía — Andalucía Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body class="destinations-page" data-page="destinations">
+    <header class="site-header" id="top">
+      <a class="brand" href="index.html#top" aria-label="Inicio de Andalucía Experience">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">ANDALUCÍA <span>EXPERIENCE</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
+        <a href="index.html#top" data-i18n="navHome">Inicio</a>
+        <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
+        <a href="destinos.html" aria-current="page" data-i18n="navDestinations">Destinos</a>
+        <a href="index.html#footer" data-i18n="navContact">Contacto</a>
+        <a class="nav-cta" href="experiencias.html"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
+        <div class="language-switch" role="group" aria-label="Seleccionar idioma">
+          <button type="button" data-language="es" aria-pressed="true">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="destination-directory">
+        <div class="section-wrap">
+          <div class="destination-page-heading">
+            <p class="eyebrow"><span></span><span data-i18n="destinationsPageEyebrow">ANDALUCÍA, LUGAR A LUGAR</span></p>
+            <h1 data-i18n-html="destinationsPageHeading">Los lugares más icónicos de<br /><em>Andalucía.</em></h1>
+            <p data-i18n="destinationsPageCopy">De ciudades llenas de historia a rincones junto al mar: elige un destino y descubre qué hace especial cada lugar.</p>
+          </div>
+          <div class="destination-grid destination-directory-grid">
+            <a class="destination-card destination-sevilla" href="destinos/sevilla.html">
+              <span data-i18n="sevillaDesc">01 — La capital con duende</span><strong>Sevilla</strong><b aria-hidden="true">↗</b>
+            </a>
+            <a class="destination-card destination-cadiz" href="destinos/cadiz.html">
+              <span data-i18n="cadizDesc">02 — Brisa y sal</span><strong>Cádiz</strong><b aria-hidden="true">↗</b>
+            </a>
+            <a class="destination-card destination-malaga" href="destinos/malaga.html">
+              <span data-i18n="malagaDesc">03 — Arte junto al mar</span><strong>Málaga</strong><b aria-hidden="true">↗</b>
+            </a>
+            <a class="destination-card destination-granada" href="destinos/granada.html">
+              <span data-i18n="granadaDesc">04 — Historia en cada piedra</span><strong>Granada</strong><b aria-hidden="true">↗</b>
+            </a>
+            <a class="destination-card destination-jerez" href="destinos/jerez.html">
+              <span data-i18n="jerezDesc">05 — Vino, caballos y flamenco</span><strong>Jerez</strong><b aria-hidden="true">↗</b>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="footer-main section-wrap">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="index.html#top">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span class="brand-name">ANDALUCÍA <span>EXPERIENCE</span></span>
+          </a>
+          <p data-i18n-html="footerTagline">Descubre más.<br />Vive cada momento.</p>
+        </div>
+        <div class="footer-links">
+          <span class="footer-label" data-i18n="footerExplore">Descubre</span>
+          <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
+          <a href="destinos.html" data-i18n="navDestinations">Destinos</a>
+        </div>
+        <div class="footer-links">
+          <span class="footer-label" data-i18n="footerSayHola">Hablemos</span>
+          <a href="mailto:a.mangiacapre@alum.uca.es">a.mangiacapre@alum.uca.es</a>
+          <a href="tel:+34646932029" data-i18n-aria="footerPhone" aria-label="Teléfono +34 646 932 029">+34 646 932 029</a>
+        </div>
+        <a class="back-top" href="#top" aria-label="Volver arriba" data-i18n-aria="backTop">↑</a>
+      </div>
+      <div class="footer-bottom section-wrap">
+        <span>© <span id="current-year">2026</span> Andalucía Experience</span>
+        <span data-i18n-html="footerMadeFor">Hecho con amor por Andalucía <span aria-hidden="true">♥</span></span>
+      </div>
+    </footer>
+  </body>
+</html>
