@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-  document.querySelectorAll("main > section:not(.hero):not(.city-hero), main article, main .category-card, main .destination-card")
+  document.querySelectorAll("main > section:not(.hero):not(.city-hero):not(.experience-directory), main article, main .category-card, main .destination-card")
     .forEach((element, index) => {
       element.classList.add("reveal");
       element.style.setProperty("--reveal-delay", `${(index % 5) * 70}ms`);

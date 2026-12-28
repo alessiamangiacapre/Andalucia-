@@ -99,17 +99,24 @@ const experiencePhotos = {
       credit: { title: "Sierra de Grazalema (Cádiz)", creator: "MACHMo", source: "https://www.flickr.com/photos/148299960@N06/33912701758", license: "Public Domain Mark 1.0", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" },
     },
     {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Zahara_de_la_Sierra%2C_mirador_de_Currin.jpg/960px-Zahara_de_la_Sierra%2C_mirador_de_Currin.jpg",
-      alt: { es: "Zahara de la Sierra, uno de los Pueblos Blancos", en: "Zahara de la Sierra, one of the White Villages" },
-      credit: { title: "Zahara de la Sierra, mirador de Currin", creator: "Agustin13apc", source: "https://commons.wikimedia.org/wiki/File:Zahara_de_la_Sierra,_mirador_de_Currin.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+      url: `../foto/${encodeURIComponent("WhatsApp Image 2026-12-28 at 3.44.24 PM (1).jpeg")}`,
+      alt: { es: "Calle blanca de Arcos de la Frontera con el letrero «Bésame en este arco»", en: "Whitewashed lane in Arcos de la Frontera with a “Kiss me in this arch” sign" },
     },
-    { id: "photo-1500375592092-40eb2168fd21", alt: { es: "Olas en la bahía de Cádiz", en: "Waves in the Bay of Cádiz" } },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Castillo_de_San_Sebastian%2C_Cadiz_-_52343613292.jpg/1280px-Castillo_de_San_Sebastian%2C_Cadiz_-_52343613292.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Castillo de San Sebastián junto al mar en Cádiz", en: "San Sebastián Castle beside the sea in Cádiz" },
+      credit: { title: "Castillo de San Sebastian, Cadiz", creator: "Werner Wilmes", source: "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Sebastian,_Cadiz_-_52343613292.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    {
+      url: `../foto/${encodeURIComponent("WhatsApp Image 2026-12-28 at 3.44.23 PM (1).jpeg")}`,
+      alt: { es: "Letras de Arcos de la Frontera con el pueblo blanco al fondo", en: "Arcos de la Frontera sign with the white village in the background" },
+    },
   ],
   malaga: [
     {
-      url: "https://live.staticflickr.com/7361/16316364420_b243a05f3d_b.jpg",
-      alt: { es: "Naranjos en la Alcazaba de Málaga", en: "Orange trees in Málaga's Alcazaba" },
-      credit: { title: "Orange trees in Alcazaba, Malaga, Spain", creator: "Kristoffer Trolle", source: "https://www.flickr.com/photos/126744325@N07/16316364420", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Malaga_-_Roman_Theatre.jpg/1280px-Malaga_-_Roman_Theatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Teatro Romano y Alcazaba de Málaga", en: "Roman Theatre and Alcazaba of Málaga" },
+      credit: { title: "Malaga - Roman Theatre", creator: "Ingo Mehling", source: "https://commons.wikimedia.org/wiki/File:Malaga_-_Roman_Theatre.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
     },
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/MuseoPicassoMalaga.jpg/960px-MuseoPicassoMalaga.jpg",
@@ -121,7 +128,11 @@ const experiencePhotos = {
       alt: { es: "Pasarela del Caminito del Rey en el desfiladero de los Gaitanes", en: "Caminito del Rey walkway in the Gaitanes Gorge" },
       credit: { title: "Caminito del Rey 3", creator: "Gabirulo", source: "https://www.flickr.com/photos/gabirulo/138203146/", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
     },
-    { id: "photo-1519046904884-53103b34b206", alt: { es: "Playa mediterránea en la costa de Málaga", en: "Mediterranean beach on the Málaga coast" } },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Beach_of_Malaga.jpg/1280px-Beach_of_Malaga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Playa de la Malagueta y costa de Málaga", en: "La Malagueta Beach on the Málaga coast" },
+      credit: { title: "Beach of Malaga", creator: "Francesca Be", source: "https://commons.wikimedia.org/wiki/File:Beach_of_Malaga.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
   ],
   granada: [
     {
@@ -185,27 +196,48 @@ const heroSlideshowPhotos = {
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM (1).jpeg"),
   ],
   cadiz: [
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (4).jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (3).jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (5).jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.25 PM.jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.24 PM (1).jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.23 PM (1).jpeg"),
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.23 PM.jpeg"),
+    experiencePhotos.cadiz[0],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Vistas_desde_la_Torre_Tavira_%2820026849533%29.jpg/1280px-Vistas_desde_la_Torre_Tavira_%2820026849533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Vista de Cádiz desde la Torre Tavira", en: "View of Cádiz from Torre Tavira" },
+      credit: { title: "Vistas desde la Torre Tavira", creator: "Emilio J. Rodríguez Posada", source: "https://commons.wikimedia.org/wiki/File:Vistas_desde_la_Torre_Tavira_(20026849533).jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    experiencePhotos.cadiz[1],
+    experiencePhotos.cadiz[4],
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/5/51/PanCadiz02copia.jpg",
+      alt: { es: "Catedral de Cádiz iluminada por la noche", en: "Cádiz Cathedral illuminated at night" },
+      credit: { title: "PanCadiz02copia", creator: "Yildori", source: "https://commons.wikimedia.org/wiki/File:PanCadiz02copia.jpg", license: "CC BY-SA 3.0 ES", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en" },
+    },
   ],
   malaga: [
-    localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (6).jpeg"),
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Malaga_2023.jpg/1280px-Malaga_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Vista de la ciudad de Málaga", en: "View of Málaga city" },
+      credit: { title: "Málaga 2023", creator: "Viktar Palstsiuk", source: "https://commons.wikimedia.org/wiki/File:Malaga_2023.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Alcazaba_de_M%C3%A1laga_overview.jpg/1280px-Alcazaba_de_M%C3%A1laga_overview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Vista panorámica de la Alcazaba de Málaga", en: "Panoramic view of Málaga's Alcazaba" },
+      credit: { title: "Alcazaba de Málaga overview", creator: "Fernando", source: "https://commons.wikimedia.org/wiki/File:Alcazaba_de_M%C3%A1laga_overview.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_M%C3%A1laga%2C_2016.jpg/1280px-Cathedral_of_M%C3%A1laga%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Catedral de la Encarnación de Málaga", en: "Cathedral of the Incarnation in Málaga" },
+      credit: { title: "Cathedral of Málaga, 2016", creator: "Euku", source: "https://commons.wikimedia.org/wiki/File:Cathedral_of_M%C3%A1laga,_2016.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Puerto_de_M%C3%A1laga_090308.jpg/1280px-Puerto_de_M%C3%A1laga_090308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Puerto de Málaga visto desde el Castillo de Gibralfaro", en: "Port of Málaga seen from Gibralfaro Castle" },
+      credit: { title: "Puerto de Málaga 090308", creator: "Grez", source: "https://commons.wikimedia.org/wiki/File:Puerto_de_M%C3%A1laga_090308.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/a/ad/M%C3%A1laga_vista_a%C3%A9rea.jpg",
+      alt: { es: "Vista aérea de Málaga y su costa", en: "Aerial view of Málaga and its coast" },
+      credit: { title: "Málaga vista aérea", creator: "PresleyJesus", source: "https://commons.wikimedia.org/wiki/File:M%C3%A1laga_vista_a%C3%A9rea.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
     experiencePhotos.malaga[0],
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg/1280px-Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg",
-      alt: { es: "Pasarela y desfiladero del Caminito del Rey, Málaga", en: "Walkway and gorge at Caminito del Rey, Málaga" },
-      credit: { title: "Caminito del Rey, salida sur, desfiladero del Gran Gaitán", creator: "Malopez 21", source: "https://commons.wikimedia.org/wiki/File:Caminito_del_Rey,_salida_sur,_desfiladero_del_Gran_Gait%C3%A1n.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-    },
-    {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Vista_de_Pedregalejo.jpg/1280px-Vista_de_Pedregalejo.jpg",
-      alt: { es: "Vista del barrio costero de Pedregalejo, Málaga", en: "View of Málaga's coastal Pedregalejo neighbourhood" },
-      credit: { title: "Vista de Pedregalejo", creator: "Tyk", source: "https://commons.wikimedia.org/wiki/File:Vista_de_Pedregalejo.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
-    },
+    experiencePhotos.malaga[3],
   ],
   granada: [
     experiencePhotos.granada[0],
@@ -328,6 +360,7 @@ const destinations = {
         ["Naturaleza", "Miradores de Grazalema", "Explora senderos señalizados y miradores respetando las normas del parque natural."],
         ["Pueblos", "Ruta de los Pueblos Blancos", "Elige unas pocas paradas entre Arcos, Grazalema, Zahara, Olvera y Setenil."],
         ["Mar", "Paseo en barco por la bahía", "Consulta las salidas locales y las condiciones del mar antes de reservar."],
+        ["Pueblos", "Arcos de la Frontera", "Haz una parada en sus calles blancas y su casco histórico durante la ruta serrana."],
       ],
       tips: [
         ["En la sierra", "Un coche ayuda a enlazar pueblos; comprueba cierres, aparcamiento y tiempos de conducción en mapas actualizados."],
@@ -367,6 +400,7 @@ const destinations = {
         ["Nature", "Grazalema viewpoints", "Explore marked trails and viewpoints while following the natural park's rules."],
         ["Villages", "White Villages route", "Choose a few stops among Arcos, Grazalema, Zahara, Olvera and Setenil."],
         ["Sea", "Boat trip around the bay", "Check local departures and sea conditions before booking."],
+        ["White Villages", "Arcos de la Frontera", "Stop among its whitewashed streets and historic centre on the mountain route."],
       ],
       tips: [
         ["In the Sierra", "A car helps connect villages; check closures, parking and driving times on current maps."],
@@ -648,6 +682,16 @@ function updateHeroSlideshowCredit(photo) {
 function initializeHeroSlideshow() {
   const container = document.querySelector("#city-hero-slideshow");
   const button = document.querySelector("#city-slideshow-toggle");
+  const hero = container && container.closest(".city-hero");
+  const photoCredit = document.querySelector("#city-hero-photo-credit");
+  if (hero && photoCredit && !photoCredit.parentElement.classList.contains("city-photo-credits")) {
+    const creditRow = document.createElement("div");
+    creditRow.className = "city-photo-credits section-wrap";
+    creditRow.append(photoCredit);
+    hero.after(creditRow);
+    const oldCaption = hero.querySelector(".hero-caption");
+    if (oldCaption) oldCaption.remove();
+  }
   if (!container || !button || container.dataset.initialized) return;
 
   const slug = document.body.dataset.destination;
