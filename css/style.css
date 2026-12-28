@@ -83,9 +83,11 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .scroll-cue span { display: block; width: 1px; height: 22px; background: white; animation: scroll-down 1.6s ease-in-out infinite; }
 @keyframes scroll-down { 0% { transform: translateY(0); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
 
-.home-video { padding-top: 72px; padding-bottom: 20px; }
-.home-video .section-heading { margin-bottom: 25px; }
-.home-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); object-fit: cover; }
+.home-video { padding: 72px 0 84px; background: linear-gradient(180deg, var(--paper) 0%, var(--sand) 90px, var(--sand) calc(100% - 90px), var(--paper) 100%); }
+.home-video .section-heading { margin: 0 auto 28px; text-align: center; }
+.home-video .section-heading .eyebrow { justify-content: center; }
+.home-video-frame { width: min(920px, 100%); margin: 0 auto; padding: 12px; border: 1px solid rgb(74 64 55 / 12%); border-radius: 10px; background: var(--paper); box-shadow: 0 22px 50px rgb(74 64 55 / 14%); }
+.home-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; background: var(--ink); object-fit: cover; }
 
 .intro { display: grid; grid-template-columns: 1fr .68fr; align-items: end; gap: 70px; padding-top: 112px; padding-bottom: 45px; }
 .section-heading .eyebrow { margin-bottom: 17px; }
@@ -252,7 +254,9 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .hero h1 { font-size: clamp(49px, 12vw, 73px); letter-spacing: -2px; }
   .hero-copy { max-width: 320px; font-size: 15px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
-  .home-video { padding-top: 52px; padding-bottom: 10px; }
+  .home-video { padding: 52px 0 62px; background: linear-gradient(180deg, var(--paper) 0%, var(--sand) 58px, var(--sand) calc(100% - 58px), var(--paper) 100%); }
+  .home-video .section-heading { margin-bottom: 20px; }
+  .home-video-frame { padding: 7px; border-radius: 8px; }
   body[data-page="home"] .navigation.is-open, body[data-destination] .navigation.is-open { color: #fff; }
   body[data-page="home"] .navigation.is-open .language-switch button, body[data-destination] .navigation.is-open .language-switch button { color: rgb(255 255 255 / 65%); }
   body[data-page="home"] .navigation.is-open .language-switch button[aria-pressed="true"], body[data-destination] .navigation.is-open .language-switch button[aria-pressed="true"] { color: #fff; }

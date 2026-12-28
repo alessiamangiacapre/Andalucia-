@@ -52,7 +52,7 @@
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow"><span></span><span data-i18n="heroEyebrow">El sur de España, para sentirlo</span></p>
-          <h1 id="hero-title" data-i18n-html="heroTitle">Descubre la<br />magia de <em>Andalucía.</em></h1>
+          <h1 id="hero-title" data-i18n-html="heroTitle">Descubre<br />la magia de <em>Andalucía.</em></h1>
           <p class="hero-copy" data-i18n="heroCopy">Mucho más que un destino. Un mundo de experiencias inolvidables.</p>
           <div class="hero-actions">
             <a class="button button-light" href="experiencias.html"><span data-i18n="heroExplore">Descubre experiencias</span> <span aria-hidden="true">↗</span></a>
@@ -63,15 +63,19 @@
         <a class="scroll-cue" href="#experiences" aria-label="Desplázate para descubrir experiencias" data-i18n-aria="scrollLabel"><span></span></a>
       </section>
 
-      <section class="home-video section-wrap" aria-labelledby="home-video-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span><span data-i18n="homeVideoEyebrow">Una mirada a Andalucía</span></p>
-          <h2 id="home-video-title" data-i18n="homeVideoTitle">Andalucía en movimiento</h2>
+      <section class="home-video" aria-labelledby="home-video-title">
+        <div class="home-video-inner section-wrap">
+          <div class="section-heading">
+            <p class="eyebrow"><span></span><span data-i18n="homeVideoEyebrow">Una mirada a Andalucía</span></p>
+            <h2 id="home-video-title" data-i18n="homeVideoTitle">Andalucía en movimiento</h2>
+          </div>
+          <div class="home-video-frame">
+            <video class="home-video-player" controls playsinline preload="metadata" aria-label="Video de Andalucía" data-i18n-aria="homeVideoLabel">
+              <source src="video/video.mp4" type="video/mp4" />
+              Tu navegador no admite la reproducción de vídeo.
+            </video>
+          </div>
         </div>
-        <video class="home-video-player" controls playsinline preload="metadata" aria-label="Video de Andalucía" data-i18n-aria="homeVideoLabel">
-          <source src="video/video.mp4" type="video/mp4" />
-          Tu navegador no admite la reproducción de vídeo.
-        </video>
       </section>
 
       <section class="intro section-wrap" id="experiences">
