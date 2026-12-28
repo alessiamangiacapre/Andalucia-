@@ -155,13 +155,16 @@ let currentLanguage = "es";
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 
-function setLanguage(language) {
+function setLanguage(language, remember = false) {
   const copy = translations[language];
   if (!copy) return;
 
+  if (remember) {
+    localStorage.setItem("andalucia-language", language);
+  }
+
   currentLanguage = language;
   document.documentElement.lang = language;
-  document.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
   document.title = copy.title;
   document.querySelector('meta[name="description"]').content = copy.description;
 
@@ -191,10 +194,12 @@ function setLanguage(language) {
     const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-label", isExpanded ? copy.closeMenu : copy.openMenu);
   }
+
+  document.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
 }
 
 document.querySelectorAll("[data-language]").forEach((button) => {
-  button.addEventListener("click", () => setLanguage(button.dataset.language));
+  button.addEventListener("click", () => setLanguage(button.dataset.language, true));
 });
 
 if (menuToggle && navigation) {
@@ -222,4 +227,5 @@ if (year) {
   year.textContent = String(new Date().getFullYear());
 }
 
-setLanguage("es");
+const savedLanguage = localStorage.getItem("andalucia-language");
+setLanguage(savedLanguage === "en" ? "en" : "es");

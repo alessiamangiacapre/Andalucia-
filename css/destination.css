@@ -42,8 +42,10 @@
 .city-experiences { padding: 100px 0 108px; background: var(--sand); }
 .city-experiences .city-section-heading { margin-bottom: 38px; }
 .city-experience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.city-experience-card { min-height: 255px; padding: 21px; background: #fff; }
-.city-experience-card .experience-type { display: inline-block; margin-bottom: 24px; color: var(--terracotta); font-size: 9px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+.city-experience-card { min-height: 340px; overflow: hidden; background: #fff; }
+.city-experience-photo { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; background: var(--sand); }
+.city-experience-content { padding: 19px; }
+.city-experience-card .experience-type { display: inline-block; margin-bottom: 14px; color: var(--terracotta); font-size: 9px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
 .city-experience-card h3 { font-size: 20px; }
 .city-experience-card p { margin-bottom: 0; }
 .city-tips { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; padding-top: 105px; padding-bottom: 112px; }
@@ -77,8 +79,9 @@
   .itinerary-topline { margin-bottom: 17px; }
   .city-experiences { padding: 75px 0 80px; }
   .city-experience-grid { grid-template-columns: 1fr; gap: 9px; }
-  .city-experience-card { min-height: 0; padding: 19px; }
-  .city-experience-card .experience-type { margin-bottom: 14px; }
+  .city-experience-card { min-height: 0; }
+  .city-experience-photo { aspect-ratio: 1.7; }
+  .city-experience-content { padding: 18px; }
   .city-tips { gap: 25px; padding-top: 76px; padding-bottom: 80px; }
   .tip-list { grid-template-columns: 1fr; gap: 9px; }
   .city-next { padding: 68px 20px 73px; }
