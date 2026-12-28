@@ -159,9 +159,144 @@ const translations = {
   },
 };
 
+const contactFormTranslations = {
+  es: {
+    title: "Cuéntanos qué viaje imaginas",
+    description: "Déjanos tus datos y prepara un correo para que podamos responderte.",
+    privacy: "Este sitio no guarda tus datos. Podrás abrir un borrador de correo; tendrás que enviarlo para que recibamos la solicitud.",
+    name: "Nombre",
+    email: "Correo electrónico",
+    phone: "Teléfono (opcional)",
+    message: "¿Qué viaje tienes en mente?",
+    consent: "Acepto incluir estos datos en el correo que enviaré para esta solicitud.",
+    submit: "Preparar correo",
+    close: "Cerrar ventana de contacto",
+    prepared: "Solicitud preparada. Pulsa el enlace para abrir tu correo y después pulsa Enviar.",
+    openEmail: "Abrir correo para enviar",
+    subject: "Solicitud de contacto — Andalucía Experience",
+  },
+  en: {
+    title: "Tell us about the trip you have in mind",
+    description: "Leave your details and prepare an email so we can reply.",
+    privacy: "This site does not store your details. You can open an email draft; you need to send it for us to receive your request.",
+    name: "Name",
+    email: "Email address",
+    phone: "Phone (optional)",
+    message: "What kind of trip are you planning?",
+    consent: "I agree to include these details in the email I send with this request.",
+    submit: "Prepare email",
+    close: "Close contact window",
+    prepared: "Your request is ready. Open your email using the link, then press Send.",
+    openEmail: "Open email to send",
+    subject: "Contact request — Andalucía Experience",
+  },
+};
+
 let currentLanguage = "es";
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
+const contactDialog = document.createElement("dialog");
+
+contactDialog.id = "contact-dialog";
+contactDialog.className = "contact-dialog";
+contactDialog.setAttribute("aria-labelledby", "contact-dialog-title");
+contactDialog.innerHTML = `
+  <div class="contact-dialog-content">
+    <div class="contact-dialog-heading">
+      <div>
+        <p class="eyebrow"><span></span><span>Andalucía Experience</span></p>
+        <h2 id="contact-dialog-title" data-contact-copy="title"></h2>
+        <p class="contact-dialog-description" data-contact-copy="description"></p>
+      </div>
+      <button class="contact-dialog-close" type="button" data-contact-close data-contact-aria="close" aria-label="Cerrar ventana de contacto">×</button>
+    </div>
+    <form class="contact-form" id="contact-form">
+      <label class="contact-field">
+        <span data-contact-copy="name"></span>
+        <input name="name" type="text" autocomplete="name" required />
+      </label>
+      <label class="contact-field">
+        <span data-contact-copy="email"></span>
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label class="contact-field">
+        <span data-contact-copy="phone"></span>
+        <input name="phone" type="tel" autocomplete="tel" />
+      </label>
+      <label class="contact-field contact-field-wide">
+        <span data-contact-copy="message"></span>
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <label class="contact-consent contact-field-wide">
+        <input name="consent" type="checkbox" required />
+        <span data-contact-copy="consent"></span>
+      </label>
+      <p class="contact-privacy contact-field-wide" data-contact-copy="privacy"></p>
+      <div class="contact-form-actions contact-field-wide">
+        <button class="button button-light" type="submit" data-contact-copy="submit"></button>
+        <p class="contact-form-status" id="contact-form-status" aria-live="polite" hidden></p>
+        <a class="button button-light contact-email-draft" id="contact-email-draft" hidden></a>
+      </div>
+    </form>
+  </div>
+`;
+document.body.append(contactDialog);
+
+function renderContactDialog(language) {
+  const copy = contactFormTranslations[language];
+  contactDialog.querySelectorAll("[data-contact-copy]").forEach((element) => {
+    element.textContent = copy[element.dataset.contactCopy];
+  });
+  contactDialog.querySelectorAll("[data-contact-aria]").forEach((element) => {
+    element.setAttribute("aria-label", copy[element.dataset.contactAria]);
+  });
+}
+
+document.querySelectorAll(
+  '[data-contact-dialog], [data-i18n="navTrip"], [data-i18n="navContact"], [data-i18n="buildTrip"], a[href^="mailto:hola@andaluciaexperience.com"]',
+).forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    contactDialog.showModal();
+    contactDialog.querySelector('input[name="name"]').focus();
+  });
+});
+
+contactDialog.querySelector("#contact-form").addEventListener("input", () => {
+  contactDialog.querySelector("#contact-form-status").hidden = true;
+  contactDialog.querySelector("#contact-email-draft").hidden = true;
+});
+
+contactDialog.querySelector("#contact-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const copy = contactFormTranslations[currentLanguage];
+  const fields = [
+    `${copy.name}: ${formData.get("name")}`,
+    `${copy.email}: ${formData.get("email")}`,
+    formData.get("phone") ? `${copy.phone}: ${formData.get("phone")}` : "",
+    `${copy.message}: ${formData.get("message")}`,
+  ].filter(Boolean);
+  const emailDraft = contactDialog.querySelector("#contact-email-draft");
+  emailDraft.href = `mailto:hola@andaluciaexperience.com?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(fields.join("\n\n"))}`;
+  emailDraft.textContent = copy.openEmail;
+  emailDraft.hidden = false;
+  const status = contactDialog.querySelector("#contact-form-status");
+  status.textContent = copy.prepared;
+  status.hidden = false;
+  emailDraft.focus();
+});
+
+contactDialog.querySelector("[data-contact-close]").addEventListener("click", () => contactDialog.close());
+contactDialog.addEventListener("close", () => {
+  contactDialog.querySelector("#contact-form").reset();
+  contactDialog.querySelector("#contact-form-status").hidden = true;
+  contactDialog.querySelector("#contact-email-draft").hidden = true;
+});
+contactDialog.addEventListener("click", (event) => {
+  if (event.target === contactDialog) contactDialog.close();
+});
+document.addEventListener("site-language-change", (event) => renderContactDialog(event.detail.language));
 
 function setLanguage(language, remember = false) {
   const copy = translations[language];
@@ -228,7 +363,7 @@ if (menuToggle && navigation) {
   });
 
   navigation.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement && window.matchMedia("(max-width: 720px)").matches) {
+    if (event.target instanceof Element && event.target.closest("a") && window.matchMedia("(max-width: 720px)").matches) {
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", translations[currentLanguage].openMenu);
       navigation.classList.remove("is-open");
