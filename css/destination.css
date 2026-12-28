@@ -1,7 +1,7 @@
 .city-hero {
   position: relative;
   display: flex;
-  min-height: 640px;
+  min-height: min(760px, 100svh);
   align-items: center;
   overflow: hidden;
   color: #fff;
