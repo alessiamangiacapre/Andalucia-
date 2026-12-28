@@ -35,6 +35,7 @@
     </header>
     <main>
       <section class="city-hero city-sevilla" aria-labelledby="city-title">
+        <div class="city-hero-slideshow" id="city-hero-slideshow" aria-hidden="true"></div>
         <div class="hero-shade"></div>
         <div class="city-hero-content section-wrap">
           <a class="city-back" href="../index.html#destinations"><span aria-hidden="true">←</span> <span data-dest-i18n="back">Volver a destinos</span></a>
@@ -42,8 +43,9 @@
           <h1 id="city-title" data-city-field="name">Sevilla</h1>
           <p class="city-hero-copy" data-city-field="tagline">Patios escondidos, plazas llenas de vida y noches que piden una guitarra.</p>
           <a class="button button-light" href="#itineraries"><span data-dest-i18n="heroCta">Explora los itinerarios</span><span aria-hidden="true">↓</span></a>
+          <button class="city-slideshow-toggle" id="city-slideshow-toggle" type="button" aria-label="Pausar fotos" aria-pressed="false" data-dest-i18n="pauseSlideshow">Pausar fotos</button>
         </div>
-        <div class="hero-caption"><span data-dest-i18n="heroCaption">GUÍA DE VIAJE</span><span data-city-field="caption">Sevilla, Andalucía</span></div>
+        <div class="hero-caption"><span data-dest-i18n="heroCaption">GUÍA DE VIAJE</span><span data-city-field="caption">Sevilla, Andalucía</span><span class="hero-photo-credit" id="city-hero-photo-credit"></span></div>
       </section>
       <section class="city-intro section-wrap">
         <div>
@@ -71,6 +73,14 @@
           <div class="city-experience-grid" id="city-experiences"></div>
         </div>
       </section>
+      <section class="city-gems section-wrap" id="gems">
+        <div class="city-section-heading">
+          <p class="eyebrow"><span></span><span data-dest-i18n="gemsEyebrow">Detalles que suelen pasar desapercibidos</span></p>
+          <h2 data-dest-i18n-html="gemsTitle">Pequeñas joyas<br /><em>para vivir el lugar.</em></h2>
+          <p data-dest-i18n="gemsIntro">Ideas sencillas para descubrir rincones y costumbres con otro ritmo.</p>
+        </div>
+        <div class="gem-grid" id="city-gems"></div>
+      </section>
       <section class="city-tips section-wrap" id="tips">
         <div class="city-section-heading">
           <p class="eyebrow"><span></span><span data-dest-i18n="tipsEyebrow">Consejos de viaje</span></p>
@@ -95,6 +105,7 @@
           <a href="../index.html#experiences" data-i18n="navExperiences">Experiencias</a>
           <a href="../index.html#destinations" data-i18n="navDestinations">Destinos</a>
           <a href="#itineraries" data-dest-i18n="footerRoutes">Itinerarios</a>
+          <a href="#gems" data-dest-i18n="footerGems">Joyas locales</a>
         </div>
         <div class="footer-links">
           <span class="footer-label" data-i18n="footerSayHola">Hablemos</span>

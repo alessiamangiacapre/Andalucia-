@@ -10,16 +10,24 @@ const destinationCopy = {
     experienceEyebrow: "Más que una visita",
     experienceTitle: "Experiencias para<br /><em>recordar.</em>",
     experienceIntro: "Planes locales para conocer la esencia de la ciudad.",
+    gemsEyebrow: "Detalles que suelen pasar desapercibidos",
+    gemsTitle: "Pequeñas joyas<br /><em>para vivir el lugar.</em>",
+    gemsIntro: "Ideas sencillas para descubrir rincones y costumbres con otro ritmo.",
     tipsEyebrow: "Consejos de viaje",
-    tipsTitle: "Unos detalles<br /><em>que marcan la diferencia.</em>",
+    tipsTitle: "Consejos prácticos<br /><em>para viajar mejor.</em>",
     nextEyebrow: "Sigue explorando",
     nextTitle: "Andalucía tiene<br /><em>mucho más que contar.</em>",
     tagline: "Descubre más.<br />Vive cada momento.",
     footerRoutes: "Itinerarios",
+    footerGems: "Joyas locales",
     footerMadeFor: 'Hecho con amor por Andalucía <span aria-hidden="true">♥</span>',
     backTop: "Volver arriba",
     route: "Ruta",
     experience: "Experiencia",
+    gem: "JOYITA LOCAL",
+    photoCredit: "Foto:",
+    pauseSlideshow: "Pausar fotos",
+    playSlideshow: "Reanudar fotos",
   },
   en: {
     back: "Back to destinations",
@@ -32,49 +40,178 @@ const destinationCopy = {
     experienceEyebrow: "More than a visit",
     experienceTitle: "Experiences to<br /><em>remember.</em>",
     experienceIntro: "Local plans to get to know the character of each place.",
+    gemsEyebrow: "Little details worth discovering",
+    gemsTitle: "Local gems<br /><em>to experience the place.</em>",
+    gemsIntro: "Simple ideas for finding special corners and local traditions at your own pace.",
     tipsEyebrow: "Travel tips",
-    tipsTitle: "A few details<br /><em>make all the difference.</em>",
+    tipsTitle: "Practical tips<br /><em>for a smoother trip.</em>",
     nextEyebrow: "Keep exploring",
     nextTitle: "Andalucía has<br /><em>so much more to tell.</em>",
     tagline: "Discover more.<br />Experience everything.",
     footerRoutes: "Itineraries",
+    footerGems: "Local gems",
     footerMadeFor: 'Made for the love of Andalucía <span aria-hidden="true">♥</span>',
     backTop: "Back to top",
     route: "Route",
     experience: "Experience",
+    gem: "LOCAL GEM",
+    photoCredit: "Photo:",
+    pauseSlideshow: "Pause photos",
+    playSlideshow: "Resume photos",
   },
 };
 
 const experiencePhotos = {
   sevilla: [
-    "photo-1509840841025-9088ba78a826",
-    "photo-1504609813442-a8924e83f76e",
-    "photo-1510812431401-41d2bd2722f3",
-    "photo-1539037116277-4db20889f2d4",
+    {
+      url: "https://live.staticflickr.com/5571/14722337183_85a3cf2d5b_b.jpg",
+      alt: { es: "Patio de Banderas junto al Real Alcázar de Sevilla", en: "Patio de Banderas beside Seville's Royal Alcázar" },
+      credit: { title: "Patio de Banderas - Real Alcazar - Seville", creator: "ell brown", source: "https://www.flickr.com/photos/39415781@N06/14722337183", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    {
+      url: "https://live.staticflickr.com/3644/3473114416_aa1b3c230a_b.jpg",
+      alt: { es: "Actuación de flamenco en Sevilla", en: "Flamenco performance in Seville" },
+      credit: { title: "Flamenco@Seville", creator: "parthisix", source: "https://www.flickr.com/photos/11922460@N06/3473114416", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido para acompañar una ruta gastronómica", en: "Wine served alongside a food tour" } },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Plaza_santa_amrta_sevilla.jpg/960px-Plaza_santa_amrta_sevilla.jpg",
+      alt: { es: "Plaza Santa Marta en el barrio de Santa Cruz, Sevilla", en: "Plaza Santa Marta in Seville's Santa Cruz quarter" },
+      credit: { title: "Plaza Santa Marta de Sevilla", creator: "peribanyez", source: "https://commons.wikimedia.org/wiki/File:Plaza_santa_amrta_sevilla.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
   ],
   cadiz: [
-    "photo-1539037116277-4db20889f2d4",
-    "photo-1500375592092-40eb2168fd21",
-    "photo-1470770841072-f978cf4d019e",
-    "photo-1509840841025-9088ba78a826",
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/3/35/Cadiz_aerea.jpg",
+      alt: { es: "Vista aérea de la ciudad de Cádiz", en: "Aerial view of Cádiz" },
+      credit: { title: "Cadiz aerea", creator: "fuente: COVT", source: "https://commons.wikimedia.org/wiki/File:Cadiz_aerea.jpg", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/" },
+    },
+    {
+      url: "https://live.staticflickr.com/8864/18765710612_2f4554c020_b.jpg",
+      alt: { es: "Playa de La Caleta en Cádiz", en: "La Caleta Beach in Cádiz" },
+      credit: { title: "La Caleta", creator: "hernanpba", source: "https://www.flickr.com/photos/67430875@N03/18765710612", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    {
+      url: "https://live.staticflickr.com/65535/33912701758_9b1e6b7c08_b.jpg",
+      alt: { es: "Paisaje de la Sierra de Grazalema, en Cádiz", en: "Landscape in the Sierra de Grazalema, Cádiz" },
+      credit: { title: "Sierra de Grazalema (Cádiz)", creator: "MACHMo", source: "https://www.flickr.com/photos/148299960@N06/33912701758", license: "Public Domain Mark 1.0", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Zahara_de_la_Sierra%2C_mirador_de_Currin.jpg/960px-Zahara_de_la_Sierra%2C_mirador_de_Currin.jpg",
+      alt: { es: "Zahara de la Sierra, uno de los Pueblos Blancos", en: "Zahara de la Sierra, one of the White Villages" },
+      credit: { title: "Zahara de la Sierra, mirador de Currin", creator: "Agustin13apc", source: "https://commons.wikimedia.org/wiki/File:Zahara_de_la_Sierra,_mirador_de_Currin.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    },
   ],
   malaga: [
-    "photo-1509840841025-9088ba78a826",
-    "photo-1559386484-97dfc0e15539",
-    "photo-1470770841072-f978cf4d019e",
-    "photo-1500375592092-40eb2168fd21",
+    {
+      url: "https://live.staticflickr.com/7361/16316364420_b243a05f3d_b.jpg",
+      alt: { es: "Naranjos en la Alcazaba de Málaga", en: "Orange trees in Málaga's Alcazaba" },
+      credit: { title: "Orange trees in Alcazaba, Malaga, Spain", creator: "Kristoffer Trolle", source: "https://www.flickr.com/photos/126744325@N07/16316364420", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/MuseoPicassoMalaga.jpg/960px-MuseoPicassoMalaga.jpg",
+      alt: { es: "Entrada del Museo Picasso de Málaga", en: "Entrance to Málaga's Picasso Museum" },
+      credit: { title: "Museo Picasso Málaga", creator: "Llecco", source: "https://commons.wikimedia.org/wiki/File:MuseoPicassoMalaga.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Caminito_del_Rey_3.jpg",
+      alt: { es: "Pasarela del Caminito del Rey en el desfiladero de los Gaitanes", en: "Caminito del Rey walkway in the Gaitanes Gorge" },
+      credit: { title: "Caminito del Rey 3", creator: "Gabirulo", source: "https://www.flickr.com/photos/gabirulo/138203146/", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    { id: "photo-1519046904884-53103b34b206", alt: { es: "Playa mediterránea en la costa de Málaga", en: "Mediterranean beach on the Málaga coast" } },
   ],
   granada: [
-    "photo-1509840841025-9088ba78a826",
-    "photo-1539037116277-4db20889f2d4",
-    "photo-1504609813442-a8924e83f76e",
-    "photo-1510812431401-41d2bd2722f3",
+    {
+      url: "https://live.staticflickr.com/5579/14443071617_5c363ae023_b.jpg",
+      alt: { es: "Detalle de una vidriera en los Palacios Nazaríes de la Alhambra", en: "Stained-glass detail in the Nasrid Palaces of the Alhambra" },
+      credit: { title: "Nasrid Palaces - The Alhambra - Granada", creator: "ell brown", source: "https://www.flickr.com/photos/39415781@N06/14443071617", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/El_Albayz%C3%ADn_panorama_%282010%29.jpg/960px-El_Albayz%C3%ADn_panorama_%282010%29.jpg",
+      alt: { es: "Panorámica del Albaicín de Granada", en: "Panorama of Granada's Albaicín quarter" },
+      credit: { title: "El Albayzín panorama (2010)", creator: "Bert K.", source: "https://flickr.com/photos/22746515@N02/5125891340", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sacromonte_Nasrid_wall_Granada_Spain.jpg/960px-Sacromonte_Nasrid_wall_Granada_Spain.jpg",
+      alt: { es: "Cuevas y muralla nazarí en el barrio del Sacromonte, Granada", en: "Cave homes and Nasrid wall in Granada's Sacromonte quarter" },
+      credit: { title: "Sacromonte Nasrid wall Granada Spain", creator: "Jebulon", source: "https://commons.wikimedia.org/wiki/File:Sacromonte_Nasrid_wall_Granada_Spain.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    },
+    { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido en una mesa de Granada", en: "Wine served at a table in Granada" } },
   ],
   jerez: [
-    "photo-1510812431401-41d2bd2722f3",
-    "photo-1553284965-83fd3e82fa5a",
-    "photo-1504609813442-a8924e83f76e",
-    "photo-1509840841025-9088ba78a826",
+    { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido para una cata en Jerez", en: "Wine served for a tasting in Jerez" } },
+    {
+      url: "https://live.staticflickr.com/3557/3349161560_bcfa6b1200_b.jpg",
+      alt: { es: "Caballos en la Feria del Caballo de Jerez", en: "Horses at Jerez Horse Fair" },
+      credit: { title: "Feria del Caballo - Jerez Horse Fair", creator: "Dominic's pics", source: "https://www.flickr.com/photos/64097751@N00/3349161560", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    { id: "photo-1504609813442-a8924e83f76e", alt: { es: "Actuación de flamenco en un tablao", en: "Flamenco performance in a tablao" } },
+    {
+      url: "https://live.staticflickr.com/4281/35673586766_3a111b81b1_b.jpg",
+      alt: { es: "Alcázar de Jerez de la Frontera", en: "Alcázar of Jerez de la Frontera" },
+      credit: { title: "Alcázar de Jerez de la Frontera", creator: "pom'.", source: "https://www.flickr.com/photos/146832554@N06/35673586766", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+  ],
+};
+
+const heroSlideshowPhotos = {
+  sevilla: [
+    experiencePhotos.sevilla[0],
+    experiencePhotos.sevilla[1],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sevilla-3-12_%2848040411218%29.jpg/960px-Sevilla-3-12_%2848040411218%29.jpg",
+      alt: { es: "Vista del barrio de Triana, Sevilla", en: "View of Seville's Triana quarter" },
+      credit: { title: "Sevilla-3-12 (48040411218)", creator: "Ajay Suresh", source: "https://commons.wikimedia.org/wiki/File:Sevilla-3-12_(48040411218).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    experiencePhotos.sevilla[3],
+  ],
+  cadiz: [
+    experiencePhotos.cadiz[0],
+    experiencePhotos.cadiz[1],
+    experiencePhotos.cadiz[2],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Alcazaba_and_Town_%281%29.jpg/960px-Alcazaba_and_Town_%281%29.jpg",
+      alt: { es: "El castillo y el pueblo blanco de Zahara de la Sierra", en: "The castle and white village of Zahara de la Sierra" },
+      credit: { title: "Alcazaba and Town (1)", creator: "Lesamourai", source: "https://commons.wikimedia.org/wiki/File:Alcazaba_and_Town_(1).jpg", license: "Dominio público", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" },
+    },
+  ],
+  malaga: [
+    experiencePhotos.malaga[0],
+    experiencePhotos.malaga[1],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg/1280px-Caminito_del_Rey%2C_salida_sur%2C_desfiladero_del_Gran_Gait%C3%A1n.jpg",
+      alt: { es: "Pasarela y desfiladero del Caminito del Rey, Málaga", en: "Walkway and gorge at Caminito del Rey, Málaga" },
+      credit: { title: "Caminito del Rey, salida sur, desfiladero del Gran Gaitán", creator: "Malopez 21", source: "https://commons.wikimedia.org/wiki/File:Caminito_del_Rey,_salida_sur,_desfiladero_del_Gran_Gait%C3%A1n.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Vista_de_Pedregalejo.jpg/1280px-Vista_de_Pedregalejo.jpg",
+      alt: { es: "Vista del barrio costero de Pedregalejo, Málaga", en: "View of Málaga's coastal Pedregalejo neighbourhood" },
+      credit: { title: "Vista de Pedregalejo", creator: "Tyk", source: "https://commons.wikimedia.org/wiki/File:Vista_de_Pedregalejo.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+    },
+  ],
+  granada: [
+    experiencePhotos.granada[0],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/1280px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+      alt: { es: "La Alhambra al atardecer desde el mirador de San Nicolás, Granada", en: "The Alhambra at sunset from Granada's San Nicolás viewpoint" },
+      credit: { title: "Granada - View from Mirador de San Nicolás - 02", creator: "Benjamin Smith and Diego Delso", source: "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    experiencePhotos.granada[1],
+    experiencePhotos.granada[2],
+  ],
+  jerez: [
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg/1280px-%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg",
+      alt: { es: "Interior de la bodega Diez Mérito en Jerez", en: "Interior of the Diez Mérito winery in Jerez" },
+      credit: { title: "Diez Merito Winery in Jerez", creator: "Holger Uwe Schmitt", source: "https://commons.wikimedia.org/wiki/File:%22Eine_der_%C3%A4ltesten_und_renommiertesten_Weinkellereien_der_Region%22._01.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    experiencePhotos.jerez[1],
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg/1280px-%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg",
+      alt: { es: "Panorámica urbana de Jerez de la Frontera", en: "City panorama of Jerez de la Frontera" },
+      credit: { title: "Jerez de la Frontera (cropped)", creator: "Annie and Andrew", source: "https://commons.wikimedia.org/wiki/File:%28Jerez_de_la_Frontera%29_DSC_0560_%286271831479%29_%28cropped%29.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    experiencePhotos.jerez[3],
   ],
 };
 
@@ -109,6 +246,11 @@ const destinations = {
         ["Cómo moverse", "El centro histórico se recorre bien a pie; tranvía, autobús y bicicleta ayudan en trayectos más largos."],
         ["Flamenco", "Consulta duración, ubicación y condiciones del espectáculo antes de reservar."],
       ],
+      gems: [
+        ["Triana al caer la tarde", "Cruza el puente y pasea por la calle Betis cuando baja el sol: desde la otra orilla se disfruta una vista abierta del centro."],
+        ["Un respiro en María Luisa", "Entra al parque desde la Plaza de España y alarga el paseo por sus avenidas arboladas, lejos del ritmo del casco antiguo."],
+        ["Desayuno de barrio", "Busca una cafetería concurrida por vecinos fuera de las calles monumentales y pide tostada con aceite y tomate."],
+      ],
     },
     en: {
       name: "Seville",
@@ -138,6 +280,11 @@ const destinations = {
         ["Heat", "In summer, plan outdoor visits early or late in the day and carry water."],
         ["Getting around", "The historic centre is easy on foot; tram, bus and bicycle help with longer trips."],
         ["Flamenco", "Check show duration, location and booking conditions before you reserve."],
+      ],
+      gems: [
+        ["Triana at golden hour", "Cross the bridge and stroll along Calle Betis as the sun drops; the opposite bank opens up a lovely view of the centre."],
+        ["A pause in María Luisa Park", "Enter from Plaza de España and follow the tree-lined avenues for a quieter break from the historic centre."],
+        ["A neighbourhood breakfast", "Look for a busy café away from the monument-lined streets and try toast with olive oil and tomato."],
       ],
     },
   },
@@ -174,6 +321,11 @@ const destinations = {
         ["Verano", "Reserva alojamiento con antelación y lleva agua, protección solar y calzado cómodo."],
         ["Añade paradas", "Bornos, Espera, Villamartín, El Gastor, Torre Alháquime, Alcalá del Valle y Prado del Rey permiten diseñar variantes."],
       ],
+      gems: [
+        ["La Caleta sin prisas", "Pasea hasta el castillo de San Sebastián y vuelve por la orilla; la luz cambia mucho al final de la tarde."],
+        ["Mercado por la mañana", "Acércate al Mercado Central temprano para ver el ambiente local y hacer una parada para desayunar."],
+        ["Mirador en Zahara", "Sube al castillo de Zahara de la Sierra si está abierto y reserva un rato para las vistas del embalse y la sierra."],
+      ],
     },
     en: {
       name: "Cádiz",
@@ -207,6 +359,11 @@ const destinations = {
         ["Summer", "Book accommodation ahead and bring water, sun protection and comfortable shoes."],
         ["Add a detour", "Bornos, Espera, Villamartín, El Gastor, Torre Alháquime, Alcalá del Valle and Prado del Rey make possible route variations."],
       ],
+      gems: [
+        ["La Caleta at an easy pace", "Walk out to San Sebastián Castle and return along the shore; the light changes beautifully in the late afternoon."],
+        ["A morning market stop", "Visit Central Market early to catch the local buzz and pause for breakfast."],
+        ["A Zahara viewpoint", "Climb to Zahara de la Sierra castle if it is open and allow time for views over the reservoir and mountains."],
+      ],
     },
   },
   malaga: {
@@ -239,6 +396,11 @@ const destinations = {
         ["Museos", "Revisa días de cierre, horarios y posibles entradas con franja horaria."],
         ["Playa", "Consulta el estado del mar y las banderas; sigue siempre las indicaciones locales."],
       ],
+      gems: [
+        ["El mercado de Atarazanas", "Ve a media mañana para recorrer los puestos y fijarte en la vidriera histórica antes de elegir dónde picar algo."],
+        ["Vistas desde Gibralfaro", "Sube con tiempo hasta el mirador para ver el puerto y la plaza de toros; comprueba el acceso y el transporte del día."],
+        ["Espetos junto al mar", "Alarga el paseo hasta Pedregalejo y pregunta qué pescado está disponible; los espetos se preparan al momento en los merenderos."],
+      ],
     },
     en: {
       name: "Málaga",
@@ -268,6 +430,11 @@ const destinations = {
         ["Getting there", "Check how to reach and leave the trails; don't assume transport runs as a loop."],
         ["Museums", "Check closing days, opening times and timed-entry requirements."],
         ["Beach", "Check sea conditions and flags; always follow local guidance."],
+      ],
+      gems: [
+        ["Atarazanas Market", "Go mid-morning to browse the stalls, notice the historic stained-glass window and choose a spot for a snack."],
+        ["Views from Gibralfaro", "Allow time to reach the viewpoint for views over the port and bullring; check access and transport for the day."],
+        ["Espetos by the sea", "Continue your walk to Pedregalejo and ask what fish is available; espetos are grilled to order at the beach restaurants."],
       ],
     },
   },
@@ -301,6 +468,11 @@ const destinations = {
         ["Transporte", "Comprueba las líneas de microbús y sus recorridos actualizados para subir a los barrios altos."],
         ["Sierra Nevada", "El tiempo y la temporada condicionan las excursiones; revisa avisos y accesos el mismo día."],
       ],
+      gems: [
+        ["Un mirador menos concurrido", "Si te apetece caminar cuesta arriba, continúa desde el Albaicín hacia San Miguel Alto y consulta la puesta de sol desde allí."],
+        ["Carrera del Darro temprano", "Pasea junto al río por la mañana, antes de que se llenen sus callejuelas y puentes."],
+        ["Tapas sin itinerario", "Elige un bar con ambiente local y pregunta por la tapa del día; las costumbres y lo que se incluye varían según el establecimiento."],
+      ],
     },
     en: {
       name: "Granada",
@@ -330,6 +502,11 @@ const destinations = {
         ["Steep streets", "Albaicín and Sacromonte have slopes and uneven paving: wear comfortable shoes."],
         ["Transport", "Check current minibus routes and stops for reaching the upper neighbourhoods."],
         ["Sierra Nevada", "Weather and season affect excursions; check alerts and access on the day."],
+      ],
+      gems: [
+        ["A quieter viewpoint", "If you are happy with an uphill walk, continue from Albaicín towards San Miguel Alto and check the sunset from there."],
+        ["Carrera del Darro early", "Walk beside the river in the morning, before its narrow lanes and bridges get busy."],
+        ["Tapas without a checklist", "Choose a bar with a local feel and ask about the tapa of the day; customs and what is included vary by venue."],
       ],
     },
   },
@@ -363,6 +540,11 @@ const destinations = {
         ["Horarios", "Las visitas a bodegas y espectáculos tienen programación propia; confirma el mismo día."],
         ["Escapada regional", "Para enlazar Jerez, El Puerto y Sanlúcar, revisa trenes, autobuses y horarios de vuelta."],
       ],
+      gems: [
+        ["Pregunta por un tabanco", "Pide una recomendación de vino por copa y acompáñalo con algo sencillo de la carta; cada local tiene su propio ambiente."],
+        ["Paseo por San Miguel", "Alarga la visita al centro por las calles del barrio de San Miguel, ligado a la tradición flamenca de Jerez."],
+        ["Bodega con tiempo", "Elige una visita guiada y deja un margen para recorrer el casco antiguo después, en vez de encadenar varias catas."],
+      ],
     },
     en: {
       name: "Jerez de la Frontera",
@@ -393,9 +575,119 @@ const destinations = {
         ["Schedules", "Bodega visits and performances follow their own calendars; confirm on the day."],
         ["Regional trip", "For Jerez, El Puerto and Sanlúcar, check trains, buses and return times."],
       ],
+      gems: [
+        ["Ask about a tabanco", "Ask for a by-the-glass sherry recommendation and pair it with something simple from the menu; each place has its own feel."],
+        ["Walk through San Miguel", "Extend your central stroll into the San Miguel neighbourhood, closely tied to Jerez's flamenco tradition."],
+        ["Take your time at a bodega", "Choose one guided visit and leave room to explore the old town afterwards instead of rushing between tastings."],
+      ],
     },
   },
 };
+
+let activeDestinationLanguage = "es";
+let heroSlideshowTimer = null;
+let heroSlideshowIndex = 0;
+let heroSlideshowPaused = false;
+
+function experiencePhotoUrl(photo, width = 800) {
+  if (photo.url) return photo.url;
+  const quality = width > 800 ? 85 : 80;
+  return `https://images.unsplash.com/${photo.id}?auto=format&fit=crop&w=${width}&q=${quality}`;
+}
+
+function updateHeroSlideshowButton() {
+  const button = document.querySelector("#city-slideshow-toggle");
+  if (!button) return;
+  const label = destinationCopy[activeDestinationLanguage][heroSlideshowPaused ? "playSlideshow" : "pauseSlideshow"];
+  button.textContent = label;
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-pressed", String(heroSlideshowPaused));
+}
+
+function updateHeroSlideshowCredit(photo) {
+  const credit = document.querySelector("#city-hero-photo-credit");
+  if (!credit) return;
+  credit.replaceChildren();
+
+  if (!photo.credit) {
+    credit.hidden = true;
+    return;
+  }
+
+  credit.hidden = false;
+  const source = document.createElement("a");
+  source.href = photo.credit.source;
+  source.target = "_blank";
+  source.rel = "noreferrer";
+  source.title = photo.credit.title;
+  source.textContent = `${destinationCopy[activeDestinationLanguage].photoCredit} ${photo.credit.creator}`;
+  const license = document.createElement("a");
+  license.href = photo.credit.licenseUrl;
+  license.target = "_blank";
+  license.rel = "noreferrer";
+  license.textContent = photo.credit.license;
+  credit.append(source, document.createTextNode(" · "), license);
+}
+
+function initializeHeroSlideshow() {
+  const container = document.querySelector("#city-hero-slideshow");
+  const button = document.querySelector("#city-slideshow-toggle");
+  if (!container || !button || container.dataset.initialized) return;
+
+  const slug = document.body.dataset.destination;
+  const photos = heroSlideshowPhotos[slug];
+  if (!photos || photos.length === 0) {
+    console.error(`Missing hero photos for destination "${slug}".`);
+    return;
+  }
+
+  photos.forEach((photo, index) => {
+    const image = document.createElement("img");
+    image.className = "city-hero-slide";
+    image.src = experiencePhotoUrl(photo, 2200);
+    image.alt = "";
+    image.setAttribute("aria-hidden", "true");
+    image.loading = "eager";
+    image.decoding = "async";
+    if (index === 0) image.fetchPriority = "high";
+    container.append(image);
+  });
+  container.dataset.initialized = "true";
+
+  const slides = Array.from(container.children);
+  slides[0].classList.add("is-active");
+  heroSlideshowIndex = 0;
+  heroSlideshowPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const start = () => {
+    if (heroSlideshowTimer !== null || heroSlideshowPaused || document.hidden || slides.length < 2) return;
+    heroSlideshowTimer = window.setInterval(() => {
+      slides[heroSlideshowIndex].classList.remove("is-active");
+      heroSlideshowIndex = (heroSlideshowIndex + 1) % slides.length;
+      slides[heroSlideshowIndex].classList.add("is-active");
+      updateHeroSlideshowCredit(photos[heroSlideshowIndex]);
+    }, 5000);
+  };
+  const stop = () => {
+    if (heroSlideshowTimer === null) return;
+    window.clearInterval(heroSlideshowTimer);
+    heroSlideshowTimer = null;
+  };
+
+  button.addEventListener("click", () => {
+    heroSlideshowPaused = !heroSlideshowPaused;
+    if (heroSlideshowPaused) stop();
+    else start();
+    updateHeroSlideshowButton();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  updateHeroSlideshowButton();
+  start();
+}
 
 function createTextElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -427,11 +719,11 @@ function renderCards(container, items, className, language) {
       card.append(topline, createTextElement("h3", "", item.title), createTextElement("p", "", item.summary));
       card.append(createTextElement("div", "itinerary-route", item.route));
     } else if (className === "city-experience-card") {
-      const photoId = experiencePhotos[document.body.dataset.destination][index];
+      const photo = experiencePhotos[document.body.dataset.destination][index];
       const image = document.createElement("img");
       image.className = "city-experience-photo";
-      image.src = `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=800&q=80`;
-      image.alt = item[1];
+      image.src = experiencePhotoUrl(photo);
+      image.alt = photo.alt[language];
       image.loading = "lazy";
       image.decoding = "async";
 
@@ -442,7 +734,29 @@ function renderCards(container, items, className, language) {
         createTextElement("h3", "", item[1]),
         createTextElement("p", "", item[2]),
       );
-      card.append(image, content);
+      card.append(image);
+      if (photo.credit) {
+        const credit = createTextElement("p", "photo-credit", "");
+        const source = document.createElement("a");
+        source.href = photo.credit.source;
+        source.target = "_blank";
+        source.rel = "noreferrer";
+        source.textContent = `${photo.credit.title} — ${photo.credit.creator}`;
+        const license = document.createElement("a");
+        license.href = photo.credit.licenseUrl;
+        license.target = "_blank";
+        license.rel = "noreferrer";
+        license.textContent = photo.credit.license;
+        credit.append(document.createTextNode(`${destinationCopy[language].photoCredit} `), source, document.createTextNode(" · "), license);
+        card.append(credit);
+      }
+      card.append(content);
+    } else if (className === "gem-card") {
+      card.append(
+        createTextElement("span", "gem-index", `${String(index + 1).padStart(2, "0")} · ${destinationCopy[language].gem}`),
+        createTextElement("h3", "", item[0]),
+        createTextElement("p", "", item[1]),
+      );
     } else {
       card.append(createTextElement("strong", "", item[0]), createTextElement("p", "", item[1]));
     }
@@ -459,6 +773,8 @@ function renderDestination(language) {
     return;
   }
 
+  activeDestinationLanguage = language;
+  initializeHeroSlideshow();
   const common = destinationCopy[language];
   document.title = `${content.name} — Andalucía Experience`;
   document.querySelector('meta[name="description"]').content = content.introCopy;
@@ -481,7 +797,10 @@ function renderDestination(language) {
   renderCards(document.querySelector("#city-facts"), content.facts, "fact-card", language);
   renderCards(document.querySelector("#city-itineraries"), content.itineraries, "itinerary-card", language);
   renderCards(document.querySelector("#city-experiences"), content.experiences, "city-experience-card", language);
+  renderCards(document.querySelector("#city-gems"), content.gems, "gem-card", language);
   renderCards(document.querySelector("#city-tips"), content.tips, "tip-card", language);
+  updateHeroSlideshowButton();
+  updateHeroSlideshowCredit(heroSlideshowPhotos[slug][heroSlideshowIndex]);
 }
 
 document.addEventListener("site-language-change", (event) => {
