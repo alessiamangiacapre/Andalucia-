@@ -329,3 +329,87 @@ if (year) {
 
 const savedLanguage = localStorage.getItem("andalucia-language");
 setLanguage(savedLanguage === "en" ? "en" : "es");
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+  document.querySelectorAll("main > section:not(.hero):not(.city-hero), main article, main .category-card, main .destination-card")
+    .forEach((element, index) => {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", `${(index % 5) * 70}ms`);
+      revealObserver.observe(element);
+    });
+}, { once: true });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) return;
+
+  const hero = document.querySelector(".hero, .city-hero");
+  let frameRequested = false;
+
+  const updateScrollEffects = () => {
+    if (reducedMotion.matches || frameRequested) return;
+    frameRequested = true;
+    window.requestAnimationFrame(() => {
+      frameRequested = false;
+      if (reducedMotion.matches) return;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      document.body.style.setProperty("--scroll-progress", String(Math.min(Math.max(progress, 0), 1)));
+
+      if (hero) {
+        const parallax = Math.min(Math.max(window.scrollY * 0.12, 0), 72);
+        hero.style.setProperty("--hero-parallax", `${parallax}px`);
+      }
+    });
+  };
+
+  window.addEventListener("scroll", updateScrollEffects, { passive: true });
+  window.addEventListener("resize", updateScrollEffects);
+  updateScrollEffects();
+
+  reducedMotion.addEventListener("change", (event) => {
+    if (!event.matches) {
+      updateScrollEffects();
+      return;
+    }
+
+    document.body.style.removeProperty("--scroll-progress");
+    if (hero) hero.style.removeProperty("--hero-parallax");
+    document.querySelectorAll(".is-tilting").forEach((card) => {
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--card-rotate-x");
+      card.style.removeProperty("--card-rotate-y");
+    });
+  });
+
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll(".category-card, .destination-card, .experience-card, .city-experience-card")
+    .forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || reducedMotion.matches) return;
+        const bounds = card.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty("--card-rotate-x", `${(-vertical * 7).toFixed(2)}deg`);
+        card.style.setProperty("--card-rotate-y", `${(horizontal * 7).toFixed(2)}deg`);
+        card.classList.add("is-tilting");
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.removeProperty("--card-rotate-x");
+        card.style.removeProperty("--card-rotate-y");
+      });
+    });
+}, { once: true });

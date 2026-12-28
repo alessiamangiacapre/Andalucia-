@@ -163,8 +163,23 @@ function localHeroPhoto(filename) {
 
 const heroSlideshowPhotos = {
   sevilla: [
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/1280px-Sevilla_Cathedral_-_Southeast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Fachada sureste de la Catedral de Sevilla y la Giralda", en: "Southeast facade of Seville Cathedral and the Giralda" },
+      credit: { title: "Sevilla Cathedral - Southeast", creator: "Ingo Mehling", source: "https://commons.wikimedia.org/wiki/File:Sevilla_Cathedral_-_Southeast.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.28 PM (1).jpeg"),
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Puente_de_triana_2013An010.jpg/1280px-Puente_de_triana_2013An010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Puente de Triana sobre el Guadalquivir con el barrio de Triana al fondo", en: "Triana Bridge over the Guadalquivir with the Triana district in the background" },
+      credit: { title: "Puente de triana 2013An010", creator: "Anual", source: "https://commons.wikimedia.org/wiki/File:Puente_de_triana_2013An010.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM.jpeg"),
+    {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Metropol_Parasol%2C_Seville%2C_Spain_%2816502038801%29.jpg/1280px-Metropol_Parasol%2C_Seville%2C_Spain_%2816502038801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: { es: "Estructura del Metropol Parasol, conocido como Las Setas de Sevilla", en: "Metropol Parasol structure, known as the Seville Mushrooms" },
+      credit: { title: "Metropol Parasol, Seville, Spain", creator: "Kristoffer Trolle", source: "https://commons.wikimedia.org/wiki/File:Metropol_Parasol,_Seville,_Spain_(16502038801).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    },
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.24 PM.jpeg"),
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.26 PM.jpeg"),
     localHeroPhoto("WhatsApp Image 2026-12-28 at 3.44.27 PM (1).jpeg"),
