@@ -39,6 +39,19 @@ const translations = {
     popularEyebrow: "Los favoritos de quienes viven aquí",
     popularTitle: "Momentos que merecen<br /><em>el viaje.</em>",
     allExperiences: "Ver experiencias",
+    agendaEyebrow: "Agenda local",
+    agendaTitle: "Próximos eventos<br /><em>en Andalucía.</em>",
+    agendaCopy: "Una selección de actividades y eventos para estos días.",
+    agendaViewAll: "Consultar todos los eventos de la semana",
+    agendaPageEyebrow: "Agenda de la semana",
+    agendaPageTitle: "Todos los eventos<br /><em>de esta semana.</em>",
+    agendaPageCopy: "Consulta la tabla completa de eventos, horarios, precios y fuentes oficiales.",
+    agendaTableLabel: "Tabla de eventos; desplázate horizontalmente para ver todas las columnas",
+    agendaLoading: "Cargando eventos...",
+    agendaError: "No se pudo cargar la agenda. Comprueba tu conexión.",
+    agendaEmpty: "No hay eventos para mostrar.",
+    agendaOpenSource: "Abrir fuente",
+    agendaColumns: ["Fecha", "Experiencia", "Ciudad", "Horario", "Precio (€)", "Categoría", "Fuente oficial", "Nota"],
     experiencesPageTitle: "Experiencias — Andalucía Experience",
     experiencesPageDescription: "Explora experiencias de cultura, mar, gastronomía y aventura en Andalucía.",
     experiencesPageHeading: "Experiencias que hacen<br /><em>el viaje inolvidable.</em>",
@@ -121,6 +134,19 @@ const translations = {
     popularEyebrow: "A few local favourites",
     popularTitle: "Moments worth<br /><em>travelling for.</em>",
     allExperiences: "All experiences",
+    agendaEyebrow: "Local events",
+    agendaTitle: "Upcoming events<br /><em>in Andalucía.</em>",
+    agendaCopy: "A selection of events and activities for the coming days.",
+    agendaViewAll: "View all events this week",
+    agendaPageEyebrow: "This week's agenda",
+    agendaPageTitle: "All events<br /><em>this week.</em>",
+    agendaPageCopy: "Browse the full table of events, times, prices and official sources.",
+    agendaTableLabel: "Events table; scroll horizontally to see all columns",
+    agendaLoading: "Loading events...",
+    agendaError: "The agenda could not be loaded. Check your connection.",
+    agendaEmpty: "There are no events to show.",
+    agendaOpenSource: "Open source",
+    agendaColumns: ["Date", "Event", "City", "Time", "Price (€)", "Category", "Official source", "Note"],
     experiencesPageTitle: "Experiences — Andalucía Experience",
     experiencesPageDescription: "Explore culture, coastal, food and adventure experiences across Andalucía.",
     experiencesPageHeading: "Experiences that make<br /><em>the journey unforgettable.</em>",
@@ -329,8 +355,185 @@ if (year) {
   year.textContent = String(new Date().getFullYear());
 }
 
+const agendaCsvUrl = "https://docs.google.com/spreadsheets/d/1RkHH7G_IiSWLYSZLy6-0W3P0NNlrw-ygHHcF834rxhQ/export?format=csv";
+const agendaContainer = document.querySelector("#event-agenda");
+let agendaState = "loading";
+let agendaEvents = [];
+
+function parseCsvRows(csv) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  for (let index = 0; index < csv.length; index += 1) {
+    const character = csv[index];
+    if (character === '"' && quoted && csv[index + 1] === '"') {
+      field += '"';
+      index += 1;
+    } else if (character === '"') {
+      quoted = !quoted;
+    } else if (character === "," && !quoted) {
+      row.push(field);
+      field = "";
+    } else if ((character === "\n" || character === "\r") && !quoted) {
+      if (character === "\r" && csv[index + 1] === "\n") index += 1;
+      row.push(field);
+      if (row.some((cell) => cell.trim())) rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += character;
+    }
+  }
+
+  row.push(field);
+  if (row.some((cell) => cell.trim())) rows.push(row);
+  return rows;
+}
+
+function parseAgendaDate(value, rowNumber) {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  if (!match) throw new Error(`Invalid date in Google Sheets row ${rowNumber}: "${value}"`);
+  const [, day, month, yearValue] = match;
+  const date = new Date(Number(yearValue), Number(month) - 1, Number(day));
+  if (date.getFullYear() !== Number(yearValue) || date.getMonth() !== Number(month) - 1 || date.getDate() !== Number(day)) {
+    throw new Error(`Invalid date in Google Sheets row ${rowNumber}: "${value}"`);
+  }
+  return date;
+}
+
+function parseAgendaCsv(csv) {
+  const [headers = [], ...rows] = parseCsvRows(csv);
+  headers[0] = headers[0].replace(/^\uFEFF/, "");
+  const columns = new Map(headers.map((header, index) => [header.trim(), index]));
+  const requiredColumns = ["Fecha", "Experiencia", "Ciudad"];
+  const missingColumn = requiredColumns.find((header) => !columns.has(header));
+  if (missingColumn) throw new Error(`Google Sheets is missing the "${missingColumn}" column.`);
+
+  const cell = (row, name) => {
+    const index = columns.get(name);
+    return index === undefined ? "" : (row[index] || "").trim();
+  };
+
+  return rows.map((row, index) => {
+    const title = cell(row, "Experiencia");
+    const city = cell(row, "Ciudad");
+    if (!title || !city) throw new Error(`Google Sheets row ${index + 2} needs an event name and city.`);
+    const dateText = cell(row, "Fecha");
+    return {
+      date: parseAgendaDate(dateText, index + 2),
+      dateText,
+      title,
+      city,
+      time: cell(row, "Horario"),
+      price: cell(row, "Precio (€)"),
+      category: cell(row, "Categoría"),
+      source: cell(row, "Fuente oficial"),
+      note: cell(row, "Nota"),
+    };
+  });
+}
+
+function renderAgenda() {
+  if (!agendaContainer) return;
+  agendaContainer.setAttribute("aria-busy", String(agendaState === "loading"));
+
+  if (agendaState === "loading" || agendaState === "error") {
+    const message = document.createElement("p");
+    message.className = "agenda-status";
+    const messageKey = agendaState === "loading" ? "agendaLoading" : "agendaError";
+    message.textContent = translations[currentLanguage][messageKey];
+    agendaContainer.replaceChildren(message);
+    return;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const displayEvents = document.body.dataset.page === "home"
+    ? agendaEvents.filter((event) => event.date >= today).slice(0, 3)
+    : agendaEvents;
+  const table = document.createElement("table");
+  table.className = "agenda-table";
+  const header = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  translations[currentLanguage].agendaColumns.forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    headerRow.append(cell);
+  });
+  header.append(headerRow);
+  const body = document.createElement("tbody");
+
+  if (agendaState === "empty" || displayEvents.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = translations[currentLanguage].agendaColumns.length;
+    cell.className = "agenda-empty";
+    cell.textContent = translations[currentLanguage].agendaEmpty;
+    row.append(cell);
+    body.append(row);
+  }
+
+  displayEvents.forEach((event) => {
+    const row = document.createElement("tr");
+    [event.dateText, event.title, event.city, event.time, event.price, event.category].forEach((value) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    });
+
+    const sourceCell = document.createElement("td");
+    if (event.source) {
+      try {
+        const sourceUrl = new URL(event.source);
+        if (sourceUrl.protocol === "https:" || sourceUrl.protocol === "http:") {
+          const source = document.createElement("a");
+          source.href = sourceUrl.href;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.textContent = event.source;
+          sourceCell.append(source);
+        } else {
+          sourceCell.textContent = event.source;
+        }
+      } catch (error) {
+        console.error(`Invalid official source URL for "${event.title}".`, error);
+        sourceCell.textContent = event.source;
+      }
+    }
+    row.append(sourceCell);
+
+    const noteCell = document.createElement("td");
+    noteCell.textContent = event.note;
+    row.append(noteCell);
+    body.append(row);
+  });
+
+  table.append(header, body);
+  agendaContainer.replaceChildren(table);
+}
+
+async function loadAgenda() {
+  if (!agendaContainer) return;
+  try {
+    const response = await fetch(agendaCsvUrl, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Google Sheets returned HTTP ${response.status}.`);
+    agendaEvents = parseAgendaCsv(await response.text());
+    agendaState = agendaEvents.length ? "ready" : "empty";
+  } catch (error) {
+    agendaState = "error";
+    console.error("Could not load the Andalucía event agenda from Google Sheets.", error);
+  }
+  renderAgenda();
+}
+
+document.addEventListener("site-language-change", renderAgenda);
+
 const savedLanguage = localStorage.getItem("andalucia-language");
 setLanguage(savedLanguage === "en" ? "en" : "es");
+loadAgenda();
 
 document.addEventListener("DOMContentLoaded", () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
