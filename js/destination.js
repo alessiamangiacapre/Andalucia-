@@ -15,6 +15,17 @@ const destinationCopy = {
     gemsIntro: "Ideas sencillas para descubrir rincones y costumbres con otro ritmo.",
     tipsEyebrow: "Consejos de viaje",
     tipsTitle: "Consejos prácticos<br /><em>para viajar mejor.</em>",
+    mapEyebrow: "Explora a tu ritmo",
+    mapTitle: "Los lugares clave <br /><em>en el mapa.</em>",
+    mapIntro: "Localiza los monumentos y rincones imprescindibles de la ciudad.",
+    mapPlacesTitle: "Lugares destacados",
+    mapDownload: "Imprimir / guardar como PDF",
+    mapHint: "En la ventana de impresión, elige «Guardar como PDF» para descargar el mapa.",
+    mapRegion: "Mapa interactivo de",
+    mapLoading: "Cargando mapa…",
+    mapPreparing: "Preparando el mapa para imprimir…",
+    mapUnavailable: "No se pudo cargar el mapa. Comprueba tu conexión e inténtalo de nuevo.",
+    mapTileError: "No se pudieron cargar algunas partes del mapa. Comprueba tu conexión.",
     nextEyebrow: "Sigue explorando",
     nextTitle: "Andalucía tiene<br /><em>mucho más que contar.</em>",
     tagline: "Descubre más.<br />Vive cada momento.",
@@ -43,6 +54,17 @@ const destinationCopy = {
     gemsIntro: "Simple ideas for finding special corners and local traditions at your own pace.",
     tipsEyebrow: "Travel tips",
     tipsTitle: "Practical tips<br /><em>for a smoother trip.</em>",
+    mapEyebrow: "Explore at your own pace",
+    mapTitle: "Key places <br /><em>on the map.</em>",
+    mapIntro: "Find the city's must-see landmarks and neighbourhoods.",
+    mapPlacesTitle: "Places to discover",
+    mapDownload: "Print / save as PDF",
+    mapHint: "In the print window, choose “Save as PDF” to download the map.",
+    mapRegion: "Interactive map of",
+    mapLoading: "Loading map…",
+    mapPreparing: "Preparing the map for printing…",
+    mapUnavailable: "The map could not load. Check your connection and try again.",
+    mapTileError: "Some map tiles could not load. Check your connection.",
     nextEyebrow: "Keep exploring",
     nextTitle: "Andalucía has<br /><em>so much more to tell.</em>",
     tagline: "Discover more.<br />Experience everything.",
@@ -221,6 +243,59 @@ const destinationCoordinates = {
   malaga: "36.7213° N, 4.4214° W",
   granada: "37.1773° N, 3.5986° W",
   jerez: "36.6850° N, 6.1261° W",
+};
+
+const destinationMaps = {
+  sevilla: {
+    places: [
+      { coordinates: [37.3861, -5.9925], name: { es: "Catedral y Giralda", en: "Cathedral & Giralda" } },
+      { coordinates: [37.3839, -5.9901], name: { es: "Real Alcázar", en: "Royal Alcázar" } },
+      { coordinates: [37.3773, -5.9869], name: { es: "Plaza de España", en: "Plaza de España" } },
+      { coordinates: [37.3931, -5.9917], name: { es: "Las Setas de Sevilla", en: "Seville's Metropol Parasol" } },
+      { coordinates: [37.3825, -5.9969], name: { es: "Torre del Oro", en: "Torre del Oro" } },
+      { coordinates: [37.3842, -6.0042], name: { es: "Mercado de Triana", en: "Triana Market" } },
+    ],
+  },
+  cadiz: {
+    places: [
+      { coordinates: [36.5295, -6.2920], name: { es: "Catedral de Cádiz", en: "Cádiz Cathedral" } },
+      { coordinates: [36.5292, -6.2947], name: { es: "Mercado Central", en: "Central Market" } },
+      { coordinates: [36.5295, -6.2928], name: { es: "Plaza de San Juan de Dios", en: "Plaza de San Juan de Dios" } },
+      { coordinates: [36.5299, -6.3086], name: { es: "Playa de La Caleta", en: "La Caleta Beach" } },
+      { coordinates: [36.5284, -6.3102], name: { es: "Castillo de San Sebastián", en: "San Sebastián Castle" } },
+      { coordinates: [36.5337, -6.3040], name: { es: "Parque Genovés", en: "Genovés Park" } },
+    ],
+  },
+  malaga: {
+    places: [
+      { coordinates: [36.7216, -4.4158], name: { es: "Alcazaba y Teatro Romano", en: "Alcazaba & Roman Theatre" } },
+      { coordinates: [36.7201, -4.4200], name: { es: "Catedral de Málaga", en: "Málaga Cathedral" } },
+      { coordinates: [36.7218, -4.4189], name: { es: "Museo Picasso Málaga", en: "Picasso Museum Málaga" } },
+      { coordinates: [36.7189, -4.4240], name: { es: "Mercado de Atarazanas", en: "Atarazanas Market" } },
+      { coordinates: [36.7233, -4.4080], name: { es: "Castillo de Gibralfaro", en: "Gibralfaro Castle" } },
+      { coordinates: [36.7150, -4.4140], name: { es: "Muelle Uno", en: "Muelle Uno" } },
+    ],
+  },
+  granada: {
+    places: [
+      { coordinates: [37.1760, -3.5881], name: { es: "Alhambra y Generalife", en: "Alhambra & Generalife" } },
+      { coordinates: [37.1764, -3.5985], name: { es: "Catedral y Capilla Real", en: "Cathedral & Royal Chapel" } },
+      { coordinates: [37.1814, -3.5928], name: { es: "Mirador de San Nicolás", en: "San Nicolás Viewpoint" } },
+      { coordinates: [37.1777, -3.5937], name: { es: "Carrera del Darro", en: "Carrera del Darro" } },
+      { coordinates: [37.1814, -3.5791], name: { es: "Sacromonte", en: "Sacromonte" } },
+      { coordinates: [37.1804, -3.6032], name: { es: "Monasterio de San Jerónimo", en: "Monastery of San Jerónimo" } },
+    ],
+  },
+  jerez: {
+    places: [
+      { coordinates: [36.6811, -6.1377], name: { es: "Catedral de Jerez", en: "Jerez Cathedral" } },
+      { coordinates: [36.6798, -6.1391], name: { es: "Alcázar de Jerez", en: "Jerez Alcázar" } },
+      { coordinates: [36.6823, -6.1375], name: { es: "Plaza del Arenal", en: "Plaza del Arenal" } },
+      { coordinates: [36.6825, -6.1394], name: { es: "Bodegas González Byass", en: "González Byass Winery" } },
+      { coordinates: [36.6858, -6.1356], name: { es: "Mercado Central de Abastos", en: "Central Market" } },
+      { coordinates: [36.6919, -6.1275], name: { es: "Real Escuela Andaluza del Arte Ecuestre", en: "Royal Andalusian School of Equestrian Art" } },
+    ],
+  },
 };
 
 const destinations = {
@@ -598,6 +673,15 @@ const destinations = {
 
 let heroSlideshowTimer = null;
 let heroSlideshowIndex = 0;
+let destinationMapInstance = null;
+let destinationMapLayer = null;
+let destinationMapMarkers = [];
+let destinationMapBounds = [];
+let destinationMapSlug = null;
+let destinationMapTilesLoaded = false;
+let destinationMapTileError = false;
+let destinationMapTileErrorReported = false;
+let destinationMapCopy = null;
 
 function experiencePhotoUrl(photo, width = 800) {
   if (photo.url) return photo.url;
@@ -672,6 +756,196 @@ function createTextElement(tag, className, text) {
   if (className) element.className = className;
   element.textContent = text;
   return element;
+}
+
+function ensureDestinationMapSection() {
+  const existing = document.querySelector(".city-map-section");
+  if (existing) return existing;
+
+  const main = document.querySelector("main");
+  if (!main) {
+    console.error("Cannot create the destination map without a main element.");
+    return null;
+  }
+
+  const section = document.createElement("section");
+  section.className = "city-map-section";
+  section.setAttribute("aria-labelledby", "city-map-title");
+
+  const wrap = createTextElement("div", "section-wrap", "");
+  const heading = createTextElement("div", "city-section-heading", "");
+  const eyebrow = createTextElement("p", "eyebrow", "");
+  const eyebrowLine = document.createElement("span");
+  eyebrowLine.setAttribute("aria-hidden", "true");
+  const eyebrowText = createTextElement("span", "", "");
+  eyebrowText.dataset.destI18n = "mapEyebrow";
+  eyebrow.append(eyebrowLine, eyebrowText);
+  const title = createTextElement("h2", "", "");
+  title.id = "city-map-title";
+  title.dataset.destI18nHtml = "mapTitle";
+  const intro = createTextElement("p", "", "");
+  intro.dataset.destI18n = "mapIntro";
+  heading.append(eyebrow, title, intro);
+
+  const layout = createTextElement("div", "city-map-layout", "");
+  const mapFrame = createTextElement("div", "city-map-frame", "");
+  const canvas = createTextElement("div", "city-map-canvas", "");
+  canvas.id = "city-map-canvas";
+  canvas.setAttribute("role", "region");
+  canvas.setAttribute("tabindex", "0");
+  const status = createTextElement("p", "city-map-status", "");
+  status.id = "city-map-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.dataset.destI18n = "mapLoading";
+  mapFrame.append(canvas, status);
+
+  const sidebar = createTextElement("aside", "city-map-sidebar", "");
+  const placesHeading = createTextElement("h3", "", "");
+  placesHeading.dataset.destI18n = "mapPlacesTitle";
+  const places = createTextElement("ol", "city-map-places", "");
+  places.id = "city-map-places";
+  const actions = createTextElement("div", "city-map-actions", "");
+  const downloadButton = createTextElement("button", "button button-light city-map-download", "");
+  downloadButton.type = "button";
+  downloadButton.dataset.cityMapPrint = "true";
+  downloadButton.dataset.destI18n = "mapDownload";
+  const hint = createTextElement("p", "city-map-hint", "");
+  hint.dataset.destI18n = "mapHint";
+  actions.append(downloadButton, hint);
+  sidebar.append(placesHeading, places, actions);
+
+  layout.append(mapFrame, sidebar);
+  wrap.append(heading, layout);
+  section.append(wrap);
+
+  const nextSection = main.querySelector(".city-next");
+  if (nextSection) main.insertBefore(section, nextSection);
+  else main.append(section);
+  return section;
+}
+
+function renderDestinationMap(slug, language, common, cityName) {
+  const mapData = destinationMaps[slug];
+  const section = ensureDestinationMapSection();
+  if (!section) return;
+  if (!mapData) {
+    console.error(`Missing map data for destination "${slug}".`);
+    return;
+  }
+
+  destinationMapCopy = common;
+  const canvas = section.querySelector("#city-map-canvas");
+  const status = section.querySelector("#city-map-status");
+  const placesList = section.querySelector("#city-map-places");
+  canvas.setAttribute("aria-label", `${common.mapRegion} ${cityName}`);
+  placesList.replaceChildren();
+  if (destinationMapTileError) status.textContent = common.mapTileError;
+  else if (destinationMapTilesLoaded) status.textContent = "";
+
+  if (!window.L) {
+    status.textContent = common.mapUnavailable;
+    section.querySelector("[data-city-map-print]").disabled = true;
+    console.error("Leaflet did not load; the destination map is unavailable.");
+    return;
+  }
+
+  if (!destinationMapInstance) {
+    destinationMapInstance = window.L.map(canvas, { scrollWheelZoom: false, keyboard: true });
+    destinationMapLayer = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      updateWhenIdle: true,
+    });
+    destinationMapLayer.addTo(destinationMapInstance);
+    destinationMapLayer.on("load", () => {
+      destinationMapTilesLoaded = true;
+      if (!destinationMapTileError) status.textContent = "";
+    });
+    destinationMapLayer.on("tileerror", () => {
+      destinationMapTileError = true;
+      status.textContent = destinationMapCopy.mapTileError;
+      if (!destinationMapTileErrorReported) {
+        console.error("One or more OpenStreetMap tiles failed to load.");
+        destinationMapTileErrorReported = true;
+      }
+    });
+    window.addEventListener("beforeprint", () => destinationMapInstance.invalidateSize());
+    window.addEventListener("afterprint", () => destinationMapInstance.invalidateSize());
+    section.querySelector("[data-city-map-print]").addEventListener("click", () => {
+      if (destinationMapTileError) {
+        status.textContent = destinationMapCopy.mapTileError;
+        return;
+      }
+      destinationMapInstance.stop();
+      destinationMapInstance.closePopup();
+      destinationMapMarkers.forEach((marker) => marker.closePopup());
+      destinationMapInstance.invalidateSize();
+      if (destinationMapBounds.length) {
+        destinationMapInstance.fitBounds(destinationMapBounds, { padding: [36, 36], maxZoom: 15, animate: false });
+      }
+      if (destinationMapTilesLoaded) {
+        window.print();
+        return;
+      }
+      status.textContent = destinationMapCopy.mapPreparing;
+      destinationMapLayer.once("load", () => {
+        status.textContent = "";
+        window.print();
+      });
+    });
+  }
+
+  const destinationChanged = destinationMapSlug !== slug;
+  if (destinationChanged) {
+    destinationMapMarkers.forEach((marker) => destinationMapInstance.removeLayer(marker));
+    destinationMapMarkers = [];
+    destinationMapSlug = slug;
+  }
+
+  const bounds = [];
+  mapData.places.forEach((place, index) => {
+    const name = place.name[language];
+    let marker = destinationMapMarkers[index];
+    if (!marker) {
+      const icon = window.L.divIcon({
+        className: "city-map-marker",
+        html: `<span>${index + 1}</span>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+      });
+      marker = window.L.marker(place.coordinates, { icon, title: name, alt: name }).addTo(destinationMapInstance);
+      destinationMapMarkers[index] = marker;
+    }
+    marker.options.title = name;
+    const markerElement = marker.getElement();
+    if (markerElement) {
+      markerElement.setAttribute("title", name);
+      markerElement.setAttribute("aria-label", name);
+    }
+    marker.bindPopup(createTextElement("span", "", name));
+    bounds.push(place.coordinates);
+
+    const item = document.createElement("li");
+    const button = createTextElement("button", "city-map-place-button", "");
+    button.type = "button";
+    button.append(
+      createTextElement("span", "city-map-place-number", String(index + 1).padStart(2, "0")),
+      createTextElement("span", "", name),
+    );
+    button.addEventListener("click", () => {
+      destinationMapInstance.flyTo(place.coordinates, Math.max(destinationMapInstance.getZoom(), 16));
+      marker.openPopup();
+    });
+    item.append(button);
+    placesList.append(item);
+  });
+
+  if (destinationChanged) {
+    destinationMapBounds = bounds;
+    destinationMapInstance.fitBounds(destinationMapBounds, { padding: [36, 36], maxZoom: 15 });
+  }
+  window.requestAnimationFrame(() => destinationMapInstance.invalidateSize());
 }
 
 function renderHeading(element, parts) {
@@ -798,6 +1072,7 @@ function renderDestination(language) {
     return;
   }
 
+  ensureDestinationMapSection();
   initializeHeroSlideshow();
   const common = destinationCopy[language];
   document.title = `${content.name} — Andalucía Experience`;
@@ -823,6 +1098,7 @@ function renderDestination(language) {
   renderCards(document.querySelector("#city-experiences"), content.experiences, "city-experience-card", language);
   renderCards(document.querySelector("#city-gems"), content.gems, "gem-card", language);
   renderCards(document.querySelector("#city-tips"), content.tips, "tip-card", language);
+  renderDestinationMap(slug, language, common, content.name);
 }
 
 document.addEventListener("site-language-change", (event) => {

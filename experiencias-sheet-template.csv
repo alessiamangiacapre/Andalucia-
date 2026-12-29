@@ -1,0 +1,5 @@
+city,title_es,title_en,category_es,category_en,duration_es,duration_en,price_eur,image_key,url,visible
+Sevilla,Noche de flamenco en Sevilla,Flamenco night in Seville,Cultura,Culture,2 horas,2 hours,45,flamenco,destinos/sevilla.html#experiences,true
+Cádiz,Paseo en barco al atardecer,Sunset boat trip,En el mar,At sea,2 horas,2 hours,35,boat,destinos/cadiz.html#experiences,true
+Jerez,Cata de vinos de Jerez,Sherry wine tasting,Gastronomía,Food & wine,2 horas,2 hours,40,wine,destinos/jerez.html#experiences,true
+Málaga,Aventura en el Caminito del Rey,Caminito del Rey adventure,Aventura,Adventure,4 horas,4 hours,55,caminito,destinos/malaga.html#experiences,true
