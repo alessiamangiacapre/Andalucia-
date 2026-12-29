@@ -34,26 +34,25 @@
         <span></span><span></span>
       </button>
       <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
-        <a href="index.html#top" data-i18n="navHome">Inicio</a>
-        <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
-        <div class="nav-destinations">
-          <a href="destinos.html" aria-current="page" data-i18n="navDestinations">Destinos</a>
-          <div class="nav-submenu" aria-label="Destinos">
-            <a href="destinos/sevilla.html">Sevilla</a>
-            <a href="destinos/cadiz.html">Cádiz</a>
-            <a href="destinos/malaga.html">Málaga</a>
-            <a href="destinos/granada.html">Granada</a>
-            <a href="destinos/jerez.html">Jerez</a>
-          </div>
-        </div>
-        <a href="index.html#footer" data-i18n="navContact">Contacto</a>
-        <a class="nav-cta" href="experiencias.html"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
-        <div class="language-switch" role="group" aria-label="Seleccionar idioma">
-          <button type="button" data-language="es" aria-pressed="true">ES</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-language="en" aria-pressed="false">EN</button>
-        </div>
-      </nav>
+  <a href="index.html#top" data-i18n="navHome">Inicio</a>
+  <a href="experiencias.html" data-i18n="navExperiences">Experiencias</a>
+  <div class="nav-destinations">
+    <a href="destinos.html" data-i18n="navDestinations">Destinos</a>
+    <div class="nav-submenu" aria-label="Destinos">
+      <a href="destinos/sevilla.html">Sevilla</a>
+      <a href="destinos/cadiz.html">Cádiz</a>
+      <a href="destinos/malaga.html">Málaga</a>
+      <a href="destinos/granada.html">Granada</a>
+      <a href="destinos/jerez.html">Jerez</a>
+    </div>
+  </div>
+  <a href="#footer" class="nav-cta"><span data-i18n="navContact">Contacto</span> <span aria-hidden="true">↗</span></a>
+  <div class="language-switch" role="group" aria-label="Seleccionar idioma">
+    <button type="button" data-language="es" aria-pressed="true">ES</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-language="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
     </header>
 
     <main>
@@ -103,6 +102,38 @@
           <span class="footer-label" data-i18n="footerSayHola">Hablemos</span>
           <a href="mailto:a.mangiacapre@alum.uca.es">a.mangiacapre@alum.uca.es</a>
           <a href="tel:+34646932029" data-i18n-aria="footerPhone" aria-label="Teléfono +34 646 932 029">+34 646 932 029</a>
+          <details class="contact-request" id="trip-request">
+            <summary data-contact-copy="tripSummary">Diseña tu viaje</summary>
+            <p class="contact-request-copy" data-contact-copy="description">Déjanos tus datos y prepara un correo para que podamos responderte.</p>
+            <form class="contact-form" id="contact-form">
+              <label class="contact-field">
+                <span data-contact-copy="name">Nombre</span>
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="email">Correo electrónico</span>
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="phone">Teléfono (opcional)</span>
+                <input name="phone" type="tel" autocomplete="tel" />
+              </label>
+              <label class="contact-field">
+                <span data-contact-copy="message">¿Qué viaje tienes en mente?</span>
+                <textarea name="message" rows="4" required></textarea>
+              </label>
+              <label class="contact-consent">
+                <input name="consent" type="checkbox" required />
+                <span data-contact-copy="consent">Acepto incluir estos datos en el correo que enviaré para esta solicitud.</span>
+              </label>
+              <p class="contact-request-copy" data-contact-copy="privacy">Este sitio no guarda tus datos. Podrás abrir un borrador de correo; tendrás que enviarlo para que recibamos la solicitud.</p>
+              <div class="contact-form-actions">
+                <button class="button button-light" type="submit" data-contact-copy="submit">Preparar correo</button>
+                <p class="contact-form-status" id="contact-form-status" aria-live="polite" hidden></p>
+                <a class="button button-light contact-email-draft" id="contact-email-draft" hidden></a>
+              </div>
+            </form>
+          </details>
         </div>
       </div>
       <div class="footer-bottom section-wrap">

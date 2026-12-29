@@ -6,7 +6,6 @@ const translations = {
     navExperiences: "Experiencias",
     navDestinations: "Destinos",
     navContact: "Contacto",
-    navExplore: "Explorar",
     mainNavigation: "Navegación principal",
     openMenu: "Abrir menú de navegación",
     closeMenu: "Cerrar menú de navegación",
@@ -46,7 +45,6 @@ const translations = {
     agendaPreviewLabel: "Próximos tres eventos",
     agendaPageEyebrow: "Agenda de la semana",
     agendaPageTitle: "Todos los eventos<br /><em>de esta semana.</em>",
-    agendaPageCopy: "Consulta la tabla completa de eventos, horarios, precios y fuentes oficiales.",
     agendaTableLabel: "Tabla de eventos; desplázate horizontalmente para ver todas las columnas",
     agendaLoading: "Cargando eventos...",
     agendaError: "No se pudo cargar la agenda. Comprueba tu conexión.",
@@ -101,7 +99,6 @@ const translations = {
     navExperiences: "Experiences",
     navDestinations: "Destinations",
     navContact: "Contact",
-    navExplore: "Explore now",
     mainNavigation: "Main navigation",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
@@ -141,7 +138,6 @@ const translations = {
     agendaPreviewLabel: "Next three events",
     agendaPageEyebrow: "This week's agenda",
     agendaPageTitle: "All events<br /><em>this week.</em>",
-    agendaPageCopy: "Browse the full table of events, times, prices and official sources.",
     agendaTableLabel: "Events table; scroll horizontally to see all columns",
     agendaLoading: "Loading events...",
     agendaError: "The agenda could not be loaded. Check your connection.",
@@ -527,10 +523,12 @@ function renderAgenda() {
         const sourceUrl = new URL(event.source);
         if (sourceUrl.protocol === "https:" || sourceUrl.protocol === "http:") {
           const source = document.createElement("a");
+          source.className = "agenda-source-link";
           source.href = sourceUrl.href;
           source.target = "_blank";
           source.rel = "noopener noreferrer";
-          source.textContent = event.source;
+          source.textContent = translations[currentLanguage].agendaOpenSource;
+          source.setAttribute("aria-label", `${translations[currentLanguage].agendaOpenSource}: ${event.title}`);
           sourceCell.append(source);
         } else {
           sourceCell.textContent = event.source;
