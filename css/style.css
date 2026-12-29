@@ -197,7 +197,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .experience-price span { margin-left: 2px; }
 .price-note { margin: 30px 0 0; color: var(--muted); font-size: 12px; }
 .experiences-page .site-header, .destinations-page .site-header { background: var(--ink); }
-.experience-directory { padding-top: 86px; }
+.experience-directory { padding-top: 132px; }
 .experience-page-heading { max-width: 720px; margin-bottom: 39px; }
 .experience-page-heading h2 { margin: 15px 0; font-family: var(--serif); font-size: clamp(42px, 6vw, 70px); font-weight: 500; line-height: 1.08; letter-spacing: -1.5px; }
 .experience-page-heading h2 em { color: var(--terracotta); font-weight: 500; }
@@ -371,7 +371,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .agenda-chart-bar-fill { display: block; height: 100%; background: var(--terracotta); }
   [data-agenda-chart="day"] .agenda-chart-bar-fill { background: #145d63; }
   .agenda-chart-bar-count { font-weight: 700; text-align: right; }
-  .experience-directory { padding-top: 64px; }
+  .experience-directory { padding-top: 112px; }
   .directory-experience-image { height: 300px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 22px; margin-bottom: 28px; }
   .dark-link { margin: 0; }
