@@ -112,8 +112,8 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .category-card:hover, .destination-card:hover, .experience-card:hover, .city-experience-card:hover, .fact-card:hover, .itinerary-card:hover, .gem-card:hover, .tip-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(40 32 27 / 12%); }
 .category-card::before, .destination-card::before { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgb(32 29 25 / 6%) 10%, rgb(32 29 25 / 74%) 100%); transition: background-color .25s ease; }
 .category-card:hover::before { background-color: rgb(74 64 55 / 15%); }
-.category-culture { background-image: url("https://images.unsplash.com/photo-1559386484-97dfc0e15539?auto=format&fit=crop&w=850&q=80"); }
-.category-nature { background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=850&q=80"); }
+.category-culture { background-image: url("https://images.unsplash.com/photo-1534106659956-d02ca15d30fb?auto=format&fit=crop&w=850&q=80"); }
+.category-nature { background-image: url("https://live.staticflickr.com/65535/33912701758_9b1e6b7c08_b.jpg"); }
 .category-food { background-image: url("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=850&q=80"); }
 .category-local { background-image: url("https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=850&q=80"); }
 .category-number, .category-card-bottom { position: relative; z-index: 1; }
@@ -130,6 +130,11 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .dark-link { margin-bottom: 9px; color: var(--ink); }
 .agenda-section { padding: 70px 0 74px; background: var(--paper); }
 .agenda-intro { max-width: 440px; margin-bottom: 8px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.agenda-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.agenda-preview-card { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; gap: 15px; min-width: 0; padding: 19px; border: 1px solid rgb(74 64 55 / 12%); background: #fff; }
+.agenda-preview-date { display: grid; min-height: 54px; align-content: center; padding: 6px 4px; background: var(--sand); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 1.3; text-align: center; text-transform: capitalize; }
+.agenda-preview-meta { margin: 0 0 7px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.agenda-preview-card h3 { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.3; }
 .agenda-table-wrap { overflow-x: auto; border: 1px solid rgb(74 64 55 / 14%); background: #fff; }
 .agenda-table-wrap:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 .agenda-table { width: 100%; min-width: 1000px; border-collapse: collapse; text-align: left; }
@@ -237,7 +242,6 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .footer-links { display: flex; flex-direction: column; align-items: start; gap: 12px; font-size: 13px; }
 .footer-label { margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
 .footer-links a:hover { color: var(--terracotta); }
-.back-top { position: absolute; top: 58px; right: 0; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgb(74 64 55 / 35%); border-radius: 50%; font-size: 16px; }
 .footer-bottom { display: flex; justify-content: space-between; padding-top: 17px; padding-bottom: 19px; border-top: 1px solid rgb(74 64 55 / 15%); color: var(--muted); font-size: 10px; }
 .footer-bottom span:last-child span { color: var(--terracotta); }
 
@@ -254,6 +258,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .category-card { min-height: 310px; }
   .experience-grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
   .experience-image { height: 300px; }
+  .agenda-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .destination-grid { grid-template-rows: 230px 210px; }
   .destination-directory-grid { grid-auto-rows: 210px; }
 }
@@ -304,6 +309,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .round-arrow { width: 29px; height: 29px; }
   .popular-section { padding: 76px 0 70px; }
   .agenda-section { padding: 58px 0 62px; }
+  .agenda-preview-grid { grid-template-columns: 1fr; }
   .experience-directory { padding-top: 112px; }
   .directory-experience-image { height: 300px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 22px; margin-bottom: 28px; }
@@ -330,7 +336,6 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 20px; padding-top: 42px; padding-bottom: 38px; }
   .footer-brand { grid-column: span 2; }
   .footer-links { font-size: 11px; }
-  .back-top { top: 43px; }
   .footer-bottom { gap: 14px; font-size: 9px; }
 }
 @media (max-width: 390px) {

@@ -32,7 +32,6 @@ const destinationCopy = {
     footerRoutes: "Itinerarios",
     footerGems: "Joyas locales",
     footerMadeFor: 'Hecho con amor por Andalucía <span aria-hidden="true">♥</span>',
-    backTop: "Volver arriba",
     directoryGuide: "Ver guía de",
     route: "Ruta",
     experience: "Experiencia",
@@ -71,7 +70,6 @@ const destinationCopy = {
     footerRoutes: "Itineraries",
     footerGems: "Local gems",
     footerMadeFor: 'Made for the love of Andalucía <span aria-hidden="true">♥</span>',
-    backTop: "Back to top",
     directoryGuide: "View guide to",
     route: "Route",
     experience: "Experience",
@@ -1077,7 +1075,6 @@ function renderDestination(language) {
   const common = destinationCopy[language];
   document.title = `${content.name} — Andalucía Experience`;
   document.querySelector('meta[name="description"]').content = content.introCopy;
-  document.querySelector(".back-top").setAttribute("aria-label", common.backTop);
   document.querySelectorAll("[data-dest-i18n]").forEach((element) => {
     const key = element.dataset.destI18n;
     if (common[key]) element.textContent = common[key];

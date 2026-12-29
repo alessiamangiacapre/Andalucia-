@@ -16,9 +16,9 @@ const translations = {
     heroTitle: "Descubre la magia<br />de <em>Andalucía.</em>",
     heroCopy: "Mucho más que un destino. Un mundo de experiencias inolvidables.",
     heroLocation: "Sevilla, Andalucía",
-    scrollLabel: "Desplázate para descubrir experiencias",
+    scrollLabel: "Desplázate para ver Andalucía",
     homeVideoEyebrow: "Una mirada a Andalucía",
-    homeVideoTitle: "Andalucía en movimiento",
+    homeVideoTitle: "Andalucía te espera. Dale al play.",
     homeVideoLabel: "Video de Andalucía",
     introEyebrow: "Para quienes sienten curiosidad",
     introTitle: "Encuentra tu<br /><em>experiencia ideal.</em>",
@@ -43,6 +43,7 @@ const translations = {
     agendaTitle: "Próximos eventos<br /><em>en Andalucía.</em>",
     agendaCopy: "Una selección de actividades y eventos para estos días.",
     agendaViewAll: "Consultar todos los eventos de la semana",
+    agendaPreviewLabel: "Próximos tres eventos",
     agendaPageEyebrow: "Agenda de la semana",
     agendaPageTitle: "Todos los eventos<br /><em>de esta semana.</em>",
     agendaPageCopy: "Consulta la tabla completa de eventos, horarios, precios y fuentes oficiales.",
@@ -91,7 +92,6 @@ const translations = {
     footerExplore: "Descubre",
     footerSayHola: "Hablemos",
     footerPhone: "Teléfono +34 646 932 029",
-    backTop: "Volver arriba",
     footerMadeFor: 'Hecho con amor por Andalucía <span aria-hidden="true">♥</span>',
   },
   en: {
@@ -111,9 +111,9 @@ const translations = {
     heroTitle: "Discover the magic<br />of <em>Andalucía.</em>",
     heroCopy: "More than a destination. A collection of unforgettable experiences.",
     heroLocation: "Seville, Andalucía",
-    scrollLabel: "Scroll to discover experiences",
+    scrollLabel: "Scroll to watch Andalucía",
     homeVideoEyebrow: "A glimpse of Andalucía",
-    homeVideoTitle: "Andalucía in motion",
+    homeVideoTitle: "Andalusia awaits. Press play.",
     homeVideoLabel: "Video of Andalucía",
     introEyebrow: "Made for the curious",
     introTitle: "Find your perfect<br /><em>experience.</em>",
@@ -138,6 +138,7 @@ const translations = {
     agendaTitle: "Upcoming events<br /><em>in Andalucía.</em>",
     agendaCopy: "A selection of events and activities for the coming days.",
     agendaViewAll: "View all events this week",
+    agendaPreviewLabel: "Next three events",
     agendaPageEyebrow: "This week's agenda",
     agendaPageTitle: "All events<br /><em>this week.</em>",
     agendaPageCopy: "Browse the full table of events, times, prices and official sources.",
@@ -186,7 +187,6 @@ const translations = {
     footerExplore: "Explore",
     footerSayHola: "Say hola",
     footerPhone: "Phone +34 646 932 029",
-    backTop: "Back to top",
     footerMadeFor: 'Made for the love of Andalucía <span aria-hidden="true">♥</span>',
   },
 };
@@ -453,6 +453,43 @@ function renderAgenda() {
   const displayEvents = document.body.dataset.page === "home"
     ? agendaEvents.filter((event) => event.date >= today).slice(0, 3)
     : agendaEvents;
+  if (document.body.dataset.page === "home") {
+    if (displayEvents.length === 0) {
+      const message = document.createElement("p");
+      message.className = "agenda-status";
+      message.textContent = translations[currentLanguage].agendaEmpty;
+      agendaContainer.replaceChildren(message);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    displayEvents.forEach((event) => {
+      const card = document.createElement("article");
+      card.className = "agenda-preview-card";
+      const date = document.createElement("time");
+      date.className = "agenda-preview-date";
+      date.dateTime = [
+        event.date.getFullYear(),
+        String(event.date.getMonth() + 1).padStart(2, "0"),
+        String(event.date.getDate()).padStart(2, "0"),
+      ].join("-");
+      date.textContent = new Intl.DateTimeFormat(currentLanguage, { day: "2-digit", month: "short" }).format(event.date);
+
+      const details = document.createElement("div");
+      details.className = "agenda-preview-content";
+      const location = document.createElement("p");
+      location.className = "agenda-preview-meta";
+      location.textContent = [event.city, event.time].filter(Boolean).join(" · ");
+      const title = document.createElement("h3");
+      title.textContent = event.title;
+      details.append(location, title);
+      card.append(date, details);
+      fragment.append(card);
+    });
+    agendaContainer.replaceChildren(fragment);
+    return;
+  }
+
   const table = document.createElement("table");
   table.className = "agenda-table";
   const header = document.createElement("thead");

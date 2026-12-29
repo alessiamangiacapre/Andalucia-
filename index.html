@@ -66,14 +66,14 @@
           <p class="hero-copy" data-i18n="heroCopy">Mucho más que un destino. Un mundo de experiencias inolvidables.</p>
         </div>
         <div class="hero-caption"><span>37°23' N &nbsp; 5°59' W</span><span data-i18n="heroLocation">Sevilla, Andalucía</span></div>
-        <a class="scroll-cue" href="#experiences" aria-label="Desplázate para descubrir experiencias" data-i18n-aria="scrollLabel"><span></span></a>
+        <a class="scroll-cue" href="#home-video" aria-label="Desplázate para ver Andalucía" data-i18n-aria="scrollLabel"><span></span></a>
       </section>
 
-      <section class="home-video" aria-labelledby="home-video-title">
+      <section class="home-video" id="home-video" aria-labelledby="home-video-title">
         <div class="home-video-inner section-wrap">
           <div class="section-heading">
             <p class="eyebrow"><span></span><span data-i18n="homeVideoEyebrow">Una mirada a Andalucía</span></p>
-            <h2 id="home-video-title" data-i18n="homeVideoTitle">Andalucía en movimiento</h2>
+            <h2 id="home-video-title" data-i18n="homeVideoTitle">Andalucía te espera. Dale al play.</h2>
           </div>
           <div class="home-video-frame">
             <video class="home-video-player" controls playsinline preload="metadata" aria-label="Video de Andalucía" data-i18n-aria="homeVideoLabel">
@@ -81,6 +81,22 @@
               Tu navegador no admite la reproducción de vídeo.
             </video>
           </div>
+        </div>
+      </section>
+
+      <section class="agenda-section" id="agenda" aria-labelledby="agenda-title">
+        <div class="section-wrap">
+          <div class="section-title-row">
+            <div class="section-heading">
+              <p class="eyebrow"><span></span><span data-i18n="agendaEyebrow">Agenda local</span></p>
+              <h2 id="agenda-title" data-i18n-html="agendaTitle">Próximos eventos<br /><em>en Andalucía.</em></h2>
+            </div>
+            <p class="agenda-intro" data-i18n="agendaCopy">Una selección de actividades y eventos para estos días.</p>
+          </div>
+          <div class="agenda-preview-grid" id="event-agenda" role="region" tabindex="0" aria-label="Próximos eventos" data-i18n-aria="agendaPreviewLabel" aria-live="polite" aria-busy="true">
+            <p class="agenda-status" data-i18n="agendaLoading">Cargando eventos...</p>
+          </div>
+          <a class="text-link dark-link agenda-view-all" href="experiencias.html#agenda"><span data-i18n="agendaViewAll">Consultar todos los eventos de la semana</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -111,69 +127,6 @@
           <span class="category-number" data-i18n="categoryLocalNum">04 / VIDA LOCAL</span>
           <span class="category-card-bottom"><span><strong data-i18n="categoryLocal">Experiencias locales</strong><small data-i18n="categoryLocalCopy">Conoce la Andalucía auténtica</small></span><span class="round-arrow" aria-hidden="true">↗</span></span>
         </a>
-      </section>
-
-      <section class="popular-section" id="popular">
-        <div class="section-wrap">
-          <div class="section-title-row">
-            <div class="section-heading">
-              <p class="eyebrow"><span></span><span data-i18n="popularEyebrow">Los favoritos de quienes viven aquí</span></p>
-              <h2 data-i18n-html="popularTitle">Momentos que merecen<br /><em>el viaje.</em></h2>
-            </div>
-            <a class="text-link dark-link" href="experiencias.html"><span data-i18n="allExperiences">Ver experiencias</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="experience-grid">
-            <article class="experience-card">
-              <a class="experience-image experience-flamenco" href="destinos/sevilla.html#experiences" aria-label="Descubre una noche de flamenco en Sevilla" data-i18n-aria="flamencoLabel">
-                <span class="image-tag" data-i18n="tagCulture">Cultura</span><span class="image-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="experience-meta"><span>Sevilla</span><span data-i18n="twoHours">2 horas</span></div>
-              <h3 data-i18n="flamencoTitle">Noche de flamenco en Sevilla</h3>
-              <p class="experience-price"><span class="price-prefix" data-i18n="from">Desde</span> <strong>45 €</strong> <span class="per-person" data-i18n="perPerson">por persona</span></p>
-            </article>
-            <article class="experience-card">
-              <a class="experience-image experience-boat" href="destinos/cadiz.html#experiences" aria-label="Descubre el paseo en barco al atardecer en Cádiz" data-i18n-aria="boatLabel">
-                <span class="image-tag" data-i18n="tagBoat">En el mar</span><span class="image-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="experience-meta"><span>Cádiz</span><span data-i18n="twoHours">2 horas</span></div>
-              <h3 data-i18n="boatTitle">Paseo en barco al atardecer</h3>
-              <p class="experience-price"><span class="price-prefix" data-i18n="from">Desde</span> <strong>35 €</strong> <span class="per-person" data-i18n="perPerson">por persona</span></p>
-            </article>
-            <article class="experience-card">
-              <a class="experience-image experience-wine" href="destinos/jerez.html#experiences" aria-label="Descubre una cata de vinos de Jerez" data-i18n-aria="wineLabel">
-                <span class="image-tag" data-i18n="tagFood">Gastronomía</span><span class="image-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="experience-meta"><span>Jerez</span><span data-i18n="twoHours">2 horas</span></div>
-              <h3 data-i18n="wineTitle">Cata de vinos de Jerez</h3>
-              <p class="experience-price"><span class="price-prefix" data-i18n="from">Desde</span> <strong>40 €</strong> <span class="per-person" data-i18n="perPerson">por persona</span></p>
-            </article>
-            <article class="experience-card">
-              <a class="experience-image experience-caminito" href="destinos/malaga.html#experiences" aria-label="Descubre la aventura del Caminito del Rey en Málaga" data-i18n-aria="caminitoLabel">
-                <span class="image-tag" data-i18n="tagAdventure">Aventura</span><span class="image-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="experience-meta"><span>Málaga</span><span data-i18n="fourHours">4 horas</span></div>
-              <h3 data-i18n="caminitoTitle">Aventura en el Caminito del Rey</h3>
-              <p class="experience-price"><span class="price-prefix" data-i18n="from">Desde</span> <strong>55 €</strong> <span class="per-person" data-i18n="perPerson">por persona</span></p>
-            </article>
-          </div>
-          <p class="price-note" data-i18n="priceNote">Precios orientativos con fines demostrativos.</p>
-        </div>
-      </section>
-
-      <section class="agenda-section" id="agenda" aria-labelledby="agenda-title">
-        <div class="section-wrap">
-          <div class="section-title-row">
-            <div class="section-heading">
-              <p class="eyebrow"><span></span><span data-i18n="agendaEyebrow">Agenda local</span></p>
-              <h2 id="agenda-title" data-i18n-html="agendaTitle">Próximos eventos<br /><em>en Andalucía.</em></h2>
-            </div>
-            <p class="agenda-intro" data-i18n="agendaCopy">Una selección de actividades y eventos para estos días.</p>
-          </div>
-          <div class="agenda-table-wrap" id="event-agenda" role="region" tabindex="0" aria-label="Tabla de eventos" data-i18n-aria="agendaTableLabel" aria-live="polite" aria-busy="true">
-            <p class="agenda-status" data-i18n="agendaLoading">Cargando eventos...</p>
-          </div>
-          <a class="text-link dark-link agenda-view-all" href="experiencias.html#agenda"><span data-i18n="agendaViewAll">Consultar todos los eventos de la semana</span><span aria-hidden="true">↗</span></a>
-        </div>
       </section>
 
       <section class="destinations-section section-wrap" id="destinations">
@@ -246,7 +199,6 @@
             </form>
           </details>
         </div>
-        <a class="back-top" href="#top" aria-label="Volver arriba" data-i18n-aria="backTop">↑</a>
       </div>
       <div class="footer-bottom section-wrap">
         <span>© <span id="current-year">2026</span> Andalucía Experience</span>
