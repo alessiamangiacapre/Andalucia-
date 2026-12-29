@@ -44,6 +44,7 @@
 .city-section-heading > p:last-child { max-width: 470px; margin: 17px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 56px; }
 .fact-card { min-height: 106px; padding: 20px; background: var(--sand); }
+.city-card-photo { display: block; width: 100%; aspect-ratio: 1.6; margin-bottom: 20px; object-fit: cover; background: var(--sand); }
 .fact-card strong { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 18px; font-weight: 500; }
 .fact-card span { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .itinerary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
@@ -132,7 +133,6 @@
   .city-experience-card { min-height: 0; }
   .city-experience-photo { aspect-ratio: 1.7; }
   .city-experience-content { padding: 18px; }
-
   .city-gems { padding-top: 76px; padding-bottom: 80px; }
   .gem-grid { grid-template-columns: 1fr; gap: 9px; }
   .gem-card { min-height: 0; padding: 20px; }

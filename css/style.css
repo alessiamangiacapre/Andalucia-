@@ -115,7 +115,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .category-card:hover::before { background-color: rgb(74 64 55 / 15%); }
 .category-culture { background-image: url("https://images.unsplash.com/photo-1534106659956-d02ca15d30fb?auto=format&fit=crop&w=850&q=80"); }
 .category-nature { background-image: url("https://live.staticflickr.com/65535/33912701758_9b1e6b7c08_b.jpg"); }
-.category-food { background-image: url("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=850&q=80"); }
+.category-food { background-image: url("https://images.unsplash.com/photo-1781115650865-6e29104a7edd?auto=format&fit=crop&w=850&q=80"); }
 .category-local { background-image: url("https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=850&q=80"); }
 .category-number, .category-card-bottom { position: relative; z-index: 1; }
 .category-number { font-size: 10px; font-weight: 700; letter-spacing: 1.35px; }

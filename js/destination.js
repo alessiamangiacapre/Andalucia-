@@ -87,7 +87,7 @@ const experiencePhotos = {
       id: "photo-1504609813442-a8924e83f76e",
       alt: { es: "Actuación de flamenco en Sevilla", en: "Flamenco performance in Seville" },
     },
-    { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido para acompañar una ruta gastronómica", en: "Wine served alongside a food tour" } },
+    { id: "photo-1633102304702-2933f6a733ed", alt: { es: "Croquetas y vermut en una mesa", en: "Croquettes and vermouth on a table" } },
     {
       id: "photo-1661691050111-dfe0ada450df",
       alt: { es: "Callejuela adoquinada entre edificios históricos", en: "Cobblestone alley between historic buildings" },
@@ -150,7 +150,7 @@ const experiencePhotos = {
       url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sacromonte_Nasrid_wall_Granada_Spain.jpg/960px-Sacromonte_Nasrid_wall_Granada_Spain.jpg",
       alt: { es: "Cuevas y muralla nazarí en el barrio del Sacromonte, Granada", en: "Cave homes and Nasrid wall in Granada's Sacromonte quarter" },
     },
-    { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido en una mesa de Granada", en: "Wine served at a table in Granada" } },
+    { id: "photo-1776191707227-109f5f3f09d3", alt: { es: "Tapas y una copa de vino blanco", en: "Tapas and a glass of white wine" } },
   ],
   jerez: [
     { id: "photo-1510812431401-41d2bd2722f3", alt: { es: "Vino servido para una cata en Jerez", en: "Wine served for a tasting in Jerez" } },
@@ -166,15 +166,15 @@ const experiencePhotos = {
   ],
   cordoba: [
     { id: "photo-1632904080322-e71e16a5987f", alt: { es: "Arcos de la Mezquita-Catedral de Córdoba", en: "Arches inside Córdoba's Mosque-Cathedral" } },
-    { id: "photo-1732799208209-29cfcff75d3b", alt: { es: "Puente romano y Mezquita-Catedral de Córdoba", en: "Roman Bridge and Mosque-Cathedral in Córdoba" } },
-    { id: "photo-1707421046003-e34cbad5b280", alt: { es: "Columnas y arcos en el interior de la Mezquita-Catedral", en: "Columns and arches inside the Mosque-Cathedral" } },
+    { id: "photo-1685968786613-54a1b4a73b3c", alt: { es: "Patio cordobés con macetas de flores", en: "Córdoba courtyard with flower pots" } },
+    { id: "photo-1732799208399-38ad69434102", alt: { es: "Calle blanca con flores en Córdoba", en: "Whitewashed street with flowers in Córdoba" } },
     { id: "photo-1570874839030-fdd385fbcd72", alt: { es: "Mezquita-Catedral y puente romano al anochecer", en: "Mosque-Cathedral and Roman Bridge at dusk" } },
   ],
   ronda: [
+    { id: "photo-1689958270296-0874646defbf", alt: { es: "Patio del Palacio de Mondragón en Ronda", en: "Courtyard of the Palacio de Mondragón in Ronda" } },
     { id: "photo-1721429432335-e838e01e12e1", alt: { es: "Puente Nuevo de Ronda sobre el desfiladero", en: "Puente Nuevo spanning Ronda's gorge" } },
-    { id: "photo-1625043550007-21b255640e54", alt: { es: "Casas blancas de Ronda sobre la garganta", en: "White houses on the edge of Ronda's gorge" } },
-    { id: "photo-1547039508-fa7d4620d7ca", alt: { es: "Puente Nuevo y edificios históricos de Ronda", en: "Puente Nuevo and historic buildings in Ronda" } },
-    { id: "photo-1753468354676-c908c4d2c055", alt: { es: "Vista panorámica de Ronda y su garganta", en: "Panoramic view of Ronda and its gorge" } },
+    { id: "photo-1701074661542-1dd34a992289", alt: { es: "Plaza de Toros de Ronda", en: "Ronda's bullring" } },
+    { id: "photo-1767022093158-4796b4e95180", alt: { es: "Paisaje montañoso cerca de Ronda", en: "Mountain landscape near Ronda" } },
   ],
 };
 
@@ -243,7 +243,10 @@ const heroSlideshowPhotos = {
       id: "photo-1765964971780-66edd5c31343",
       alt: { es: "El luminoso rótulo de Tío Pepe por la noche en Jerez", en: "The illuminated Tío Pepe sign at night in Jerez" },
     },
-    experiencePhotos.jerez[0],
+    {
+      id: "photo-1563453738689-d0ada745b7ab",
+      alt: { es: "Iglesia y naranjos en Jerez de la Frontera", en: "Church and orange trees in Jerez de la Frontera" },
+    },
   ],
   cordoba: [
     experiencePhotos.cordoba[1],
@@ -252,14 +255,101 @@ const heroSlideshowPhotos = {
     experiencePhotos.cordoba[2],
   ],
   ronda: [
-    experiencePhotos.ronda[0],
     experiencePhotos.ronda[1],
-    experiencePhotos.ronda[2],
+    {
+      id: "photo-1625043550007-21b255640e54",
+      alt: { es: "Casas blancas de Ronda sobre la garganta", en: "White houses on the edge of Ronda's gorge" },
+    },
+    {
+      id: "photo-1547039508-fa7d4620d7ca",
+      alt: { es: "Puente Nuevo y edificios históricos de Ronda", en: "Puente Nuevo and historic buildings in Ronda" },
+    },
     {
       id: "photo-1753468354676-c908c4d2c055",
       alt: { es: "Vista panorámica de Ronda y su garganta", en: "Panoramic view of Ronda and its gorge" },
     },
   ],
+};
+
+const cityCardPhotos = {
+  sevilla: {
+    facts: [
+      heroSlideshowPhotos.sevilla[0],
+      { id: "photo-1688502700632-9690247e1914", alt: { es: "El río Guadalquivir junto al barrio de Triana", en: "The Guadalquivir River beside Triana" } },
+      { id: "photo-1793665563308-efb2db2bb6ed", alt: { es: "Personas en un bar de Sevilla", en: "People in a Seville bar" } },
+    ],
+    itineraries: [
+      { id: "photo-1653135752344-dc90a954b04f", alt: { es: "Calle de Sevilla con naranjos", en: "Seville street lined with orange trees" } },
+      heroSlideshowPhotos.sevilla[4],
+      heroSlideshowPhotos.sevilla[3],
+    ],
+  },
+  cadiz: {
+    facts: [experiencePhotos.cadiz[0], experiencePhotos.cadiz[3], experiencePhotos.cadiz[2]],
+    itineraries: [
+      experiencePhotos.cadiz[1],
+      experiencePhotos.cadiz[5],
+      { id: "photo-1689268245858-d4b1ebb3a576", alt: { es: "El pueblo blanco de Zahara de la Sierra sobre la colina", en: "The white village of Zahara de la Sierra on a hill" } },
+      heroSlideshowPhotos.cadiz[3],
+      { id: "photo-1684862363333-4f5ab43e7edf", alt: { es: "Calle de Setenil de las Bodegas bajo la roca", en: "A street beneath the rock in Setenil de las Bodegas" } },
+    ],
+  },
+  malaga: {
+    facts: [experiencePhotos.malaga[0], experiencePhotos.malaga[3], experiencePhotos.malaga[2]],
+    itineraries: [
+      { id: "photo-1662832712339-753eb52f6277", alt: { es: "Palmeras en la Plaza de la Constitución de Málaga", en: "Palm trees in Málaga's Plaza de la Constitución" } },
+      heroSlideshowPhotos.malaga[1],
+      { id: "photo-1714118118692-f70834ecbd02", alt: { es: "Paisaje montañoso del Caminito del Rey", en: "Mountain scenery at Caminito del Rey" } },
+    ],
+  },
+  granada: {
+    facts: [
+      experiencePhotos.granada[0],
+      { id: "photo-1721244982637-31b6474a0eb7", alt: { es: "Calle empedrada del Albaicín en Granada", en: "Cobblestone street in Granada's Albaicín" } },
+      { id: "photo-1705269961920-37bc3a1d7a9e", alt: { es: "Granada y Sierra Nevada desde la Alhambra", en: "Granada and Sierra Nevada seen from the Alhambra" } },
+    ],
+    itineraries: [
+      { id: "photo-1620840345351-98a2c565833a", alt: { es: "El Patio de los Leones en la Alhambra", en: "The Court of the Lions at the Alhambra" } },
+      experiencePhotos.granada[2],
+      experiencePhotos.granada[1],
+    ],
+  },
+  jerez: {
+    facts: [
+      { id: "photo-1776191707458-d6cd07bd82c8", alt: { es: "Barricas de madera en una bodega", en: "Wooden barrels in a wine cellar" } },
+      experiencePhotos.jerez[3],
+      heroSlideshowPhotos.jerez[3],
+    ],
+    itineraries: [
+      { id: "photo-1563453738689-d0ada745b7ab", alt: { es: "Iglesia y naranjos en Jerez de la Frontera", en: "Church and orange trees in Jerez de la Frontera" } },
+      experiencePhotos.jerez[1],
+      { id: "photo-1776191707278-12518beb9b95", alt: { es: "Viñedos junto a una bodega", en: "Vineyards beside a winery" } },
+    ],
+  },
+  cordoba: {
+    facts: [
+      { id: "photo-1762847201712-d48b7d85d914", alt: { es: "Exterior de la Mezquita-Catedral de Córdoba", en: "Exterior of Córdoba's Mosque-Cathedral" } },
+      { id: "photo-1641834474189-86de4e53a06f", alt: { es: "Patio con arcos y árboles en Córdoba", en: "Courtyard with arches and trees in Córdoba" } },
+      { id: "photo-1732799208928-51f8a357952b", alt: { es: "Vista del puente romano de Córdoba desde una torre", en: "View of Córdoba's Roman Bridge from a tower" } },
+    ],
+    itineraries: [
+      { id: "photo-1597151390092-ca5ad9a54ca4", alt: { es: "Columnas antiguas en el Alcázar de Córdoba", en: "Ancient columns at Córdoba's Alcázar" } },
+      { id: "photo-1612180133380-57e9847396b5", alt: { es: "Jardines del Alcázar de los Reyes Cristianos en Córdoba", en: "Gardens of Córdoba's Alcázar de los Reyes Cristianos" } },
+      { id: "photo-1732799205978-e182d6de0d54", alt: { es: "Arcos de piedra en Medina Azahara, Córdoba", en: "Stone arches at Medina Azahara, Córdoba" } },
+    ],
+  },
+  ronda: {
+    facts: [
+      heroSlideshowPhotos.ronda[0],
+      { id: "photo-1767022050657-8a55cafa10dc", alt: { es: "Calle empedrada entre casas blancas en Ronda", en: "Cobblestone street lined with white houses in Ronda" } },
+      { id: "photo-1689268246022-e292a1be3e46", alt: { es: "Pueblo blanco y embalse entre montañas andaluzas", en: "White village and reservoir among Andalusian mountains" } },
+    ],
+    itineraries: [
+      { id: "photo-1689268245011-7aa091ce698b", alt: { es: "Plaza y ayuntamiento de Ronda", en: "A square and the town hall in Ronda" } },
+      { id: "photo-1625043550007-21b255640e54", alt: { es: "Casas blancas de Ronda sobre la garganta", en: "White houses on the edge of Ronda's gorge" } },
+      { id: "photo-1684862363333-4f5ab43e7edf", alt: { es: "Calle de Setenil de las Bodegas bajo la roca", en: "A street beneath the rock in Setenil de las Bodegas" } },
+    ],
+  },
 };
 
 const destinationCoordinates = {
@@ -875,7 +965,12 @@ let destinationMapTileErrorReported = false;
 let destinationMapCopy = null;
 
 function experiencePhotoUrl(photo, width = 800) {
-  if (photo.url) return photo.url;
+  if (photo.url) {
+    if (!document.body.dataset.destination && photo.url.startsWith("../foto/")) {
+      return photo.url.slice(3);
+    }
+    return photo.url;
+  }
   const quality = width > 800 ? 85 : 80;
   return `https://images.unsplash.com/${photo.id}?auto=format&fit=crop&w=${width}&q=${quality}`;
 }
@@ -1150,6 +1245,25 @@ function renderCards(container, items, className, language) {
   container.replaceChildren();
   items.forEach((item, index) => {
     const card = createTextElement("article", className);
+    if (className === "fact-card" || className === "itinerary-card") {
+      const slug = document.body.dataset.destination;
+      const photos = cityCardPhotos[slug];
+      const photo = photos && photos[className === "fact-card" ? "facts" : "itineraries"][index];
+      if (photo) {
+        const image = document.createElement("img");
+        image.className = "city-card-photo";
+        image.src = experiencePhotoUrl(photo);
+        image.alt = photo.alt[language];
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => {
+          console.error(`Failed to load ${className} photo for destination "${slug}": ${image.src}`);
+        }, { once: true });
+        card.append(image);
+      } else {
+        console.error(`Missing ${className} photo ${index + 1} for destination "${slug}".`);
+      }
+    }
     if (className === "fact-card") {
       card.append(createTextElement("strong", "", item[0]), createTextElement("span", "", item[1]));
     } else if (className === "itinerary-card") {
