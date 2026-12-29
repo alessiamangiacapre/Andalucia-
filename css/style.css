@@ -163,6 +163,19 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .agenda-status, .agenda-empty { padding: 22px 15px; color: var(--muted); font-size: 14px; text-align: left; }
 .agenda-view-all { margin-top: 22px; }
 .agenda-section { scroll-margin-top: 90px; }
+.agenda-insights { padding-top: 90px; }
+.agenda-insights .section-heading { max-width: 760px; margin-bottom: 32px; }
+.agenda-insights-intro { max-width: 620px; margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.agenda-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.agenda-chart { min-width: 0; padding: 22px; border: 1px solid rgb(74 64 55 / 14%); background: #fff; }
+.agenda-chart h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.agenda-chart-frame { width: 100%; max-width: 566px; height: 340px; overflow: auto; }
+.agenda-chart iframe { display: block; width: 566px; height: 340px; border: 0; }
+.agenda-chart-link { display: inline-block; margin-top: 12px; color: var(--terracotta); font-size: 12px; font-weight: 700; }
+@supports (width: 1cqw) and (transform: scale(calc(1px / 1px))) {
+  .agenda-chart-frame { position: relative; height: auto; aspect-ratio: 566 / 340; overflow: hidden; container-type: inline-size; }
+  .agenda-chart iframe { position: absolute; top: 0; left: 0; transform: scale(calc(100cqw / 566px)); transform-origin: top left; }
+}
 .experience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 21px; }
 .experience-image { position: relative; display: block; height: 255px; overflow: hidden; background-color: var(--olive); background-position: center; background-size: cover; }
 .experience-image { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
@@ -279,6 +292,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .experience-grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
   .experience-image { height: 300px; }
   .agenda-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agenda-charts { grid-template-columns: 1fr; }
   .destination-grid { grid-template-rows: 230px 210px 210px; }
   .destination-featured-grid { grid-template-rows: 260px; }
   .destination-directory-grid { grid-auto-rows: 210px; }
@@ -332,6 +346,9 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .agenda-section { padding: 58px 0 62px; }
   .experiences-page .agenda-section { padding-top: 118px; }
   .agenda-preview-grid { grid-template-columns: 1fr; }
+  .agenda-insights { padding-top: 65px; }
+  .agenda-charts { grid-template-columns: 1fr; }
+  .agenda-chart { padding: 16px; }
   .experience-directory { padding-top: 64px; }
   .directory-experience-image { height: 300px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 22px; margin-bottom: 28px; }

@@ -51,6 +51,14 @@ const translations = {
     agendaEmpty: "No hay eventos para mostrar.",
     agendaOpenSource: "Abrir fuente",
     agendaColumns: ["Fecha", "Experiencia", "Ciudad", "Horario", "Precio (€)", "Categoría", "Fuente oficial", "Nota"],
+    agendaInsightsEyebrow: "La agenda en cifras",
+    agendaInsightsTitle: "Descubre los planes<br /><em>de un vistazo.</em>",
+    agendaInsightsCopy: "Estos gráficos cuentan las experiencias incluidas en la agenda, por ciudad y por día. Se actualizan desde Google Sheets; los cambios pueden tardar en aparecer.",
+    agendaChartCity: "Experiencias por ciudad",
+    agendaChartCityTitle: "Gráfico de experiencias por ciudad",
+    agendaChartDay: "Experiencias por día",
+    agendaChartDayTitle: "Gráfico de experiencias por día",
+    agendaChartOpen: "Abrir gráfico",
     experiencesPageTitle: "Experiencias — Andalucía Experience",
     experiencesPageDescription: "Explora experiencias de cultura, mar, gastronomía y aventura en Andalucía.",
     experiencesPageHeading: "Experiencias que hacen<br /><em>el viaje inolvidable.</em>",
@@ -153,6 +161,14 @@ const translations = {
     agendaEmpty: "There are no events to show.",
     agendaOpenSource: "Open source",
     agendaColumns: ["Date", "Event", "City", "Time", "Price (€)", "Category", "Official source", "Note"],
+    agendaInsightsEyebrow: "The agenda in numbers",
+    agendaInsightsTitle: "Discover the plans<br /><em>at a glance.</em>",
+    agendaInsightsCopy: "These charts count the experiences listed in the agenda, by city and by day. They update from Google Sheets; changes may take time to appear.",
+    agendaChartCity: "Experiences by city",
+    agendaChartCityTitle: "Chart of experiences by city",
+    agendaChartDay: "Experiences by day",
+    agendaChartDayTitle: "Chart of experiences by day",
+    agendaChartOpen: "Open chart",
     experiencesPageTitle: "Experiences — Andalucía Experience",
     experiencesPageDescription: "Explore culture, coastal, food and adventure experiences across Andalucía.",
     experiencesPageHeading: "Experiences that make<br /><em>the journey unforgettable.</em>",
@@ -323,6 +339,11 @@ function setLanguage(language, remember = false) {
   document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
     const key = element.dataset.i18nAria;
     if (copy[key]) element.setAttribute("aria-label", copy[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    const key = element.dataset.i18nTitle;
+    if (copy[key]) element.setAttribute("title", copy[key]);
   });
 
   document.querySelector(".site-header .brand").setAttribute("aria-label", copy.brandLabel);

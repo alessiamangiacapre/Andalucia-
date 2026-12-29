@@ -81,6 +81,25 @@
           <div class="agenda-table-wrap" id="event-agenda" role="region" tabindex="0" aria-label="Tabla de eventos" data-i18n-aria="agendaTableLabel" aria-live="polite" aria-busy="true">
             <p class="agenda-status" data-i18n="agendaLoading">Cargando eventos...</p>
           </div>
+          <section class="agenda-insights" aria-labelledby="agenda-insights-title">
+            <div class="section-heading">
+              <p class="eyebrow"><span></span><span data-i18n="agendaInsightsEyebrow">La agenda en cifras</span></p>
+              <h2 id="agenda-insights-title" data-i18n-html="agendaInsightsTitle">Descubre los planes<br /><em>de un vistazo.</em></h2>
+              <p class="agenda-insights-intro" data-i18n="agendaInsightsCopy">Estos gráficos cuentan las experiencias incluidas en la agenda, por ciudad y por día. Se actualizan desde Google Sheets; los cambios pueden tardar en aparecer.</p>
+            </div>
+            <div class="agenda-charts">
+              <article class="agenda-chart">
+                <h3 data-i18n="agendaChartCity">Experiencias por ciudad</h3>
+                <div class="agenda-chart-frame"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQvbubJXsf2vT8l4ux3Fx9CJ7hDMz5PLzrJJ6Js9YgLUK-JCPWjsK44D_--09ahrk1EdQBzQIIwNzjf/pubchart?oid=923821404&amp;format=interactive" title="Gráfico de experiencias por ciudad" data-i18n-title="agendaChartCityTitle" loading="lazy"></iframe></div>
+                <a class="agenda-chart-link" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQvbubJXsf2vT8l4ux3Fx9CJ7hDMz5PLzrJJ6Js9YgLUK-JCPWjsK44D_--09ahrk1EdQBzQIIwNzjf/pubchart?oid=923821404&amp;format=interactive" target="_blank" rel="noopener noreferrer" data-i18n="agendaChartOpen">Abrir gráfico</a>
+              </article>
+              <article class="agenda-chart">
+                <h3 data-i18n="agendaChartDay">Experiencias por día</h3>
+                <div class="agenda-chart-frame"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQvbubJXsf2vT8l4ux3Fx9CJ7hDMz5PLzrJJ6Js9YgLUK-JCPWjsK44D_--09ahrk1EdQBzQIIwNzjf/pubchart?oid=1028547897&amp;format=interactive" title="Gráfico de experiencias por día" data-i18n-title="agendaChartDayTitle" loading="lazy"></iframe></div>
+                <a class="agenda-chart-link" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQvbubJXsf2vT8l4ux3Fx9CJ7hDMz5PLzrJJ6Js9YgLUK-JCPWjsK44D_--09ahrk1EdQBzQIIwNzjf/pubchart?oid=1028547897&amp;format=interactive" target="_blank" rel="noopener noreferrer" data-i18n="agendaChartOpen">Abrir gráfico</a>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
     </main>

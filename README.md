@@ -16,3 +16,5 @@ Las páginas de destinos comparten su diseño y contenido bilingüe desde `css/d
 ## Desarrollo
 
 Abre `index.html` en un navegador o publica el proyecto en GitHub Pages. No requiere instalación de dependencias ni servidor.
+
+La agenda de `experiencias.html` obtiene sus datos de Google Sheets. Los gráficos publicados bajo la tabla cuentan las experiencias de ese mismo listado por ciudad y por día; Google puede tardar en reflejar los cambios del documento.
