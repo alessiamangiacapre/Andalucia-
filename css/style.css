@@ -10,7 +10,7 @@
   --sand-hover: #e8e1de;
   --peach: #d6a39c;
   --peach-light: #e9c9c4;
-  --hero-accent: var(--terracotta);
+  --hero-accent: var(--home-hero-accent);
   --home-hero-accent: #df9257;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
@@ -40,6 +40,12 @@ body[data-page="home"] .language-switch > span, body[data-destination] .language
 .navigation { display: flex; align-items: center; gap: clamp(17px, 2.2vw, 35px); font-size: 12px; font-weight: 600; letter-spacing: .15px; }
 .navigation > a:not(.nav-cta) { transition: opacity .2s ease; }
 .navigation > a:not(.nav-cta):hover { opacity: .7; }
+.nav-destinations { position: relative; }
+.nav-destinations > a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav-submenu { position: absolute; z-index: 20; top: 100%; left: -16px; display: none; min-width: 165px; padding: 8px 0; border: 1px solid rgb(74 64 55 / 12%); background: var(--paper); box-shadow: 0 12px 28px rgb(40 32 27 / 14%); }
+.nav-destinations:hover .nav-submenu, .nav-destinations:focus-within .nav-submenu { display: grid; }
+.nav-submenu a { padding: 10px 16px; transition: background .2s ease, color .2s ease; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: var(--sand); color: var(--terracotta); }
 .nav-cta { display: inline-flex; align-items: center; gap: 17px; padding: 13px 17px; border: 1px solid rgb(255 255 255 / 65%); transition: background .2s ease, color .2s ease; }
 .nav-cta:hover { background: white; color: var(--ink); }
 .nav-cta span { font-size: 15px; }
@@ -74,7 +80,6 @@ h1, h2, h3, p { margin-top: 0; }
 .city-hero h1 em { color: var(--hero-accent); }
 h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .hero-copy { max-width: 390px; margin-bottom: 32px; color: rgb(255 248 238 / 92%); font-size: 17px; line-height: 1.8; }
-.hero-actions { display: flex; align-items: center; gap: 28px; }
 .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 27px; padding: 0 20px; font-size: 13px; font-weight: 700; letter-spacing: .2px; transition: transform .2s ease, background .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-light { background: #fff; color: var(--ink); }
@@ -155,9 +160,6 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .directory-experience-image:hover .directory-experience-photo { transform: scale(1.04); }
 .directory-experience-card h3 { margin-bottom: 10px; }
 .directory-experience-description { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.75; }
-.directory-photo-credit { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
-.directory-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.directory-photo-credit a:hover { color: var(--terracotta); }
 .directory-guide-link { display: inline-block; margin-top: auto; color: var(--terracotta); font-size: 12px; font-weight: 700; }
 
 .destinations-section { padding-top: 112px; padding-bottom: 120px; }
@@ -253,6 +255,10 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .navigation { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 10px 20px 20px; background: var(--ink); font-size: 14px; }
   .navigation.is-open { display: flex; flex-direction: column; }
   .navigation > a:not(.nav-cta) { padding: 13px 0; border-bottom: 1px solid rgb(255 255 255 / 13%); }
+  .nav-destinations > a { min-height: 0; padding: 13px 0; }
+  .nav-submenu, .nav-destinations:hover .nav-submenu, .nav-destinations:focus-within .nav-submenu { position: static; display: grid; min-width: 0; padding: 0 0 8px 12px; border: 0; background: transparent; box-shadow: none; }
+  .nav-submenu a { padding: 10px 0; border-bottom: 1px solid rgb(255 255 255 / 13%); }
+  .nav-submenu a:hover, .nav-submenu a:focus-visible { background: transparent; color: var(--peach); }
   .nav-cta { align-self: start; margin-top: 15px; padding: 12px 15px; }
   .language-switch { align-self: start; margin-top: 14px; font-size: 12px; }
   .language-switch button { padding: 8px 5px; }
@@ -261,7 +267,6 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .hero::after { height: clamp(120px, 20vh, 170px); }
   .hero h1 { font-size: clamp(32px, 10.25vw, 52px); letter-spacing: -1.4px; }
   .hero-copy { max-width: 320px; font-size: 15px; }
-  .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
   .home-video { padding: 52px 0 62px; background: linear-gradient(180deg, var(--paper) 0%, var(--sand) 58px, var(--sand) calc(100% - 58px), var(--paper) 100%); }
   .home-video .section-heading { margin-bottom: 20px; }
   .home-video-frame { padding: 7px; border-radius: 8px; }

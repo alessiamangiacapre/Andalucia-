@@ -11,7 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/destination.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="../js/main.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="../js/destination.js" defer></script>
   </head>
   <body class="destination-page" data-destination="sevilla">
@@ -24,7 +26,16 @@
       <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
         <a href="../index.html#top" data-i18n="navHome">Inicio</a>
         <a href="../experiencias.html" data-i18n="navExperiences">Experiencias</a>
-        <a href="../destinos.html" data-i18n="navDestinations">Destinos</a>
+        <div class="nav-destinations">
+          <a href="../destinos.html" data-i18n="navDestinations">Destinos</a>
+          <div class="nav-submenu" aria-label="Destinos">
+            <a href="sevilla.html">Sevilla</a>
+            <a href="cadiz.html">Cádiz</a>
+            <a href="malaga.html">Málaga</a>
+            <a href="granada.html">Granada</a>
+            <a href="jerez.html">Jerez</a>
+          </div>
+        </div>
         <a href="../index.html#footer" data-i18n="navContact">Contacto</a>
         <a class="nav-cta" href="../experiencias.html"><span data-i18n="navExplore">Explorar</span> <span aria-hidden="true">↗</span></a>
         <div class="language-switch" role="group" aria-label="Seleccionar idioma">
@@ -42,9 +53,7 @@
           <h1 id="city-title" data-city-field="name">Sevilla</h1>
           <p class="city-hero-copy" data-city-field="tagline">Patios escondidos, plazas llenas de vida y noches que piden una guitarra.</p>
           <a class="button button-light" href="#itineraries"><span data-dest-i18n="heroCta">Explora los itinerarios</span><span aria-hidden="true">↓</span></a>
-          <button class="city-slideshow-toggle" id="city-slideshow-toggle" type="button" aria-label="Pausar fotos" aria-pressed="false" data-dest-i18n="pauseSlideshow">Pausar fotos</button>
         </div>
-        <div class="hero-caption"><span data-dest-i18n="heroCaption">GUÍA DE VIAJE</span><span data-city-field="caption">Sevilla, Andalucía</span><span class="hero-photo-credit" id="city-hero-photo-credit"></span></div>
       </section>
       <section class="city-intro section-wrap">
         <div>
