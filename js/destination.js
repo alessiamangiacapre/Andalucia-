@@ -164,6 +164,18 @@ const experiencePhotos = {
       alt: { es: "Tejados y avenida de naranjos en Jerez", en: "Rooftops and an avenue of orange trees in Jerez" },
     },
   ],
+  cordoba: [
+    { id: "photo-1632904080322-e71e16a5987f", alt: { es: "Arcos de la Mezquita-Catedral de Córdoba", en: "Arches inside Córdoba's Mosque-Cathedral" } },
+    { id: "photo-1732799208209-29cfcff75d3b", alt: { es: "Puente romano y Mezquita-Catedral de Córdoba", en: "Roman Bridge and Mosque-Cathedral in Córdoba" } },
+    { id: "photo-1707421046003-e34cbad5b280", alt: { es: "Columnas y arcos en el interior de la Mezquita-Catedral", en: "Columns and arches inside the Mosque-Cathedral" } },
+    { id: "photo-1570874839030-fdd385fbcd72", alt: { es: "Mezquita-Catedral y puente romano al anochecer", en: "Mosque-Cathedral and Roman Bridge at dusk" } },
+  ],
+  ronda: [
+    { id: "photo-1721429432335-e838e01e12e1", alt: { es: "Puente Nuevo de Ronda sobre el desfiladero", en: "Puente Nuevo spanning Ronda's gorge" } },
+    { id: "photo-1625043550007-21b255640e54", alt: { es: "Casas blancas de Ronda sobre la garganta", en: "White houses on the edge of Ronda's gorge" } },
+    { id: "photo-1547039508-fa7d4620d7ca", alt: { es: "Puente Nuevo y edificios históricos de Ronda", en: "Puente Nuevo and historic buildings in Ronda" } },
+    { id: "photo-1753468354676-c908c4d2c055", alt: { es: "Vista panorámica de Ronda y su garganta", en: "Panoramic view of Ronda and its gorge" } },
+  ],
 };
 
 const heroSlideshowPhotos = {
@@ -233,6 +245,21 @@ const heroSlideshowPhotos = {
     },
     experiencePhotos.jerez[0],
   ],
+  cordoba: [
+    experiencePhotos.cordoba[1],
+    experiencePhotos.cordoba[0],
+    experiencePhotos.cordoba[3],
+    experiencePhotos.cordoba[2],
+  ],
+  ronda: [
+    experiencePhotos.ronda[0],
+    experiencePhotos.ronda[1],
+    experiencePhotos.ronda[2],
+    {
+      id: "photo-1753468354676-c908c4d2c055",
+      alt: { es: "Vista panorámica de Ronda y su garganta", en: "Panoramic view of Ronda and its gorge" },
+    },
+  ],
 };
 
 const destinationCoordinates = {
@@ -241,6 +268,8 @@ const destinationCoordinates = {
   malaga: "36.7213° N, 4.4214° W",
   granada: "37.1773° N, 3.5986° W",
   jerez: "36.6850° N, 6.1261° W",
+  cordoba: "37.8882° N, 4.7794° W",
+  ronda: "36.7462° N, 5.1612° W",
 };
 
 const destinationMaps = {
@@ -292,6 +321,26 @@ const destinationMaps = {
       { coordinates: [36.6825, -6.1394], name: { es: "Bodegas González Byass", en: "González Byass Winery" } },
       { coordinates: [36.6858, -6.1356], name: { es: "Mercado Central de Abastos", en: "Central Market" } },
       { coordinates: [36.6919, -6.1275], name: { es: "Real Escuela Andaluza del Arte Ecuestre", en: "Royal Andalusian School of Equestrian Art" } },
+    ],
+  },
+  cordoba: {
+    places: [
+      { coordinates: [37.8792, -4.7794], name: { es: "Mezquita-Catedral", en: "Mosque-Cathedral" } },
+      { coordinates: [37.8750, -4.7794], name: { es: "Puente Romano", en: "Roman Bridge" } },
+      { coordinates: [37.8746, -4.7795], name: { es: "Alcázar de los Reyes Cristianos", en: "Alcázar of the Christian Monarchs" } },
+      { coordinates: [37.8894, -4.7747], name: { es: "Palacio de Viana", en: "Palacio de Viana" } },
+      { coordinates: [37.8840, -4.7739], name: { es: "Plaza de la Corredera", en: "Plaza de la Corredera" } },
+      { coordinates: [37.8799, -4.7804], name: { es: "Calleja de las Flores", en: "Calleja de las Flores" } },
+    ],
+  },
+  ronda: {
+    places: [
+      { coordinates: [36.7394, -5.1672], name: { es: "Puente Nuevo", en: "Puente Nuevo" } },
+      { coordinates: [36.7427, -5.1664], name: { es: "Plaza de Toros", en: "Bullring" } },
+      { coordinates: [36.7438, -5.1656], name: { es: "Alameda del Tajo", en: "Alameda del Tajo" } },
+      { coordinates: [36.7378, -5.1642], name: { es: "Baños Árabes", en: "Arab Baths" } },
+      { coordinates: [36.7392, -5.1675], name: { es: "Mirador de Aldehuela", en: "Aldehuela Viewpoint" } },
+      { coordinates: [36.7375, -5.1660], name: { es: "Casco histórico", en: "Old Town" } },
     ],
   },
 };
@@ -664,6 +713,150 @@ const destinations = {
         ["Ask about a tabanco", "Ask for a by-the-glass sherry recommendation and pair it with something simple from the menu; each place has its own feel."],
         ["Walk through San Miguel", "Extend your central stroll into the San Miguel neighbourhood, closely tied to Jerez's flamenco tradition."],
         ["Take your time at a bodega", "Choose one guided visit and leave room to explore the old town afterwards instead of rushing between tastings."],
+      ],
+    },
+  },
+  cordoba: {
+    es: {
+      name: "Córdoba",
+      eyebrow: "Patios, historia y convivencia",
+      tagline: "Arcos de la Mezquita, patios floridos y calles que cuentan siglos de historia.",
+      caption: "Córdoba, Andalucía",
+      introTitle: ["Córdoba,", "entre patios y culturas."],
+      introCopy: "Recorre el casco histórico a pie y reserva tiempo para la Mezquita-Catedral, la Judería y el puente romano. Consulta horarios y entradas oficiales antes de viajar; en los meses cálidos, organiza las visitas exteriores a primera hora o al atardecer.",
+      facts: [
+        ["Mezquita-Catedral", "Reserva la visita y comprueba horarios y condiciones de acceso en la web oficial."],
+        ["Judería y patios", "Pasea por sus calles y patios; algunos patios privados solo abren en fechas y horarios concretos."],
+        ["Cruza el Guadalquivir", "El puente romano y la Torre de la Calahorra ofrecen un paseo agradable junto al río."],
+      ],
+      itineraries: [
+        { duration: "1 DÍA", title: "Córdoba imprescindible", summary: "Un día para los grandes monumentos, un paseo por la Judería y una pausa larga para probar la cocina local.", route: "Mezquita-Catedral → Judería → Puente Romano → paseo al atardecer" },
+        { duration: "2 DÍAS", title: "Patios y palacios", summary: "Añade el Alcázar y el Palacio de Viana; confirma las aperturas y reserva las visitas que lo requieran.", route: "Día 1: Mezquita-Catedral y Judería · Día 2: Alcázar, Palacio de Viana y plazas" },
+        { duration: "3 DÍAS", title: "Más allá del centro", summary: "Dedica una jornada a Medina Azahara o a una escapada cercana, revisando transporte y horarios con antelación.", route: "Centro histórico → Medina Azahara → regreso a Córdoba" },
+      ],
+      experiences: [
+        ["Historia", "Visita a la Mezquita-Catedral", "Descubre sus distintas etapas históricas y consulta las visitas disponibles en los canales oficiales."],
+        ["Patios", "Paseo por los patios cordobeses", "Busca patios visitables y comprueba sus fechas de apertura, especialmente fuera del festival de mayo."],
+        ["A pie", "Ruta por la Judería", "Recorre callejas, plazas y rincones del casco antiguo sin apurar el horario."],
+        ["Río", "Atardecer junto al puente romano", "Cruza el puente y contempla el perfil monumental desde la otra orilla."],
+      ],
+      tips: [
+        ["Entradas", "Comprueba horarios, aforo y condiciones de acceso en las webs oficiales antes de la visita."],
+        ["Calor", "En verano, lleva agua y deja los paseos al aire libre para primera hora o el final de la tarde."],
+        ["Patios", "Los patios tienen calendarios distintos; confirma cuáles están abiertos durante tus fechas."],
+        ["Cómo moverse", "El centro histórico se disfruta a pie; revisa las restricciones de acceso si llegas en coche."],
+      ],
+      gems: [
+        ["Plaza de los Capuchinos", "Haz una pausa en esta plaza tranquila y busca el Cristo de los Faroles, especialmente bonito al caer la tarde."],
+        ["Puerta de Almodóvar", "Entra en la Judería por una de las antiguas puertas de la ciudad y continúa el paseo sin prisa."],
+        ["Una pausa en el mercado", "Acércate al Mercado Victoria para encontrar opciones variadas y descansar entre visitas."],
+      ],
+    },
+    en: {
+      name: "Córdoba",
+      eyebrow: "Patios, history & shared cultures",
+      tagline: "The Mosque-Cathedral's arches, flower-filled courtyards and streets shaped by centuries of history.",
+      caption: "Córdoba, Andalucía",
+      introTitle: ["Córdoba,", "between patios and cultures."],
+      introCopy: "Explore the historic centre on foot and make time for the Mosque-Cathedral, the Jewish Quarter and the Roman Bridge. Check official opening times and tickets before travelling; in warm months, plan outdoor visits for early morning or late afternoon.",
+      facts: [
+        ["Mosque-Cathedral", "Book your visit and check opening times and entry conditions on the official website."],
+        ["Jewish Quarter & patios", "Wander its streets and courtyards; some private patios open only on specific dates and times."],
+        ["Cross the Guadalquivir", "The Roman Bridge and Calahorra Tower make for a pleasant riverside walk."],
+      ],
+      itineraries: [
+        { duration: "1 DAY", title: "Córdoba essentials", summary: "A day for the major landmarks, a walk through the Jewish Quarter and a long break to try local food.", route: "Mosque-Cathedral → Jewish Quarter → Roman Bridge → sunset walk" },
+        { duration: "2 DAYS", title: "Patios & palaces", summary: "Add the Alcázar and Palacio de Viana; check opening times and book visits where required.", route: "Day 1: Mosque-Cathedral & Jewish Quarter · Day 2: Alcázar, Palacio de Viana & plazas" },
+        { duration: "3 DAYS", title: "Beyond the centre", summary: "Set aside a day for Medina Azahara or a nearby trip, checking transport and opening times in advance.", route: "Historic centre → Medina Azahara → return to Córdoba" },
+      ],
+      experiences: [
+        ["History", "Visit the Mosque-Cathedral", "Discover its different historical periods and check available visits through official channels."],
+        ["Patios", "Walk through Córdoba's patios", "Look for visitable courtyards and check opening dates, especially outside the May festival."],
+        ["On foot", "Walk through the Jewish Quarter", "Explore lanes, squares and corners of the old town without rushing."],
+        ["Riverside", "Sunset by the Roman Bridge", "Cross the bridge and take in the monumental skyline from the opposite bank."],
+      ],
+      tips: [
+        ["Tickets", "Check opening times, capacity and entry conditions on official websites before your visit."],
+        ["Heat", "In summer, carry water and save outdoor walks for early morning or late afternoon."],
+        ["Patios", "Courtyards follow different schedules; confirm which ones are open during your stay."],
+        ["Getting around", "The historic centre is best explored on foot; check access restrictions if arriving by car."],
+      ],
+      gems: [
+        ["Plaza de los Capuchinos", "Pause in this peaceful square and look for the Cristo de los Faroles, especially lovely at dusk."],
+        ["Puerta de Almodóvar", "Enter the Jewish Quarter through one of the city's old gates and continue your walk at an easy pace."],
+        ["A break at the market", "Stop at Mercado Victoria for a range of food options and a rest between visits."],
+      ],
+    },
+  },
+  ronda: {
+    es: {
+      name: "Ronda",
+      eyebrow: "Un puente entre historia y paisaje",
+      tagline: "Puente Nuevo, calles blancas y vistas abiertas sobre el Tajo y la Serranía.",
+      caption: "Ronda, Andalucía",
+      introTitle: ["Ronda,", "entre la ciudad y la sierra."],
+      introCopy: "Ronda se recorre a pie, con cuestas y miradores que invitan a parar. Combina el casco histórico con el Puente Nuevo y reserva tiempo para las vistas; si añades senderos o pueblos cercanos, comprueba accesos, transporte y condiciones locales.",
+      facts: [
+        ["Puente Nuevo", "Contempla el puente desde varios miradores y respeta siempre las barreras y caminos señalizados."],
+        ["Dos barrios históricos", "Une la Ciudad y el Mercadillo a pie, pasando por plazas, palacios y calles empedradas."],
+        ["La Serranía de Ronda", "La ciudad puede ser una base para explorar pueblos y naturaleza, mejor con una ruta bien planificada."],
+      ],
+      itineraries: [
+        { duration: "1 DÍA", title: "Ronda imprescindible", summary: "Un recorrido por el puente, los miradores y el casco antiguo con tiempo para una comida tranquila.", route: "Alameda del Tajo → Plaza de Toros → Puente Nuevo → casco histórico" },
+        { duration: "2 DÍAS", title: "Ronda y sus paisajes", summary: "Dedica un día a la ciudad y otro a una escapada cercana; revisa distancias y conexiones antes de salir.", route: "Día 1: centro y Puente Nuevo · Día 2: ruta por la Serranía o pueblos blancos" },
+        { duration: "3 DÍAS", title: "Sierra sin prisas", summary: "Combina Ronda con pueblos de la Serranía y paseos señalizados, adaptando el plan al clima y al transporte.", route: "Ronda → Setenil de las Bodegas → Grazalema → regreso a Ronda" },
+      ],
+      experiences: [
+        ["Historia", "Paseo por la Ciudad", "Descubre plazas, palacios y calles históricas dentro de la antigua medina."],
+        ["Paisaje", "Miradores del Tajo", "Elige varios puntos señalizados para contemplar el desfiladero y el Puente Nuevo."],
+        ["Cultura", "Plaza de Toros y museo", "Consulta horarios y exposiciones para conocer la historia de este conjunto monumental."],
+        ["Naturaleza", "Ruta por la Serranía", "Escoge senderos señalizados y revisa dificultad, meteorología y avisos antes de salir."],
+      ],
+      tips: [
+        ["Calzado", "Hay cuestas, escaleras y pavimento irregular: lleva calzado cómodo y reserva tiempo para las paradas."],
+        ["Seguridad", "Mantente detrás de las barreras en los miradores y no te acerques al borde del desfiladero."],
+        ["Excursiones", "Comprueba el estado de senderos, el clima y las conexiones antes de planificar una ruta fuera de la ciudad."],
+        ["Transporte", "Si viajas en tren o autobús, confirma horarios de ida y vuelta; las conexiones pueden ser limitadas."],
+      ],
+      gems: [
+        ["Alameda del Tajo", "Pasea por sus caminos sombreados hasta los miradores y disfruta de las vistas de la Serranía."],
+        ["Ronda al atardecer", "Vuelve a los miradores cuando baja el sol: la luz sobre el Tajo cambia a lo largo del día."],
+        ["Mercado de abastos", "Acércate al mercado para descubrir productos de la zona y hacer una pausa lejos de las calles más concurridas."],
+      ],
+    },
+    en: {
+      name: "Ronda",
+      eyebrow: "Where history meets the landscape",
+      tagline: "Puente Nuevo, whitewashed streets and wide views over the Tajo gorge and Serranía.",
+      caption: "Ronda, Andalucía",
+      introTitle: ["Ronda,", "between town and mountains."],
+      introCopy: "Ronda is best explored on foot, with hills and viewpoints worth stopping for. Pair the old town with Puente Nuevo and allow time for the views; if you add trails or nearby villages, check access, transport and local conditions.",
+      facts: [
+        ["Puente Nuevo", "See the bridge from several viewpoints and always stay behind barriers and on marked paths."],
+        ["Two historic quarters", "Walk between La Ciudad and El Mercadillo, passing squares, palaces and cobbled streets."],
+        ["The Serranía de Ronda", "The town can be a base for nearby villages and nature, with a carefully planned route."],
+      ],
+      itineraries: [
+        { duration: "1 DAY", title: "Ronda essentials", summary: "A route through the bridge, viewpoints and old town, with time for an unhurried meal.", route: "Alameda del Tajo → Plaza de Toros → Puente Nuevo → old town" },
+        { duration: "2 DAYS", title: "Ronda & its landscapes", summary: "Spend one day in town and another on a nearby trip; check distances and connections before setting out.", route: "Day 1: centre & Puente Nuevo · Day 2: Serranía route or white villages" },
+        { duration: "3 DAYS", title: "The Sierra at an easy pace", summary: "Combine Ronda with Serranía villages and marked walks, adapting plans to weather and transport.", route: "Ronda → Setenil de las Bodegas → Grazalema → return to Ronda" },
+      ],
+      experiences: [
+        ["History", "Walk through La Ciudad", "Explore squares, palaces and historic streets in the old Moorish quarter."],
+        ["Scenery", "Tajo viewpoints", "Choose several marked viewpoints for views of the gorge and Puente Nuevo."],
+        ["Culture", "Bullring & museum", "Check opening times and exhibitions to learn about this historic complex."],
+        ["Outdoors", "A route in the Serranía", "Choose marked trails and check difficulty, weather and local alerts before setting out."],
+      ],
+      tips: [
+        ["Footwear", "There are hills, steps and uneven paving: wear comfortable shoes and allow time for breaks."],
+        ["Stay safe", "Remain behind barriers at viewpoints and keep away from the edge of the gorge."],
+        ["Day trips", "Check trail conditions, weather and connections before planning a trip beyond town."],
+        ["Transport", "If travelling by train or bus, confirm return times; services can be limited."],
+      ],
+      gems: [
+        ["Alameda del Tajo", "Follow its shaded paths to the viewpoints and enjoy views across the Serranía."],
+        ["Ronda at sunset", "Return to the viewpoints as the sun drops; the light over the Tajo changes throughout the day."],
+        ["Food market", "Stop by the market to find local produce and take a break away from the busiest streets."],
       ],
     },
   },

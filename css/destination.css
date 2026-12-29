@@ -20,6 +20,8 @@
 .city-malaga { background-image: url("https://images.unsplash.com/photo-1512753360435-329c4535a9a7?auto=format&fit=crop&w=2200&q=85"); }
 .city-granada { background-image: url("https://images.unsplash.com/photo-1564740603199-5f56138c6679?auto=format&fit=crop&w=2200&q=85"); }
 .city-jerez { background-image: url("https://images.unsplash.com/photo-1793452377954-cb41d218a912?auto=format&fit=crop&w=2200&q=85"); }
+.city-cordoba { background-image: url("https://images.unsplash.com/photo-1732799208209-29cfcff75d3b?auto=format&fit=crop&w=2200&q=85"); }
+.city-ronda { background-image: url("https://images.unsplash.com/photo-1721429432335-e838e01e12e1?auto=format&fit=crop&w=2200&q=85"); }
 .city-hero-content { position: relative; z-index: 3; display: flex; width: min(620px, calc(100% - 96px)); flex-direction: column; align-items: flex-start; margin: 0 auto 0 max(48px, calc((100% - 1190px) / 2)); color: #fff8ee; text-shadow: 0 2px 18px rgb(22 24 22 / 42%); }
 .city-back { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 38px; color: #fff8ee; font-size: 12px; }
 .city-back:hover { color: var(--hero-accent); }
