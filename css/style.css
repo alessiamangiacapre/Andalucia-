@@ -142,10 +142,10 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .agenda-table-wrap:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 .agenda-table { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0; text-align: left; }
 .agenda-table th, .agenda-table td { padding: 11px 10px; border-bottom: 1px solid rgb(74 64 55 / 10%); vertical-align: middle; }
-.agenda-table th { background: var(--ink); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap; }
+.agenda-table th { background: var(--ink); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap; }
 .agenda-table th:first-child { border-top-left-radius: 13px; }
 .agenda-table th:last-child { border-top-right-radius: 13px; }
-.agenda-table td { color: var(--ink); font-size: 11px; line-height: 1.45; }
+.agenda-table td { color: var(--ink); font-size: 12px; line-height: 1.45; }
 .agenda-table tbody tr:nth-child(even) { background: #faf7f4; }
 .agenda-table tbody tr:hover { background: #f3ebe7; }
 .agenda-table tbody tr:last-child td { border-bottom: 0; }
@@ -171,6 +171,7 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
 .agenda-chart h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
 .agenda-chart-frame { width: 100%; max-width: 566px; height: 340px; overflow: auto; }
 .agenda-chart iframe { display: block; width: 566px; height: 340px; border: 0; }
+.agenda-chart-mobile { display: none; }
 .agenda-chart-link { display: inline-block; margin-top: 12px; color: var(--terracotta); font-size: 12px; font-weight: 700; }
 @supports (width: 1cqw) and (transform: scale(calc(1px / 1px))) {
   .agenda-chart-frame { position: relative; height: auto; aspect-ratio: 566 / 340; overflow: hidden; container-type: inline-size; }
@@ -346,9 +347,30 @@ h1 em, h2 em { color: var(--peach); font-weight: 500; }
   .agenda-section { padding: 58px 0 62px; }
   .experiences-page .agenda-section { padding-top: 118px; }
   .agenda-preview-grid { grid-template-columns: 1fr; }
+  .agenda-table-wrap { overflow: visible; }
+  .agenda-table { display: block; min-width: 0; }
+  .agenda-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .agenda-table tbody, .agenda-table tr { display: block; }
+  .agenda-table tbody tr { padding: 8px 14px; }
+  .agenda-table tbody tr + tr { border-top: 1px solid rgb(74 64 55 / 14%); }
+  .agenda-table tbody td:nth-child(n) { display: grid; width: auto; min-width: 0; grid-template-columns: minmax(85px, .4fr) minmax(0, 1fr); gap: 12px; padding: 8px 0; border: 0; color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; white-space: normal; }
+  .agenda-table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 700; }
+  .agenda-table tbody td.agenda-empty { display: block; }
+  .agenda-table td.agenda-empty::before { content: none; }
+  .agenda-source-link { justify-self: start; font-size: 12px; }
   .agenda-insights { padding-top: 65px; }
   .agenda-charts { grid-template-columns: 1fr; }
   .agenda-chart { padding: 16px; }
+  .agenda-chart-frame { display: none; }
+  .agenda-chart-mobile { display: block; }
+  .agenda-chart-status { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .agenda-chart-bars { display: grid; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
+  .agenda-chart-bars li { display: grid; grid-template-columns: minmax(100px, auto) minmax(40px, 1fr) 24px; align-items: center; gap: 10px; font-size: 14px; }
+  .agenda-chart-bar-label { overflow-wrap: anywhere; }
+  .agenda-chart-bar-track { display: block; height: 16px; background: var(--sand); }
+  .agenda-chart-bar-fill { display: block; height: 100%; background: var(--terracotta); }
+  [data-agenda-chart="day"] .agenda-chart-bar-fill { background: #145d63; }
+  .agenda-chart-bar-count { font-weight: 700; text-align: right; }
   .experience-directory { padding-top: 64px; }
   .directory-experience-image { height: 300px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 22px; margin-bottom: 28px; }

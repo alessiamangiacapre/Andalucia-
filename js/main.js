@@ -41,11 +41,11 @@ const translations = {
     agendaEyebrow: "Agenda local",
     agendaTitle: "Próximos eventos<br /><em>en Andalucía.</em>",
     agendaCopy: "Una selección de actividades y eventos para estos días.",
-    agendaViewAll: "Consultar todos los eventos de la semana",
+    agendaViewAll: "Consultar toda la agenda",
     agendaPreviewLabel: "Próximos tres eventos",
-    agendaPageEyebrow: "Agenda de la semana",
-    agendaPageTitle: "Todos los eventos<br /><em>de esta semana.</em>",
-    agendaTableLabel: "Tabla de eventos; desplázate horizontalmente para ver todas las columnas",
+    agendaPageEyebrow: "Agenda local",
+    agendaPageTitle: "Todos los eventos<br /><em>de la agenda.</em>",
+    agendaTableLabel: "Tabla de eventos",
     agendaLoading: "Cargando eventos...",
     agendaError: "No se pudo cargar la agenda. Comprueba tu conexión.",
     agendaEmpty: "No hay eventos para mostrar.",
@@ -151,11 +151,11 @@ const translations = {
     agendaEyebrow: "Local events",
     agendaTitle: "Upcoming events<br /><em>in Andalucía.</em>",
     agendaCopy: "A selection of events and activities for the coming days.",
-    agendaViewAll: "View all events this week",
+    agendaViewAll: "View the full agenda",
     agendaPreviewLabel: "Next three events",
-    agendaPageEyebrow: "This week's agenda",
-    agendaPageTitle: "All events<br /><em>this week.</em>",
-    agendaTableLabel: "Events table; scroll horizontally to see all columns",
+    agendaPageEyebrow: "Local agenda",
+    agendaPageTitle: "All events<br /><em>in the agenda.</em>",
+    agendaTableLabel: "Events table",
     agendaLoading: "Loading events...",
     agendaError: "The agenda could not be loaded. Check your connection.",
     agendaEmpty: "There are no events to show.",
@@ -470,9 +470,59 @@ function parseAgendaCsv(csv) {
   });
 }
 
+function renderMobileAgendaCharts() {
+  document.querySelectorAll("[data-agenda-chart]").forEach((container) => {
+    if (agendaState !== "ready") {
+      const message = document.createElement("p");
+      message.className = "agenda-chart-status";
+      const key = agendaState === "loading" ? "agendaLoading" : agendaState === "error" ? "agendaError" : "agendaEmpty";
+      message.textContent = translations[currentLanguage][key];
+      container.replaceChildren(message);
+      return;
+    }
+
+    const byCity = container.dataset.agendaChart === "city";
+    const totals = new Map();
+    agendaEvents.forEach((event) => {
+      const key = byCity ? event.city : event.date.getTime();
+      const entry = totals.get(key) || { label: byCity ? event.city : event.dateText, count: 0 };
+      entry.count += 1;
+      totals.set(key, entry);
+    });
+
+    const entries = Array.from(totals.entries());
+    entries.sort((a, b) => byCity
+      ? b[1].count - a[1].count || a[1].label.localeCompare(b[1].label, currentLanguage)
+      : a[0] - b[0]);
+    const maxCount = Math.max(...entries.map(([, entry]) => entry.count));
+    const list = document.createElement("ol");
+    list.className = "agenda-chart-bars";
+    entries.forEach(([, entry]) => {
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      label.className = "agenda-chart-bar-label";
+      label.textContent = entry.label;
+      const track = document.createElement("span");
+      track.className = "agenda-chart-bar-track";
+      track.setAttribute("aria-hidden", "true");
+      const bar = document.createElement("span");
+      bar.className = "agenda-chart-bar-fill";
+      bar.style.width = `${(entry.count / maxCount) * 100}%`;
+      track.append(bar);
+      const count = document.createElement("span");
+      count.className = "agenda-chart-bar-count";
+      count.textContent = String(entry.count);
+      item.append(label, track, count);
+      list.append(item);
+    });
+    container.replaceChildren(list);
+  });
+}
+
 function renderAgenda() {
   if (!agendaContainer) return;
   agendaContainer.setAttribute("aria-busy", String(agendaState === "loading"));
+  renderMobileAgendaCharts();
 
   if (agendaState === "loading" || agendaState === "error") {
     const message = document.createElement("p");
@@ -550,13 +600,15 @@ function renderAgenda() {
 
   displayEvents.forEach((event) => {
     const row = document.createElement("tr");
-    [event.dateText, event.title, event.city, event.time, event.price, event.category].forEach((value) => {
+    [event.dateText, event.title, event.city, event.time, event.price, event.category].forEach((value, index) => {
       const cell = document.createElement("td");
       cell.textContent = value;
+      cell.dataset.label = translations[currentLanguage].agendaColumns[index];
       row.append(cell);
     });
 
     const sourceCell = document.createElement("td");
+    sourceCell.dataset.label = translations[currentLanguage].agendaColumns[6];
     if (event.source) {
       try {
         const sourceUrl = new URL(event.source);
@@ -580,6 +632,7 @@ function renderAgenda() {
     row.append(sourceCell);
 
     const noteCell = document.createElement("td");
+    noteCell.dataset.label = translations[currentLanguage].agendaColumns[7];
     noteCell.textContent = event.note;
     row.append(noteCell);
     body.append(row);
